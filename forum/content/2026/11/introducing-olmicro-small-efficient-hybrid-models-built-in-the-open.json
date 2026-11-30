@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "b0781d4fb6cfd1395c8e",
+  "slug": "introducing-olmicro-small-efficient-hybrid-models-built-in-the-open",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/introducing-olmicro-small-efficient-hybrid-models-built-in-the-open/",
+    "en": "/forum/en/ai/introducing-olmicro-small-efficient-hybrid-models-built-in-the-open/"
+  },
+  "locales": {
+    "ar": {
+      "title": "إطلاق Olmicro: نماذج لغوية هجينة صغيرة ومفتوحة المصدر من Ai2",
+      "description": "تطلق Ai2 مجموعة Olmicro من النماذج اللغوية الهجينة الصغيرة (275 مليون إلى 2.7 مليار معامل)، مبنية على معمارية Gated DeltaNet لتقليل استهلاك الذاكرة ودعم سياق 64K.",
+      "deck": "تقدم Ai2 مجموعة Olmicro، وهي خمسة نماذج لغوية أساسية مفتوحة بالكامل، مصممة لتمكين الباحثين من دراسة تعلم النماذج اللغوية باستخدام موارد حاسوبية متواضعة.",
+      "summaryBullets": [
+        "تتضمن المجموعة خمسة أحجام من 275 مليون إلى 2.7 مليار معامل، جميعها تدعم أطوال سياق تصل إلى 64 ألف رمز.",
+        "تعتمد النماذج على معمارية هجينة تجمع بين 80% من طبقات Gated DeltaNet المتكررة و20% من طبقات الانتباه الكامل.",
+        "أداء Olmicro 2.7B يضاهي نماذج مفتوحة أقوى بحجم مشابه، مع استخدام أقل من نصف عدد رموز التدريب مقارنة بمنافسيها.",
+        "توفر Ai2 جميع نقاط الفحص الوسيطة (1,707 نقطة) وبيانات التدريب والكود، مما يسهل البحث في تطور القدرات اللغوية."
+      ],
+      "sections": [
+        {
+          "heading": "إطلاق مجموعة نماذج Olmicro",
+          "paragraphs": [
+            {
+              "text": "أعلنت مؤسسة Ai2 عن إطلاق Olmicro، وهي مجموعة من خمسة نماذج لغوية أساسية مفتوحة بالكامل، تتراوح أحجامها بين 275 مليون و2.7 مليار معامل. تهدف هذه المبادرة إلى توفير أدوات بحثية دقيقة للباحثين والمطورين، تتيح لهم دراسة كيفية تعلم النماذج اللغوية الحديثة وتكييفها باستخدام موارد حاسوبية معقولة، بعيداً عن الحاجة إلى بنية تحتية ضخمة.",
+              "links": [
+                {
+                  "text": "Ai2",
+                  "url": "https://huggingface.co/allenai"
+                },
+                {
+                  "text": "Olmicro",
+                  "url": "https://github.com/allenai/olmicro"
+                }
+              ]
+            },
+            {
+              "text": "تأتي هذه الخطوة استجابةً لطلب متزايد من مجتمع البحث العلمي على نماذج صغيرة ومفتوحة يمكن دراستها على أجهزة متواضعة. وتعتبر Olmicro امتداداً لسلسلة Pythia التي أطلقتها Ai2 عام 2023، والتي أصبحت مرجعاً واسعاً لدراسة تذكّر المعلومات وتطوير القدرات، لكن النماذج اللغوية تطورت بشكل كبير منذ ذلك الحين، مما استدعى تحديثاً جذرياً في المنهجية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "المعمارية الهجينة وكفاءة الذاكرة",
+          "paragraphs": [
+            {
+              "text": "تعتمد جميع نماذج Olmicro على معمارية هجينة تجمع بين طبقات Gated DeltaNet المتكررة وطبقات الانتباه الكامل. تحديداً، تتكون البنية من 80% من طبقات Gated DeltaNet و20% من طبقات الانتباه الكامل، بناءً على معمارية Olmo Hybrid السابقة. تتيح هذه التركيبة للنماذج التعامل مع مدخلات طويلة بكفاءة أعلى، حيث تحافظ الطبقات المتكررة على تمثيل ثابت الحجم للرموز السابقة بغض النظر عن طول الإدخال.",
+              "links": []
+            },
+            {
+              "text": "تهدف هذه التصميمات إلى تقليل استهلاك ذاكرة GPU بشكل كبير عند معالجة المستندات الطويلة. في حين تتطلب طبقات الانتباه الكامل تخزين ذاكرة مفاتيح-قيم (KV Cache) تنمو مع طول النص، فإن الطبقات المتكررة تقلل من هذه الحاجة، مما يجعل التعامل مع سياقات طويلة عملية أكثر واقعية على الأجهزة ذات الذاكرة المحدودة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "منهجية التدريب والموارد",
+          "paragraphs": [
+            {
+              "text": "خضعت جميع الأحجام الخمسة (275M، 450M، 810M، 1.4B، و2.7B) لنفس منهجية التدريب المكونة من ثلاث مراحل. شملت مرحلة ما قبل التدريب ما بين 423 ملياراً و5.07 تريليون رمز، تلتها مرحلة تدريب وسيطة بإضافة 100 مليار رمز منسّق، ثم مرحلة تمديد السياق الطويل بإضافة 100 مليار رمز أخرى لتمكين النماذج من التعامل مع سياقات تصل إلى 64 ألف رمز.",
+              "links": []
+            },
+            {
+              "text": "تتطلب عملية تدريب أصغر نموذج (275M) يوماً واحداً تقريباً على عقدة واحدة من NVIDIA B300 مجهزة بثمانية وحدات معالجة رسومية، بينما يستغرق تدريب أكبر نموذج (2.7B) أسبوعاً على 16 عقدة مماثلة. كما تتيح Ai2 الوصول إلى 1,707 نقطة فحص وسيطة محفوظة كل 1,000 خطوة تدريب، مما يسمح للباحثين بتتبع ظهور القدرات اللغوية في مراحل محددة أو استئناف عمليات التدريب من نقاط محددة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الأداء والمقارنة مع المنافسين",
+          "paragraphs": [
+            {
+              "text": "تقييمت نماذج Olmicro جنباً إلى جنب مع 37 نموذجاً أساسياً مفتوحاً آخر باستخدام مجموعة معايير OlmoBaseEval، التي تغطي الأسئلة متعددة الخيارات، وفهم القراءة، والرياضيات، والبرمجة. أظهرت النتائج أن Olmicro 2.7B يتنافس بقوة مع النماذج المفتوحة القوية ذات الحجم المماثل، حيث حقق متوسط 56.5 نقطة، وهو ما يضاهي أداء SmolLM3 3B (56.7 نقطة) تقريباً، لكن باستخدام أقل من نصف عدد رموز التدريب (5.27 تريليون مقابل 11.2 تريليون).",
+              "links": []
+            },
+            {
+              "text": "تتميز النماذج بأداء قوي بشكل خاص في مهام فهم القراءة والإجابة على الأسئلة. في مجموعة مهام الإجابة التوليدية، سجل Olmicro 2.7B نتيجة 68.6، متفوقاً على SmolLM3 3B (67.8) وQwen2.5 3B (64.5). كما أظهرت النماذج أداءً قابلاً للمقارنة مع خطوط الأساس الأخرى في مهام السياق الطويل، متفوقة على معظم النماذج الأساسية المماثلة في الحجم على معايير HELMET وRULER عند طول سياق 32,768 رمزاً.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الشفافية والموارد المفتوحة",
+          "paragraphs": [
+            {
+              "text": "تلتزم Ai2 بفتح العملية التدريبية بالكامل، حيث توفر جميع النماذج الخمسة، ونقاط الفحص الوسيطة، وبيانات التدريب، والكود المصدري، ونتائج التقييم. يهدف هذا النهج إلى تسهيل عمل المختبرات الأكاديمية والمطورين المستقلين، وتمكينهم من اختبار تقنيات تدريب جديدة وبناء نماذج لتطبيقاتهم الخاصة دون الحاجة إلى وصول إلى قدرات حوسبة على مستوى الحدود التقنية (Frontier-scale).",
+              "links": []
+            },
+            {
+              "text": "تُعد Olmicro أول إصدار ضمن سلسلة \"Beyond the Model\"، وهي أسبوع من الإصدارات البحثية المفتوحة بالكامل، مصممة لتعزيز الشفافية والمساءلة في مجال الذكاء الاصطناعي. توفر هذه الموارد إطاراً متكاملاً للبحث في كيفية تطور النماذج اللغوية، مما يجعلها منصة اختبار قيمة للتجارب الصغيرة النطاق.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "قابلية التعميم والتوقعات",
+          "paragraphs": [
+            {
+              "text": "يوفر تدريب جميع الأحجام الخمسة بمنهجية متسقة رؤى قيمة حول كيفية توسع الأداء مع حجم النموذج. أظهرت الدراسات أن خط الاتجاه الملائم لنتائج النماذج الأربعة الأصغر يمكنه التنبؤ بدقة بنتيجة Olmicro 2.7B على OlmoBaseEval ضمن هامش خطأ 0.3 نقطة فقط. هذه القابلية للتنبؤ تجعل Olmicro أداة مفيدة لفهم ديناميكيات التعلم في النماذج اللغوية الكبيرة عبر تجارب صغيرة.",
+              "links": []
+            },
+            {
+              "text": "كما كشفت التجارب أن العديد من القدرات اللغوية تبدأ بالظهور بوضوح حتى في حجم 275 مليون معامل. فالنموذج الأصغر يجيب على الأسئلة متعددة الخيارات بدقة تتجاوز الصدفة بكثير، ويحل مسائل رياضية وبرمجية كانت النماذج القديمة مثل Pythia تعجز عنها. وعلى الرغم من تأخرها قليلاً عن بعض النماذج المدربة بتركيز أكبر على الرياضيات والبرمجة، إلا أن تجارب ما بعد التدريب أظهرت إمكانية تحسين أداء الرياضيات بشكل كبير بموارد حاسوبية إضافية قليلة.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "النماذج اللغوية",
+        "Ai2",
+        "Olmicro",
+        "مصادر مفتوحة",
+        "معمارية هجينة",
+        "Gated DeltaNet"
+      ],
+      "entities": [
+        "Ai2",
+        "Olmicro",
+        "Pythia",
+        "SmolLM3",
+        "Qwen2.5",
+        "NVIDIA B300",
+        "OlmoBaseEval"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "30 نوفمبر 2026",
+      "modifiedLabel": "30 نوفمبر 2026",
+      "readMinutes": 5,
+      "wordCount": 806
+    },
+    "en": {
+      "title": "Introducing Olmicro: Small, Efficient Hybrid Models Built in the Open",
+      "description": "Explore Olmicro, a suite of five fully open hybrid language models ranging from 275M to 2.7B parameters designed for researchers on modest hardware.",
+      "deck": "A new suite of five fully open base language models has been released to help academic labs and independent developers study model learning and experiment with modern architectures using modest compute resources.",
+      "summaryBullets": [
+        "Olmicro includes five fully open base language models ranging from 275 million to 2.7 billion parameters.",
+        "The models utilize a hybrid architecture featuring 80% recurrent Gated DeltaNet layers and 20% full-attention layers.",
+        "All five models support context lengths of up to 64,000 tokens while reducing memory requirements for long inputs.",
+        "The complete training process, 1,707 intermediate checkpoints, training data, code, and evaluation results have been released."
+      ],
+      "sections": [
+        {
+          "heading": "Bringing Modern Open Research to Modest Hardware",
+          "paragraphs": [
+            {
+              "text": "A new suite of five fully open base language models known as Olmicro has been officially launched to provide researchers and developers with a way to study and adapt modern language models using modest compute resources. Released through the [Hugging Face Blog](https://huggingface.co/blog/allenai/olmicro), the suite spans model sizes from 275 million to 2.7 billion parameters.",
+              "links": [
+                {
+                  "text": "Hugging Face Blog",
+                  "url": "https://huggingface.co/blog/allenai/olmicro"
+                }
+              ]
+            },
+            {
+              "text": "Model suites trained with a consistent recipe across multiple sizes offer a controlled environment to investigate how language models learn. While older generational suites like Pythia became widely used, language models have advanced considerably since their introduction. Olmicro aims to bring that foundational research approach to a newer generation of language models.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Hybrid Architecture and Long-Context Efficiency",
+          "paragraphs": [
+            {
+              "text": "All five Olmicro models share a hybrid architecture that combines 80% recurrent Gated DeltaNet layers with 20% full-attention layers, building directly upon the existing Olmo Hybrid design. Furthermore, the architecture entirely dispenses with positional encodings.",
+              "links": []
+            },
+            {
+              "text": "Standard transformer models use full attention in every layer and maintain a key-value cache that expands alongside input length, which can consume substantial GPU memory during long documents. By utilizing an increased ratio of recurrent Gated DeltaNet layers, Olmicro maintains a fixed-size representation of earlier tokens in four out of five layers, significantly reducing the memory required to work with extended inputs.",
+              "links": []
+            },
+            {
+              "text": "Every model in the suite natively supports context lengths of up to 64K tokens, matching strong open base models of similar size while training on substantially fewer tokens than many comparable peers.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Training Process, Checkpoints, and Code Availability",
+          "paragraphs": [
+            {
+              "text": "The development team has made the entire training ecosystem fully accessible. Developers and academic researchers can examine the complete training process, evaluation results, training data, and the [Code](https://github.com/allenai/olmicro) associated with the release.",
+              "links": [
+                {
+                  "text": "Code",
+                  "url": "https://github.com/allenai/olmicro"
+                }
+              ]
+            },
+            {
+              "text": "All five sizes—275M, 450M, 810M, 1.4B, and 2.7B parameters—undergo the exact same three-stage recipe. Pretraining covers between 423 billion and 5.07 trillion tokens depending on scale, followed by a mid-training stage adding 100 billion curated tokens, and a long-context extension adding another 100 billion tokens to reach the 64K token limit.",
+              "links": []
+            },
+            {
+              "text": "Pretraining the smallest 275M model requires roughly one day on a single eight-GPU NVIDIA B300 node, whereas training the largest 2.7B version takes about a week across 16 nodes. Across these stages, a total of 1,707 intermediate checkpoints are being released, saved every 1,000 training steps to allow researchers to study capability emergence.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Performance and Evaluation Benchmarks",
+          "paragraphs": [
+            {
+              "text": "Evaluation data compiled alongside 37 other open base models demonstrates that Olmicro performs competitively despite training on fewer tokens. For example, Olmicro 2.7B averages 56.5 across the evaluation benchmark's task clusters, roughly matching other similarly sized contemporary models while using less than half the training tokens.",
+              "links": []
+            },
+            {
+              "text": "The suite excels particularly in reading comprehension and generative question-answering workloads. Additionally, experiments show that even the smallest variants in the Olmicro [Models](https://huggingface.co/collections/allenai/olmicro) collection can be post-trained to significantly elevate mathematical reasoning capabilities using minimal compute resources.",
+              "links": [
+                {
+                  "text": "Models",
+                  "url": "https://huggingface.co/collections/allenai/olmicro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Open Research and Transparency Initiatives",
+          "paragraphs": [
+            {
+              "text": "The release marks the first chapter in a broader initiative focused on open AI research. Detailed technical documentation and further insights can be found in the [Tech Report](https://allenai.org/papers/olmicro), providing academic labs with transparent access to modern small-scale architecture designs.",
+              "links": [
+                {
+                  "text": "Tech Report",
+                  "url": "https://allenai.org/papers/olmicro"
+                }
+              ]
+            },
+            {
+              "text": "By sharing intermediate checkpoints, evaluation results, and architectural details, the project aims to foster deeper exploration into how models learn and acquire complex reasoning capabilities without requiring frontier-scale compute infrastructure.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Olmicro",
+        "Hugging Face",
+        "Artificial Intelligence",
+        "Open Source AI",
+        "Language Models",
+        "Hybrid Architecture",
+        "Machine Learning"
+      ],
+      "entities": [
+        "Olmicro",
+        "Hugging Face",
+        "NVIDIA",
+        "Pythia",
+        "Olmo Hybrid"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "November 30, 2026",
+      "modifiedLabel": "November 30, 2026",
+      "readMinutes": 3,
+      "wordCount": 648
+    }
+  },
+  "datePublished": "2026-11-30T22:00:03.451804+03:00",
+  "dateModified": "2026-11-30T22:00:03.451804+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/11/introducing-olmicro-small-efficient-hybrid-models-built-in-the-open/hero.webp",
+    "card": "/forum/assets/posts/2026/11/introducing-olmicro-small-efficient-hybrid-models-built-in-the-open/card.webp",
+    "social": "/forum/assets/posts/2026/11/introducing-olmicro-small-efficient-hybrid-models-built-in-the-open/social.jpg",
+    "alt": {
+      "ar": "إطلاق Olmicro: نماذج لغوية هجينة صغيرة ومفتوحة المصدر من Ai2",
+      "en": "Introducing Olmicro: Small, Efficient Hybrid Models Built in the Open"
+    },
+    "credit": "Hugging Face Blog",
+    "sourceUrl": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mj89xo31ZYOSi_sZPnyRM.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": []
+  },
+  "sources": [
+    {
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/allenai/olmicro",
+      "type": "official",
+      "title": "Introducing Olmicro: Small, efficient hybrid models built in the open"
+    }
+  ],
+  "sourceUrl": "https://huggingface.co/blog/allenai/olmicro",
+  "sourceTitle": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+  "trendScore": 108.57,
+  "verification": {
+    "confidence": 0.98,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-11-30T19:00:03+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/11/introducing-olmicro-small-efficient-hybrid-models-built-in-the-open.json"
+}
