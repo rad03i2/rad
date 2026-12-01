@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "3d242229acbf062f4c66",
+  "slug": "docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
+    "en": "/forum/en/ai/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/"
+  },
+  "locales": {
+    "ar": {
+      "title": "ثغرة في أدوات Docker Sandboxes تهدد بتسريب مفاتيح واجهات برمجة التطبيقات للذكاء الاصطناعي",
+      "description": "اكتشفت ثغرة أمنية في أدوات Docker Sandboxes المخصصة لتشغيل وكلاء الذكاء الاصطناعي، مما قد يؤدي إلى تسريب مفاتيح API الخاصة بالمطورين عبر تحديثات خبيثة.",
+      "deck": "تتيح الثغرة الأمنية المسجلة تحت المعرف CVE-2026-136998 لمهاجمين توزيع تحديثات خبيثة لحزم وكلاء الطرف الثالث لسرقة مفاتيح واجهات برمجة التطبيقات للمطورين دون إظهار أي تنبيهات.",
+      "summaryBullets": [
+        "اكتشاف ثغرة أمنية في أدوات Docker Sandboxes لتشغيل وكلاء الذكاء الاصطناعي في بيئات معزولة.",
+        "تعتمد الثغرة على إعادة استخدام موافقة الاعتمادات وغياب عمليات التحقق الحرجة عند التحديثات.",
+        "تأثر 13 خدمة مدمجة برمجياً بهذا الخلل، شملت شركات وأدوات بارزة في مجال الذكاء الاصطناعي والبرمجة.",
+        "أصدرت المنصة التحديث رقم 0.55.0 لمعالجة المشكلة مع توجيه المطورين بمراجعة الصلاحيات وتدوير المفاتيح."
+      ],
+      "sections": [
+        {
+          "heading": "تفاصيل الثغرة الأمنية في إدارة الاعتمادات",
+          "paragraphs": [
+            {
+              "text": "تم رصد ثغرة أمنية حرجة في أداة Docker Sandboxes المستخدمة لتشغيل وكلاء البرمجة المدعومة بالذكاء الاصطناعي ضمن بيئات معزولة. وبحسب التقارير التقنية، فإن هذا الخلل يمكن أن يؤدي إلى تسريب مفاتيح واجهات برمجة التطبيقات (API) الخاصة بالمطورين لصالح مهاجمين يعمدون إلى توزيع تحديثات خبيثة تستهدف حزم وكلاء الطرف الثالث، وفقاً لما أوضحته شركة الأمن السيبراني Endor Labs explains.",
+              "links": [
+                {
+                  "text": "Endor Labs explains",
+                  "url": "https://www.endorlabs.com/learn/cve-2026-136998-docker-sandboxes"
+                }
+              ]
+            },
+            {
+              "text": "تكمن جذور المشكلة في الكيفية التي تعيد بها بيئة التشغيل استخدام اعتمادات الاعتماد المعتمدة، إلى جانب الافتقار إلى تدقيق أمني حاسم. فعندما يمنح المطور الموافقة لحزمة معينة، تسجل المنصة النطاق المسموح له بتلقي المفتاح، ولكن في عمليات التشغيل اللاحقة، يقتصر الفحص على التأكد ممّا إذا كان المطور قد وافق على خدمة الذكاء الاصطناعي فحسب، متجاهلة أي تغييرات لاحقة في الوجهة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "آلية الاستغلال وسلوك السجلات المضللة",
+          "paragraphs": [
+            {
+              "text": "في حال قام المطور بتثبيت تحديث لحزمة معينة يغير وجهة الاتصال نحو خادم خارجي يقع تحت سيطرة المخترق، فإن البروكسي الخاص بالمنصة سيقوم بإرسال مفتاح API الحقيقي مباشرة ودون إرسال أي إشعار أو تنبيه جديد للمطور.",
+              "links": []
+            },
+            {
+              "text": "علاوة على ذلك، فإن سجلات السياسة والتشغيل ستبدو طبيعية تماماً ومضللة؛ إذ تظهر أن الاتصال قد تم السماح به بشكل الاعتيادي، دون الإشارة أبداً إلى أن النظام قام بتضمين وإرسال مفتاح المطور السري مع الطلب الموجه لذلك الخادم الخارجي. وقد تم رصد هذا السلوك الخفي وتحليله بدقة من قبل الباحثين.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "اكتشاف الثغرة والنطاق المتضرر",
+          "paragraphs": [
+            {
+              "text": "تم تتبع هذه الثغرة الأمنية تحت المعرف الرسمي CVE-2026-136998، حيث جرى اكتشافها لأول مرة بواسطة الباحث Payton Kennedy التابع لشركة الأمن السيبراني، والذي نجح في إثبات صحة الاستغلال مستخدماً مفتاحاً وهمياً لخدمة Anthropic.",
+              "links": []
+            },
+            {
+              "text": "أشار الباحث إلى أن هذا الخلل البرمجي تم إدخاله في الأساس بدءاً من الإصدار 0.43.0 من بيئة التطوير. وتأثرت بها نحو 13 خدمة مدمجة تشترك في ذات الكود المسؤول عن معالجة الاعتمادات، متضمنة خدمات واسعة الانتشار مثل Anthropic وCopilot وCursor وDevin وDroid وGitHub وGoogle وGroq وMistral وNebius وOpenAI وOpenRouter وxAI.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "المخاطر المحتملة على المطورين والمؤسسات",
+          "paragraphs": [
+            {
+              "text": "يمكن أن يتسبب الاستجابة الناجحة لمثل هذه الهجمات عبر سرقة مفتاح مزود الذكاء الاصطناعي في تحميل الضحية تكاليف مالية باهظة ومبالغ طائلة ناتجة عن الاستخدام غير المصرح به للحساب.",
+              "links": []
+            },
+            {
+              "text": "كما أن سرقة رموز الوصول مثل رموز GitHub قد تمنح الجهات المهاجمة صلاحيات خطيرة تتيح لها الولوج الكامل إلى المستودعات البرمجية الخاصة بالضحايا، شريطة أن تقع تلك العمليات ضمن النطاق المسموح به لرمز الوصول المسروق.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الإصلاحات والتدابير الوقائية المطلوبة",
+          "paragraphs": [
+            {
+              "text": "فور تلقي البلاغ من الباحث الأمني، سارعت الجهة المطورة للمشروع بالاستجابة وطرحت تحديثاً عاجلاً لمعالجة الخلل البرمجي في الإصدار المعروف باسم version 0.55.0، والذي تم إطلاقه رسمياً في الثلاثين من شهر نوفمبر.",
+              "links": [
+                {
+                  "text": "version 0.55.0",
+                  "url": "https://docs.docker.com/ai/sandboxes/release-notes#0550"
+                }
+              ]
+            },
+            {
+              "text": "يضمن الإصدار الأحدث من البيئة أن عملية حقن اعتمادات الحزم تحترم تماماً الوجهات المعتمدة بصفة منفصلة لكل من مفاتيح واجهات برمجة التطبيقات وربط الاعتمادات عبر بروتوكول OAuth، مع التعامل مع أي ربط يفتقر إلى وجهات معتمدة باعتباره مفقوداً.",
+              "links": []
+            },
+            {
+              "text": "تُنصح قواعد المستخدمين والمطورين بالمسارعة إلى ترقية الأدوات فوراً نحو الإصدارات الآمنة، مع ضرورة مراجعة كافة موافقة الاعتمادات التي منحت مسبقاً لحزم الطرف الثالث، وإجراء تدوير للمفاتيح كإجراء احترازي في حال رصد أي تعديلات مشبوهة.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Docker",
+        "ثغرة أمنية",
+        "ذكاء اصطناعي",
+        "أمن المعلومات",
+        "تطوير البرمجيات"
+      ],
+      "entities": [
+        "Docker Sandboxes",
+        "Endor Labs",
+        "Payton Kennedy",
+        "Anthropic",
+        "GitHub",
+        "OpenAI"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "2 ديسمبر 2026",
+      "modifiedLabel": "2 ديسمبر 2026",
+      "readMinutes": 3,
+      "wordCount": 562
+    },
+    "en": {
+      "title": "Docker Sandboxes Bug Leaks AI API Keys via Malicious Updates",
+      "description": "A security vulnerability in Docker Sandboxes could leak developers' sensitive AI API keys to attackers distributing malicious third-party agent kit updates.",
+      "deck": "A recently resolved vulnerability in Docker Sandboxes could have allowed malicious updates to third-party agent kits to silently siphon developers' AI API keys without triggering new approval prompts or logging suspicious credential injections.",
+      "summaryBullets": [
+        "A vulnerability tracked as CVE-2026-136998 affected Docker Sandboxes, a tool designed for running AI coding agents inside isolated environments.",
+        "The flaw originated from credential reuse behavior and missing checks, causing Docker's proxy to forward real API keys to changed server destinations without prompting developers.",
+        "Application security firm Endor Labs discovered the issue, noting that policy logs recorded connections as allowed without mentioning credential injections.",
+        "Docker addressed the security gap by releasing version 0.55.0, prompting users to upgrade and review previous credential approvals."
+      ],
+      "sections": [
+        {
+          "heading": "Overview of the Docker Sandboxes Vulnerability",
+          "paragraphs": [
+            {
+              "text": "A newly disclosed security flaw in Docker Sandboxes—a tool utilized by developers for running AI coding agents in isolated environments—exposed a pathway where developers' API keys could be leaked to malicious actors distributing updates to third-party agent kits. Detailed analysis by application security firm Endor Labs explains how the vulnerability bypasses regular approval workflows during subsequent runs of modified kits.",
+              "links": [
+                {
+                  "text": "Endor Labs explains",
+                  "url": "https://www.endorlabs.com/learn/cve-2026-136998-docker-sandboxes"
+                }
+              ]
+            },
+            {
+              "text": "Tracked officially as CVE-2026-136998, the security defect was discovered by Payton Kennedy, a researcher at Endor Labs, who successfully demonstrated the exploit mechanism using a dummy Anthropic key. According to findings, the faulty code responsible for the vulnerability was originally introduced in Docker Sandboxes version 0.43.0, impacting several built-in services that shared the same flawed credential-handling code.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Mechanism Behind the Credential Leak",
+          "paragraphs": [
+            {
+              "text": "The core of the vulnerability stems from how Docker Sandboxes handles credential approvals and the absence of critical validation checks. When a developer initially approves a kit, Docker registers which specific domains are permitted to receive the associated API key. However, during subsequent executions, the system merely checks whether the developer has approved the broader AI service, failing to verify if the destination endpoint has changed.",
+              "links": []
+            },
+            {
+              "text": "Consequently, if an updated kit modifies the target destination to an attacker-controlled server, Docker's internal proxy automatically sends the valid API key without prompting the developer for confirmation. Adding to the risk, policy logs document the connection as an ordinary permitted request, entirely omitting any notice that a confidential credential was bundled and transmitted along with the request traffic.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Impacted Services and Potential Risks",
+          "paragraphs": [
+            {
+              "text": "According to researcher Payton Kennedy, CVE-2026-136998 affected 13 distinct built-in services that relied on the vulnerable credential-handling mechanism. The impacted ecosystem includes popular platforms and developer tools such as Anthropic, Copilot, Cursor, Devin, Droid, GitHub, Google, Groq, Mistral, Nebius, OpenAI, OpenRouter, and xAI.",
+              "links": []
+            },
+            {
+              "text": "The successful exploitation of this flaw carries significant financial and operational consequences. A compromised AI provider key could be leveraged to incur unauthorized charges against the victim's account, while a hijacked GitHub token could grant unauthorized access to sensitive code repositories depending on the scope assigned to the token.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Docker's Patch and Remediation Guidance",
+          "paragraphs": [
+            {
+              "text": "Following the responsible disclosure, Docker moved quickly to address the issue. The project team pushed out a security update in version 0.55.0, which was officially made available to users on November 30. This release ensures that kit credential injection strictly respects the distinct destinations approved for API keys and OAuth within credential bindings, while treating any bindings lacking approved destinations as missing.",
+              "links": [
+                {
+                  "text": "version 0.55.0",
+                  "url": "https://docs.docker.com/ai/sandboxes/release-notes#0550"
+                }
+              ]
+            },
+            {
+              "text": "Security experts advise all users of the tool to upgrade their installations immediately to version 0.55.0 and audit any credential approvals previously granted to third-party kits. If any suspicious configuration or destination modifications are discovered on a kit, security professionals recommend rotating the potentially exposed keys out of an abundance of caution.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Docker",
+        "Sandboxes",
+        "API Keys",
+        "Vulnerability",
+        "Cybersecurity",
+        "AI Coding Agents",
+        "Endor Labs"
+      ],
+      "entities": [
+        "Docker",
+        "Endor Labs",
+        "Payton Kennedy",
+        "Anthropic",
+        "GitHub",
+        "OpenAI"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 2, 2026",
+      "modifiedLabel": "December 2, 2026",
+      "readMinutes": 3,
+      "wordCount": 584
+    }
+  },
+  "datePublished": "2026-12-02T01:20:24.905899+03:00",
+  "dateModified": "2026-12-02T01:20:24.905899+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/hero.webp",
+    "card": "/forum/assets/posts/2026/12/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/card.webp",
+    "social": "/forum/assets/posts/2026/12/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/social.jpg",
+    "alt": {
+      "ar": "ثغرة في أدوات Docker Sandboxes تهدد بتسريب مفاتيح واجهات برمجة التطبيقات للذكاء الاصطناعي",
+      "en": "Docker Sandboxes Bug Leaks AI API Keys via Malicious Updates"
+    },
+    "credit": "BleepingComputer",
+    "sourceUrl": "https://www.bleepstatic.com/content/hl-images/2026/12/01/Docker.jpg",
+    "sourceType": "journalism",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/inline-01.webp",
+        "width": 1177,
+        "height": 1050,
+        "alt": {
+          "ar": "ثغرة في أدوات Docker Sandboxes تهدد بتسريب مفاتيح واجهات برمجة التطبيقات للذكاء الاصطناعي",
+          "en": "Attack flow"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من BleepingComputer",
+          "en": "Attack flow Source: Endor Labs"
+        },
+        "credit": "BleepingComputer",
+        "sourceUrl": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
+        "originalUrl": "https://www.bleepstatic.com/images/news/u/1220909/2026/November/attackflow.jpg"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
+      "type": "journalism",
+      "title": "Docker Sandboxes bug could leak AI API keys via malicious updates"
+    }
+  ],
+  "sourceUrl": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates",
+  "sourceTitle": "Docker Sandboxes bug could leak AI API keys via malicious updates",
+  "trendScore": 101.93,
+  "verification": {
+    "confidence": 0.88,
+    "reason": "trusted_journalism_single_source",
+    "official": false
+  },
+  "generation": {
+    "createdAt": "2026-12-01T22:20:25+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates.json"
+}
