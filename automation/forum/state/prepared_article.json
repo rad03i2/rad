@@ -1,5 +1,326 @@
 {
-  "status": "empty",
-  "cleared_at": "2026-12-02T03:21:34+00:00",
-  "last_published_story_id": "6272cc286e47c12fefd8"
+  "status": "ready",
+  "content_format_version": 3,
+  "prepared_at": "2026-12-02T03:31:02+00:00",
+  "target_publish_at": "2026-12-02T06:41:32.882644+03:00",
+  "story": {
+    "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+    "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+    "domain": "huggingface.co",
+    "summary": "",
+    "published_at": "2026-12-01T15:50:26+00:00",
+    "discovered_at": "2026-12-01T15:58:57+00:00",
+    "source": {
+      "name": "Hugging Face Blog",
+      "feed": "https://huggingface.co/blog/feed.xml",
+      "type": "official",
+      "trust": 0.98,
+      "priority": 26,
+      "defaultCategory": "ai"
+    },
+    "category": "ai",
+    "category_label": "الذكاء الاصطناعي",
+    "score": 59,
+    "verification": {
+      "confidence": 0.98,
+      "reason": "official_source",
+      "official": true,
+      "single_source_trusted": true,
+      "publish_eligible": true,
+      "corroborating_sources": []
+    },
+    "status": "incoming",
+    "id": "167cc122864d48b1c744",
+    "trend": {
+      "score": 99.46,
+      "age_hours": 11.67,
+      "corroboration_count": 0,
+      "entity_momentum": 0,
+      "category_boost": 10
+    }
+  },
+  "source_pack": [
+    {
+      "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+      "name": "Hugging Face Blog",
+      "domain": null,
+      "kind": "official",
+      "type": "official",
+      "feed_title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+      "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+      "ok": true
+    }
+  ],
+  "editions": {
+    "ar": {
+      "title": "إي بي إم تعزز أداء وكلاء الذكاء الاصطناعي عبر تحسين الإعدادات",
+      "description": "كشفت أبحاث إي بي إم عن كيفية تحسين أداء وكيل CUGA باستخدام نموذج GPT-OSS-120B عبر تعديل الهارنس. النتائج أظهرت قفزة في مهام متعددة القفزات دون تغيير النموذج الأساسي.",
+      "deck": "تُظهر دراسة جديدة من مختبرات إي بي إم أن تحسين بنية الوكيل (Harness) يمكن أن يسد الفجوة بين النماذج المفتوحة المصدر والنماذج المتقدمة، دون الحاجة لتغيير النموذج نفسه.",
+      "summary_bullets": [
+        "تحسينات على اختيار الأدوات وتنفيذ المهام رفعت نسبة نجاح المهام متعددة القفزات من 19% إلى 52.8%.",
+        "اعتمدت الدراسة على ثلاث إعدادات رئيسية: استدعاء الدوال الأصلي، واختيار الأدوات المختصرة، وخط الإجابة النهائي.",
+        "تفوق وكيل CUGA على وكيل LangGraph ReAct في جميع قدرات تقييم VAKRA الأربعة باستخدام نفس النموذج.",
+        "النتائج تؤكد أهمية الهارنس في النماذج المفتوحة المصدر التي تتطلب دقة عالية في بيئات الشركات."
+      ],
+      "sections": [
+        {
+          "heading": "تحسين الهارنس بدلاً من تغيير النموذج",
+          "paragraphs": [
+            {
+              "text": "طرح فريق البحث في إي بي إم سؤالاً محورياً: إلى أي مدى يمكن تحسين أداء وكيل ذكاء اصطناعي دون المساس بالنموذج الذي يشغّله؟ اختبر الفريق وكيل CUGA مفتوح المصدر على معيار VAKRA باستخدام نموذج GPT-OSS-120B. بدلاً من استبدال النموذج، ركزوا على تحسين الهارنس، وهو الإطار الذي يتحكم في كيفية اختيار الوكيل للأدوات، وتنفيذ المهام متعددة الخطوات، وإنتاج الإجابات النهائية. هذه التحسينات ليست حلولاً مخصصة لمعيار معين، بل هي خيارات إعداد قابلة لإعادة الاستخدام.",
+              "links": [
+                {
+                  "text": "إي بي إم",
+                  "url": "https://huggingface.co/ibm-research"
+                },
+                {
+                  "text": "CUGA",
+                  "url": "https://github.com/cuga-project/cuga-agent"
+                }
+              ]
+            },
+            {
+              "text": "أظهرت النتائج أن CUGA يتفوق حالياً على وكيل LangGraph ReAct الذي يستخدم نفس النموذج في جميع القدرات الأربع التي يقيسها VAKRA. في المهام متعددة القفزات (Multihop tasks)، ارتفعت نسبة النجاح من 19% إلى 52.8%. جميع هذه التحسينات متاحة كمصدر مفتوح، مع الحفاظ على التكامل الخاص بـ VAKRA في مكيّف منفصل.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "لماذا يهم الهارنس للنماذج المفتوحة المصدر",
+          "paragraphs": [
+            {
+              "text": "يتكون الوكيل من النموذج والهارنس. الهارنس هو الذي يحدد ما يراه النموذج، وكيف يستدعي الأدوات، وكيف يقدم إجابته النهائية. النماذج المتقدمة (Frontier models) تتسامح أكثر مع الهارنس الضعيف، لكن النماذج المفتوحة المصدر في نطاق 100B غالباً لا تستطيع ذلك. العديد من المؤسسات تفضل استخدام النماذج المفتوحة المصدر لأسباب تتعلق بالتكلفة، والخصوصية، أو النشر على الخوادم المحلية (On-premises).",
+              "links": []
+            },
+            {
+              "text": "أراد الباحثون معرفة مقدار الفجوة التي يمكن للهارنس سدّها عندما يبقى النموذج ثابتاً. وفّر معيار VAKRA طريقة لقياس ذلك، حيث يقيّم الوكلاء على أربع قدرات: واجهات برمجة تطبيقات استخبارات الأعمال (BI)، ومهام اختيار الأدوات، والمهام متعددة القفزات، والمهام متعددة القفزات عبر مصادر متعددة مع الالتزام بسياسات محددة. لضمان العدالة، قارن الفريق CUGA وكيل مرجعي يستخدم نفس النموذج، وهو وكيل LangGraph ReAct على GPT-OSS-120B.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تحليل الفشل: من النموذج أم من الهارنس؟",
+          "paragraphs": [
+            {
+              "text": "في أول تجربة، استخدم الفريق CUGA كما هو دون أي تغيير. في عينة من المهام، حل CUGA 12% من مهام اختيار الأدوات و19% من المهام متعددة القفزات. في المقابل، حل الوكيل المرجعي 50.5% و25.1% على التوالي. كل حالة فشل تم فحصها أشارت إلى مشكلة في الهارنس، وليس في النموذج نفسه.",
+              "links": []
+            },
+            {
+              "text": "أحد الأسباب الرئيسية هو أن النموذج لا يستطيع الاختيار من بين مئات الأدوات التي تبدو متشابهة. يمنح VAKRA الوكيل كتالوجاً كبيراً من واجهات برمجة التطبيقات، وكثير منها له أسماء ومخططات (Schemas) متشابهة. عندما تُدخل جميع هذه الأدوات في المحفز (Prompt)، يختار النموذج الأداة الخاطئة أو يخترع الحجة (Arguments). لذلك، يحتاج اختيار الأداة إلى خطوة مستقلة قبل أن يرى النموذج الكتالوج الكامل.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "مشكلة التنفيذ أولاً بالأكواد",
+          "paragraphs": [
+            {
+              "text": "المشكلة الثانية تتعلق بالتنفيذ أولاً بالأكواد (Code-first execution)، حيث يلتزم الوكيل بسلسلة كاملة من استدعاءات الأدوات قبل رؤية أي نتيجة. افتراضياً، يكتب CUGA سكربت بايثون قصيراً يستدعي عدة أدوات بالتتابع. هذا يعمل عندما تكون الخطوات مستقلة. لكن في المهام متعددة القفزات، يحتاج كل خطوة إلى مخرجات الخطوة السابقة، لذا غالباً ما يستخدم السكربت الذي يكتبه النموذج مسبقاً قيم خاطئة. تحتاج هذه المهام إلى أن ينظر الوكيل إلى كل نتيجة قبل اتخاذ الخطوة التالية.",
+              "links": []
+            },
+            {
+              "text": "أعطت الدراسة مثالاً حقيقياً من مجموعة تدريب VAKRA: \"في الدولة التي تقع فيها جامعة هارفارد، ما هي نسبة الطالبات الجامعيات في عام 2016؟\" تتطلب هذه المهمة أداتين متتابعتين: واحدة لتحديد دولة الجامعة، والأخرى لجلب النسبة لتلك الدولة والعام. في وضع التنفيذ أولاً بالأكواد، استدعى CUGA الأداتين دون فحص النتيجة الوسيطة. أعادت الأداة الأولى {\"country_name\": \"United States of America\"}، لكن CUGA مرر السجل بأكمله للأداة الثانية بدلاً من استخراج اسم الدولة، مما أدى إلى فشل البحث.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "ثلاث إعدادات رئيسية لتحسين الأداء",
+          "paragraphs": [
+            {
+              "text": "تحول كل درس مستفاد إلى إعداد يمكن لأي نشر لـ CUGA استخدامه. أولاً، استدعاء الدوال الأصلي (Native function calling)، وهو وضع تنفيذ ثانٍ بجانب التنفيذ أولاً بالأكواد. في هذا الوضع، يقوم الوكيل باستدعاء أداة حقيقية واحدة، يفحص النتيجة، ثم يختار الاستدعاء التالي. هذا الوضع كسر سقف الأداء في المهام متعددة القفزات.",
+              "links": []
+            },
+            {
+              "text": "ثانياً، مختصر أدوات قابل للتكوين (Configurable shortlister). يقلل هذا المختصر كتالوج الأدوات إلى مجموعة صغيرة من المرشحين قبل أن يختار النموذج واحدة منها. أصبحت الاستراتيجية المستخدمة إعداداً لكل نشر، حيث يمكن اختيار إحدى ثلاث استراتيجيات مدمجة: llm حيث يختار النموذج الأدوات (الافتراضي)، أو embedding وهو بحث تشابه سريع لا يتطلب استدعاء نموذج، أو hybrid حيث يقصّر البحث التشابه القائمة ثم يختار النموذج.",
+              "links": []
+            },
+            {
+              "text": "ثالثاً، خط أنابيب الإجابة النهائية (Final-answer pipeline). خطوة واحدة مضبوطة تنتج الإجابة: صيغة إخراج صارمة، وتنظيف حتمي (Deterministic cleanup)، وبوابات إعادة محاولة. يضمن هذا أن يعطي الوكيل إجابة يمكن تقييمها، حتى عندما يفشل التنفيذ قبل اكتماله.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "النتائج والأثر على المؤسسات",
+          "paragraphs": [
+            {
+              "text": "قدر الفريق أن حوالي 45% من المكاسب جاءت من استدعاء الدوال، و30% من المختصر، و20% من خط الإجابة النهائية، و5% من تغييرات أصغر. CUGA هو هارنس لأتمتة المؤسسات، حيث يقوم الوكيل بأعمال عبر أنظمة الأعمال. VAKRA مفيد لأن مهامه لها نفس شكل تلك الأعمال. كل نقطة إعداد تتوافق مع مشكلة تواجهها فرق المؤسسات.",
+              "links": []
+            },
+            {
+              "text": "القدرة الرابعة هي الأقرب للعمل المؤسسي الحقيقي: مصادر متعددة، خطوات متعددة، وسياسة يجب الالتزام بها. وهي أيضاً القدرة التي يتفوق فيها CUGA على GPT-OSS-120B على GPT-5.5 مع وكيل ReAct، بنسبة 33.4% مقابل 28.8%. جميع الدرجات في القدرة الرابعة منخفضة، مما يعني أن هذه القدرة لم تُحل بعد. وبما أن كل إصلاح هو إعداد، لا تحتاج فرق المؤسسات إلى كتابة هارنس جديد لكل سير عمل. يمكن للفريق اختيار التنفيذ أولاً بالأكواد للخطوات المستقلة واستدعاء الدوال لسلسلة الخطوات المعتمدة، في نفس النشر.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "حدود النتائج والمقارنة مع النماذج المتقدمة",
+          "paragraphs": [
+            {
+              "text": "تأتي النتائج من معيار واحد ونموذج واحد، ولها حدود. النموذج المتقدم لا يزال أفضل في معظم القدرات. GPT-5.5 مع وكيل ReAct يسجل 50.3%، و72.2%، و54.7% في القدرات من 1 إلى 3. CUGA على GPT-OSS-120B يسجل أعلى فقط في القدرة الرابعة، بـ 33.4% مقابل 28.8%. جعل الهارنس الأفضل الفجوة مع النموذج المتقدم أصغر على نموذج مفتوح المصدر، لكنه لم يزيل الفجوة تماماً.",
+              "links": []
+            },
+            {
+              "text": "بعض الأرقام تقديرات. درجات أول تشغيل للقدرات 1 و4 هي تقديرات، لذا المكسب في هاتين القدراتين تقريبي. تقسيم المكسب بين نقاط التكوين الثلاث هو أيضاً تقدير، لأنهم لم يختبروا كل واحد على حدة. يقيّم VAKRA المهمة عن طريق إعادة تشغيل استدعاءات أدوات الوكيل والتحقق من شيئين: أولاً، يجب أن تكون الإجابة صحيحة؛ إما أن أعادت استدعاءات الأدوات جميع البيانات التي يستخدمها الحل المرجعي، أو يقرر نموذج الحكم (GPT-OSS-120B عند درجة حرارة 0) أن الإجابة تتطابق مع الإجابة المتوقعة. ثانياً، يجب أن تكون الإجابة مبنية على البيانات؛ يتحقق نموذج الحكم من أن البيانات من الأدوات تدعم الإجابة. في القدرة الرابعة، يفشل فحص قائم على القواعد أيضاً في حوار كسر فيه الوكيل سياسة استخدام الأدوات.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "إي بي إم",
+        "CUGA",
+        "VAKRA",
+        "وكلاء الذكاء الاصطناعي",
+        "النماذج المفتوحة المصدر",
+        "GPT-OSS-120B"
+      ],
+      "entities": [
+        "إي بي إم (IBM)",
+        "CUGA",
+        "VAKRA",
+        "GPT-OSS-120B",
+        "LangGraph ReAct",
+        "GPT-5.5"
+      ],
+      "article_type": "news",
+      "confidence_note": "المعلومات مستخلصة حصرياً من المدونة الرسمية لفريق إي بي إم على هاجينغ فيس. الأرقام المتعلقة بتوزيع المكاسب هي تقديرات من الفريق وليست قياسات منفصلة."
+    },
+    "en": {
+      "title": "IBM Research Tests CUGA Harness Engineering on VAKRA",
+      "description": "IBM Research evaluates how improving the open-source CUGA agent harness on the VAKRA benchmark enhances open-weight model performance without changing models.",
+      "deck": "IBM Research has detailed how targeted upgrades to the open-source CUGA agent harness can dramatically improve open-weight model performance on the VAKRA benchmark without changing the underlying model.",
+      "summary_bullets": [
+        "CUGA was tested on the VAKRA benchmark using the GPT-OSS-120B model to evaluate agent harness improvements.",
+        "The open-source adjustments enabled CUGA to outperform a LangGraph ReAct reference agent across all four VAKRA capabilities.",
+        "On multihop tasks, CUGA's success rate improved significantly from 19% to 52.8%.",
+        "Key configuration additions include native function calling, a configurable shortlister, and a final-answer pipeline."
+      ],
+      "sections": [
+        {
+          "heading": "Harness Engineering and Open-Weight Models",
+          "paragraphs": [
+            {
+              "text": "When deploying artificial intelligence agents, the architecture consists of both the underlying model and the harness. While frontier models tend to be forgiving of weak harnesses, open-weight models in the 100B parameter range often require robust oversight, particularly for enterprises deploying solutions for cost, privacy, or on-premises requirements. To explore how much performance a refined harness can rescue when the model remains constant, [IBM Research](https://huggingface.co/ibm-research) evaluated its open-source agent on the VAKRA benchmark as detailed in a recent [Hugging Face Blog](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra) publication.",
+              "links": [
+                {
+                  "text": "IBM Research",
+                  "url": "https://huggingface.co/ibm-research"
+                },
+                {
+                  "text": "Hugging Face Blog",
+                  "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra"
+                }
+              ]
+            },
+            {
+              "text": "The evaluation utilized the VAKRA benchmark to score enterprise agents across four distinct categories: business intelligence APIs, tool selection tasks, multihop tasks, and multihop tasks across multiple sources under strict operational policies. To maintain an equitable baseline, the team compared CUGA against a reference LangGraph ReAct agent utilizing the identical GPT-OSS-120B model.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Initial Performance Gaps and Root Causes",
+          "paragraphs": [
+            {
+              "text": "During initial baseline evaluations with no modifications, CUGA solved 12% of tool selection tasks and 19% of multihop tasks, compared to the reference agent's 50.5% and 25.1%. Subsequent investigation revealed that these failures stemmed from limitations in the harness rather than shortcomings in the model itself.",
+              "links": []
+            },
+            {
+              "text": "When presented with extensive tool catalogs featuring similar names and schemas, models frequently struggled to select the correct interface or generated inaccurate arguments. Furthermore, code-first execution modes committed the agent to a full chain of tool calls before observing intermediate results, creating roadblocks for sequential tasks that depend heavily on prior outputs.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Reusable Configuration Options and Improvements",
+          "paragraphs": [
+            {
+              "text": "Rather than deploying benchmark-specific patches, the engineering team transformed each identified lesson into a reusable configuration option within CUGA. These updates allow enterprise teams to seamlessly switch between different execution strategies depending on the workflow requirements of their specific deployment environments.",
+              "links": []
+            },
+            {
+              "text": "The primary configuration additions include native function calling to handle sequential conversational tasks, a flexible shortlister to streamline large tool catalogs through embedding or model-based strategies, and a final-answer pipeline designed to enforce strict formatting and cleanup rules.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Benchmark Results and Capabilities",
+          "paragraphs": [
+            {
+              "text": "With the updated configurations implemented, CUGA successfully outperformed the LangGraph ReAct agent across all four VAKRA capabilities. The most notable performance leap occurred in multihop tasks, where the success rate climbed from 19% to 52.8%. Across other domains, CUGA achieved an absolute percentage point gain of 17.5 points on tool selection and 14.7 points on multihop tasks governed by policy.",
+              "links": []
+            },
+            {
+              "text": "On capability 4—which involves multiple sources, multiple steps, and complex compliance policies—CUGA running on GPT-OSS-120B achieved a score of 33.4%, surpassing the 28.8% recorded by GPT-5.5 utilizing a traditional ReAct agent. Researchers noted that while these improvements narrowed the gap between open-weight alternatives and proprietary frontier models, a performance differential still remains.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "CUGA",
+        "VAKRA",
+        "IBM Research",
+        "Hugging Face",
+        "AI Agents",
+        "Open-Weight Models",
+        "Benchmark"
+      ],
+      "entities": [
+        "CUGA",
+        "IBM Research",
+        "Hugging Face",
+        "GPT-OSS-120B",
+        "LangGraph"
+      ],
+      "article_type": "news",
+      "confidence_note": "High confidence based entirely on the provided Hugging Face blog post source material."
+    }
+  },
+  "selected_attempts": [
+    {
+      "attempt": 1,
+      "status": "passed",
+      "errors": [],
+      "word_count_ar": 1086,
+      "word_count_en": 530
+    }
+  ],
+  "candidate_reports": [
+    {
+      "rank": 1,
+      "story_id": "167cc122864d48b1c744",
+      "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+      "status": "passed",
+      "errors": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "passed",
+          "errors": [],
+          "word_count_ar": 1086,
+          "word_count_en": 530
+        }
+      ]
+    }
+  ],
+  "slug": "harness-engineering-through-configuration-what-vakra-taught-cuga",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/harness-engineering-through-configuration-what-vakra-taught-cuga/hero.webp",
+    "card": "/forum/assets/posts/2026/12/harness-engineering-through-configuration-what-vakra-taught-cuga/card.webp",
+    "social": "/forum/assets/posts/2026/12/harness-engineering-through-configuration-what-vakra-taught-cuga/social.jpg",
+    "alt": {
+      "ar": "إي بي إم تعزز أداء وكلاء الذكاء الاصطناعي عبر تحسين الإعدادات",
+      "en": "IBM Research Tests CUGA Harness Engineering on VAKRA"
+    },
+    "credit": "Hugging Face Blog",
+    "sourceUrl": "https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/OFJ9xeeZWJLjyj_G7Gh2e.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": []
+  }
 }
