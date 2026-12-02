@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "33604c7d1eb2ca62b885",
+  "slug": "usage-reports-now-include-user-id-column",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/usage-reports-now-include-user-id-column/",
+    "en": "/forum/en/ai/usage-reports-now-include-user-id-column/"
+  },
+  "locales": {
+    "ar": {
+      "title": "GitHub يضيف عموداً معرّفاً للمستخدمين في تقارير الاستخدام",
+      "description": "أضافت GitHub عموداً جديداً لمعرّف المستخدم في تقارير الاستخدام التفصيلية لتسهيل تتبع الحسابات المحذوفة وتغيير الأسماء، مع تحديثات في أدوات إدارة المؤسسات.",
+      "deck": "أدخلت GitHub تعديلات جوهرية على تقارير الاستخدام بإضافة عمود لمعرّف الحساب، مما يعزز دقة التتبع للمؤسسات التي تعتمد على تحليلات الاستخدام.",
+      "summaryBullets": [
+        "إضافة عمود user_id بجانب اسم المستخدم في تقارير الاستخدام التفصيلية وتقارير الذكاء الاصطناعي.",
+        "السماح بتتبع الاستخدام بعد تغيير اسم المستخدم أو حذف الحساب.",
+        "إعادة ترتيب الأعمدة في التقارير، مما يتطلب تحديث السكربتات التي تعتمد على الموضع.",
+        "فصل بيانات الحسابات المحذوفة في صفوف مستقلة بدلاً من دمجها."
+      ],
+      "sections": [
+        {
+          "heading": "إضافة معرّف الحساب لتتبع الاستخدام بدقة",
+          "paragraphs": [
+            {
+              "text": "أعلنت GitHub عن تحديث جديد في نظام تقارير الاستخدام، حيث أصبح عمود اسم المستخدم (username) مرفقاً بعمود جديد يحمل معرّف الحساب (user_id). يحتوي هذا العمود على المعرّف الفريد للحساب الذي أنتج الاستخدام، ويشمل ذلك حسابات البوتات (bot accounts)، بينما يبقى فارغاً للاستخدامات غير المرتبطة بحساب محدد. يهدف هذا التغيير إلى تحسين دقة التتبع وتحليل البيانات للمؤسسات التي تعتمد على هذه التقارير. ويمكن الرجوع إلى GitHub Changelog للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "GitHub Changelog",
+                  "url": "https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "فوائد عملية لإدارة الحسابات",
+          "paragraphs": [
+            {
+              "text": "توفر هذه الميزة الجديدة عدة فوائد عملية للمدراء والمحللين. أولاً، تتيح تحديد الاستخدام الناتج عن الحسابات المحذوفة، والتي كان اسم المستخدم الخاص بها فارغاً سابقاً. ثانياً، تساعد في تتبع استخدام المستخدم حتى بعد تغييره لاسم مستخدمه، مما يحافظ على استمرارية البيانات. ثالثاً، تسهّل مطابقة صفوف التقارير مع الأحداث المسجلة في سجل التدقيق (audit log)، مما يعزز الشفافية والأمان في إدارة الموارد. ويمكن الرجوع إلى Back to changelog للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "Back to changelog",
+                  "url": "https://blog.github.com/changelog/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "نطاق التطبيق على أنواع التقارير",
+          "paragraphs": [
+            {
+              "text": "يشمل هذا التغيير التقارير التفصيلية للاستخدام، وتقارير استخدام الذكاء الاصطناعي، وتقارير الطلبات المميزة (premium requests)، بما في ذلك التصديرات التي يتم إنشاؤها عبر واجهة برمجة تطبيقات GitHub REST API. في المقابل، لم يتم إجراء أي تغييرات على التقرير الموجز للاستخدام (summarized usage report). ينطبق هذا التحديث على جميع أنواع حسابات GitHub Enterprise Cloud، بالإضافة إلى المنظمات المستقلة على GitHub Team.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تأثير التغيير على السكربتات والأدوات",
+          "paragraphs": [
+            {
+              "text": "نتيجة لإضافة العمود الجديد، تم نقل جميع الأعمدة التي تلي عمود اسم المستخدم إلى اليمين بمقدار موضع واحد. تنصح GitHub المستخدمين الذين يعتمدون على سكربتات أو أدوات تقرأ هذه التقارير بناءً على موضع العمود (column position) بتحديث أدواتهم لقراءة الأعمدة بناءً على اسم الترويسة (header name) بدلاً من الموضع، لضمان استمرار عمل الأدوات بشكل صحيح بعد التحديث.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تعديل معالجة الحسابات المحذوفة",
+          "paragraphs": [
+            {
+              "text": "أجرت GitHub تعديلاً على طريقة عرض بيانات الحسابات المحذوفة. بدلاً من دمج الاستخدامات من حسابات محذوفة مختلفة في صف واحد واحد باسم مستخدم فارغ، ستظهر هذه الاستخدامات الآن في صفوف منفصلة. على الرغم من أن طريقة حساب الكميات تبقى كما هي، إلا أن تقريب كل صف على حدة قد يؤدي إلى اختلافات طفيفة في الخانات العشرية الأخيرة عند جمع الإجماليات يدوياً من التقرير.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "سياق التحديثات الأخيرة في أدوات الإدارة",
+          "paragraphs": [
+            {
+              "text": "يأتي هذا التحديث ضمن سلسلة من التحسينات المستمرة التي تقدمها GitHub لأدوات إدارة المؤسسات. في وقت سابق من نوفمبر، أعلنت الشركة عن خطط لإضافة عمود معرّف المستخدم بدءاً من الأول من ديسمبر، كما أضافت لوحة معلومات Copilot تأثيراً لتتبع استخدام الدردشة ووكلاء VS Code. تهدف هذه التحديثات المتتالية إلى توفير رؤى أعمق حول استخدام أدوات الذكاء الاصطناعي وإدارة الموارد داخل المنصة.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "تقارير الاستخدام",
+        "إدارة المؤسسات",
+        "الذكاء الاصطناعي",
+        "API",
+        "الأمان",
+        "تحليلات"
+      ],
+      "entities": [
+        "GitHub",
+        "GitHub Enterprise Cloud",
+        "GitHub Team",
+        "Copilot",
+        "REST API"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "2 ديسمبر 2026",
+      "modifiedLabel": "2 ديسمبر 2026",
+      "readMinutes": 3,
+      "wordCount": 481
+    },
+    "en": {
+      "title": "GitHub Usage Reports Add New User ID Column for Tracking",
+      "description": "GitHub usage reports now feature a user_id column next to the username field, helping organizations track accounts, bots, and deleted users.",
+      "deck": "GitHub has updated its reporting tools to include a dedicated user_id column, improving how organizations track usage data across enterprise and team accounts.",
+      "summaryBullets": [
+        "A new user_id column has been added directly next to the existing username column in applicable usage reports.",
+        "The column includes IDs for bot accounts and usage that is tied to specific accounts, while remaining empty for unassociated usage.",
+        "The update affects detailed usage reports, AI usage reports, and premium request usage reports, including GitHub REST API exports.",
+        "Accounts and tools reading reports by column position rather than header name may need updates."
+      ],
+      "sections": [
+        {
+          "heading": "Introduction to the User ID Column",
+          "paragraphs": [
+            {
+              "text": "GitHub has officially updated its reporting framework to provide better visibility into account activities. According to the [GitHub Changelog](https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/), usage reports that currently include a username column will now feature a corresponding user_id column placed right next to it. This addition is designed to streamline administrative oversight by capturing the unique identifier of any account that generated usage, including automated bot accounts.",
+              "links": [
+                {
+                  "text": "GitHub Changelog",
+                  "url": "https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/"
+                }
+              ]
+            },
+            {
+              "text": "The implementation follows previous updates such as the announcement that [Usage reports will include a user ID column starting December 1](https://blog.github.com/changelog/2026-11-23-usage-reports-will-include-a-user-id-column-starting-december-1/). The newly integrated column remains empty for usage events that are not tied directly to a specific user or bot account, ensuring that administrators can clearly distinguish between accounted and unassociated activities.",
+              "links": [
+                {
+                  "text": "Usage reports will include a user ID column starting December 1",
+                  "url": "https://blog.github.com/changelog/2026-11-23-usage-reports-will-include-a-user-id-column-starting-december-1/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Key Administrative Benefits",
+          "paragraphs": [
+            {
+              "text": "The inclusion of the user_id column serves several practical administrative functions for organizations managing large developer ecosystems. Administrators can leverage the new data point to easily identify usage originating from deleted accounts, which typically display an empty username field. Furthermore, the stable identifier allows teams to seamlessly track an individual user's consumption patterns even after they decide to change their username.",
+              "links": []
+            },
+            {
+              "text": "Another major advantage is the ability to match specific report rows directly to corresponding security events recorded within an organization's audit log. For more details on how these documents are structured, teams can reference official documentation regarding [Usage report fields](https://docs.github.com/billing/reference/billing-reports#usage-report-fields) to align their internal parsing scripts.",
+              "links": [
+                {
+                  "text": "Usage report fields",
+                  "url": "https://docs.github.com/billing/reference/billing-reports#usage-report-fields"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Affected Reports and API Exports",
+          "paragraphs": [
+            {
+              "text": "This structural modification impacts several core reporting categories across the platform. The change applies specifically to the detailed usage report, the AI usage report, and the premium request usage report. Additionally, the update is reflected in data exports generated using the GitHub REST API. However, GitHub notes that the summarized usage report remains unchanged by this rollout.",
+              "links": []
+            },
+            {
+              "text": "In terms of platform availability, these adjustments apply globally to all GitHub Enterprise Cloud account types as well as standalone organizations operating on GitHub Team tiers. Organizations can explore broader updates by navigating through the [Back to changelog](https://blog.github.com/changelog/) portal.",
+              "links": [
+                {
+                  "text": "Back to changelog",
+                  "url": "https://blog.github.com/changelog/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Technical Considerations for Automated Scripts",
+          "paragraphs": [
+            {
+              "text": "Because the user_id column has been inserted directly adjacent to the existing username column, every subsequent column following username has shifted one position to the right. GitHub strongly advises engineering teams and system administrators who maintain custom scripts or automated reporting pipelines to update their software. Tools that read these reports by static column position rather than dynamic header name will require immediate maintenance to prevent parsing errors.",
+              "links": []
+            },
+            {
+              "text": "Additionally, usage originating from different deleted accounts will now appear on separate, individual rows rather than being combined into a single row featuring a shared empty username. While GitHub calculates the underlying amounts using the same methodology as before, individual row rounding means that manually aggregated totals from the report might show slight variances in the final decimal places.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "Usage Reports",
+        "Developer Tools",
+        "Enterprise Management",
+        "Account Management",
+        "API",
+        "Billing"
+      ],
+      "entities": [
+        "GitHub",
+        "GitHub Enterprise Cloud",
+        "GitHub Team",
+        "GitHub REST API"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 2, 2026",
+      "modifiedLabel": "December 2, 2026",
+      "readMinutes": 3,
+      "wordCount": 560
+    }
+  },
+  "datePublished": "2026-12-02T20:02:01.877699+03:00",
+  "dateModified": "2026-12-02T20:02:01.877699+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/usage-reports-now-include-user-id-column/hero.webp",
+    "card": "/forum/assets/posts/2026/12/usage-reports-now-include-user-id-column/card.webp",
+    "social": "/forum/assets/posts/2026/12/usage-reports-now-include-user-id-column/social.jpg",
+    "alt": {
+      "ar": "GitHub يضيف عموداً معرّفاً للمستخدمين في تقارير الاستخدام",
+      "en": "GitHub Usage Reports Add New User ID Column for Tracking"
+    },
+    "credit": "GitHub Changelog",
+    "sourceUrl": "https://blog.github.com/changelog-social/improvements.jpg",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": []
+  },
+  "sources": [
+    {
+      "name": "GitHub Changelog",
+      "url": "https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/",
+      "type": "official",
+      "title": "Usage reports now include a user ID column"
+    }
+  ],
+  "sourceUrl": "https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column",
+  "sourceTitle": "Usage reports now include a user ID column",
+  "trendScore": 115.74,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-02T17:02:02+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/usage-reports-now-include-user-id-column.json"
+}
