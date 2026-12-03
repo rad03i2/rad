@@ -1,5 +1,326 @@
 {
-  "status": "empty",
-  "cleared_at": "2026-12-03T18:20:57+00:00",
-  "last_published_story_id": "16452e534a99b4b6713d"
+  "status": "ready",
+  "content_format_version": 3,
+  "prepared_at": "2026-12-03T18:31:13+00:00",
+  "target_publish_at": "2026-12-03T21:40:56.452800+03:00",
+  "story": {
+    "title": "Introducing mid-conversation instructions in the Gemini API",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-api-mid-conversation-updates",
+    "domain": "blog.google",
+    "summary": "Mid-conversation instruction and tool changes preview",
+    "published_at": "2026-12-03T18:00:00+00:00",
+    "discovered_at": "2026-12-03T18:09:37+00:00",
+    "source": {
+      "name": "Google AI",
+      "feed": "https://blog.google/technology/ai/rss/",
+      "type": "official",
+      "trust": 1.0,
+      "priority": 30,
+      "defaultCategory": "ai"
+    },
+    "category": "ai",
+    "category_label": "الذكاء الاصطناعي",
+    "score": 66,
+    "verification": {
+      "confidence": 1.0,
+      "reason": "official_source",
+      "official": true,
+      "single_source_trusted": true,
+      "publish_eligible": true,
+      "corroborating_sources": []
+    },
+    "status": "incoming",
+    "id": "4423ff500a05e7a87828",
+    "trend": {
+      "score": 114.73,
+      "age_hours": 0.51,
+      "corroboration_count": 0,
+      "entity_momentum": 13.93,
+      "category_boost": 10
+    }
+  },
+  "source_pack": [
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "name": "Google AI",
+      "domain": null,
+      "kind": "official",
+      "type": "official",
+      "feed_title": "Introducing mid-conversation instructions in the Gemini API",
+      "title": "Mid-conversation system instructions in the Gemini API",
+      "ok": true
+    }
+  ],
+  "editions": {
+    "ar": {
+      "title": "جوجل تتيح تعديل تعليمات النظام في منتصف محادثات Gemini API",
+      "description": "أطلقت جوجل ميزة تجريبية في Gemini API تتيح للمطورين تحديث تعليمات النظام والأدوات أثناء المحادثة دون إعادة معالجة التاريخ، مما يحافظ على كفاءة الذاكرة المؤقتة ويخفض التكاليف.",
+      "deck": "توفر ميزة جديدة في واجهة برمجة تطبيقات Gemini إمكانية تعديل قواعد النظام والأدوات ديناميكياً أثناء الجلسات الطويلة، مما يعزز مرونة الوكلاء الاصطناعيين ويحافظ على أداء الذاكرة المؤقتة.",
+      "summary_bullets": [
+        "إتاحة ميزة تعليمات النظام في منتصف المحادثة في وضع المعاينة العامة عبر واجهة Interactions API.",
+        "الحفاظ على صلاحية الذاكرة المؤقتة (Prompt Cache) عند تحديث التعليمات أو الأدوات دون إعادة معالجة التاريخ الكامل.",
+        "دعم جميع نماذج Gemini 4 عبر نقطة النهاية v1beta، مع خطط لدعم منصة Gemini Enterprise Agent Platform قريباً.",
+        "توفير أدوات لتحديث الصلاحيات الديناميكية وإدارة كتالوجات الأدوات الكبيرة دون كسر بنية الذاكرة المؤقتة."
+      ],
+      "sections": [
+        {
+          "heading": "إطلاق ميزة تعليمات النظام الديناميكية",
+          "paragraphs": [
+            {
+              "text": "أعلنت جوجل رسمياً عن إتاحة ميزة تعليمات النظام في منتصف المحادثة (Mid-conversation system instructions) في وضع المعاينة العامة عبر واجهة برمجة تطبيقات Gemini. تتيح هذه الميزة للمطورين تحديث تعليمات النظام أو الأدوات أثناء سير المحادثة دون الحاجة إلى إعادة قراءة التاريخ الكامل، مما يحافظ على الذاكرة المؤقتة ويقلل من التكاليف والوقت المستغرق. ويمكن الرجوع إلى Google AI للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "Google AI",
+                  "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "حل التحديات في الوكلاء الطويلة الأمد",
+          "paragraphs": [
+            {
+              "text": "يعاني المطورون عادةً من تحديات عند التعامل مع الوكلاء الاصطناعيين الذين يعملون عبر عشرات أو مئات الجولات، حيث تتغير القواعد والصلاحيات والأدوات المتاحة باستمرار. سابقاً، كان تحديث تعليمات النظام يتطلب إما وضع التعليمات في رسالة المستخدم مما يقلل من سلطتها، أو إعادة كتابة التعليمات مما يؤدي إلى إلغاء صلاحية الذاكرة المؤقتة وإعادة معالجة التاريخ بالكامل، مما يرفع التكاليف وزمن الاستجابة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "آلية عمل واجهة Interactions API",
+          "paragraphs": [
+            {
+              "text": "تعتمد الميزة الجديدة على واجهة Interactions API التي تتيح إرسال خطوة system_input في أي جولة محادثة. تحمل هذه الخطوة نفس السلطة التي تحظى بها تعليمات النظام العليا، وتتفوق على رسائل المستخدمين، مع بقاء الجولات السابقة مخزنة في الذاكرة المؤقتة. يتطلب التنفيذ تمرير معرّف الجولة السابقة وإدراج خطوة system_input مباشرة قبل إدخال المستخدم، مع الحفاظ على تعليمات النظام العليا ثابتة لضمان بقاء بادئة الذاكرة المؤقتة صالحة.",
+              "links": [
+                {
+                  "text": "Interactions API",
+                  "url": "https://aistudio.google.com/docs/interactions-overview"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "إدارة الأدوات والصلاحيات الديناميكية",
+          "paragraphs": [
+            {
+              "text": "توفر الميزة أدوات دقيقة لتحديث الأدوات المتاحة للنموذج. بدلاً من تغيير قائمة الأدوات العليا التي تكسر الذاكرة المؤقتة، يوصي النظام باستخدام حقول added_tools و removed_tools لتحديث الدوال التي يمكن للنموذج استدعاؤها. تُعالج الأدوات المحذوفة قبل المضافة، مما يسمح باستبدال تعريفات الأدوات في مكانها. يمكن أيضاً إضافة ملاحظات نصية قصيرة عند إزالة أداة لتوضيح سبب عدم توفرها، مما يساعد النموذج على تقديم ردود أكثر دسياً.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "سيناريوهات الاستخدام العملية",
+          "paragraphs": [
+            {
+              "text": "تدعم الميزة عدة سيناريوهات رئيسية، منها تطبيق قيود تعتمد على الجلسة مثل إعدادات مساحة العمل أو حدود الإنفاق، وتعزيز التعليمات طويلة المدى مثل قواعد التنسيق والنبرة في الجلسات الطويلة. كما تتيح تبديل الصلاحيات الديناميكية، مثل تفعيل أدوات الكتابة بعد المصادقة وإزالتها عند العودة للوضع القارئ فقط، بالإضافة إلى التعامل مع التغييرات التشغيلية الحية مثل تعطيل أداة عند انقطاع خدمة خارجية واستعادتها لاحقاً.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "التوفر والتسعير",
+          "paragraphs": [
+            {
+              "text": "تتوفر تعليمات النظام في منتصف المحادثة في وضع المعاينة العامة عبر جميع نماذج Gemini 4 في واجهة Interactions API باستخدام نقطة النهاية v1beta. لا تفرض جوجل رسوماً إضافية لهذه الميزة، حيث تُحتسب الرموز في خطوات system_input بمعدلات الرموز القياسية للمدخلات، بينما تبقى الجولات السابقة مؤهلة لمعدلات الرموز المخزنة مؤقتاً. من المتوقع أن يتم دعم منصة Gemini Enterprise Agent Platform في التحديثات القادمة.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Gemini API",
+        "الذكاء الاصطناعي",
+        "Google",
+        "واجهات برمجة التطبيقات",
+        "الوكلاء الاصطناعيون",
+        "الذاكرة المؤقتة",
+        "تطوير البرمجيات"
+      ],
+      "entities": [
+        "Google",
+        "Gemini API",
+        "Interactions API",
+        "Gemini 4",
+        "Gemini Enterprise Agent Platform"
+      ],
+      "article_type": "news",
+      "confidence_note": "المعلومات مستمدة حصرياً من المدونة الرسمية لـ Google AI وتوثيق Gemini API، مع التركيز على الميزات التقنية المتاحة في وضع المعاينة العامة."
+    },
+    "en": {
+      "title": "Google Brings Mid-Conversation Instructions to Gemini API",
+      "description": "Google announces mid-conversation system instructions and tool changes in the Gemini API, preserving prompt caches during long-running sessions.",
+      "deck": "Google has announced a public preview of mid-conversation system instruction and tool changes within the Gemini API, giving long-running agents the ability to adapt to new rules mid-session without invalidating prompt caches.",
+      "summary_bullets": [
+        "Mid-conversation system instruction and tool changes are now available in public preview via the Interactions API.",
+        "Developers can update rules and permissions mid-session without re-reading the entire conversation history.",
+        "The new capability helps avoid the latency and cost penalties associated with rewriting prompt caches.",
+        "Support is rolling out across all Gemini 4 models via the v1beta endpoint."
+      ],
+      "sections": [
+        {
+          "heading": "Updating Instructions Without Invalidating Caches",
+          "paragraphs": [
+            {
+              "text": "Google has announced the launch of mid-conversation system instruction and tool changes in preview within the Gemini API. Accessible through the Interactions API, this capability enables long-running agents to adapt dynamically to new rules and tools mid-session without forcing the system to re-read the entire conversation history or drive up operational costs.",
+              "links": [
+                {
+                  "text": "Interactions API",
+                  "url": "https://aistudio.google.com/docs/interactions-overview"
+                }
+              ]
+            },
+            {
+              "text": "Long-running agents frequently operate across dozens or hundreds of conversation turns, during which permissions, rules, and available tools often change. Previously, developers could not give models new system instructions or update tools without invalidating the prompt cache. This forced workarounds such as embedding instructions within user messages or rewriting top-level system instructions entirely, which added significant latency and financial overhead by forcing the model to reprocess the entire conversation history.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "How the Interactions API Handles System Inputs",
+          "paragraphs": [
+            {
+              "text": "The Interactions API introduces a dedicated system_input step that can be sent at any conversation turn alongside system instruction or tool modifications. This step carries the same structural authority as top-level system instructions and takes precedence over standard user messages, while allowing earlier conversation turns to remain cached.",
+              "links": []
+            },
+            {
+              "text": "To send a mid-conversation instruction, developers pass the previous turn's identifier in the previous_interaction_id field and place a system_input step directly prior to the user_input array. By keeping the top-level system instruction unchanged across turns, the prompt prefix remains valid in the cache. Developers can learn more about formatting these calls by consulting the official documentation.",
+              "links": [
+                {
+                  "text": "documentation",
+                  "url": "https://aistudio.google.com/docs/mid-conversation-instructions"
+                }
+              ]
+            },
+            {
+              "text": "Each system_input appends to the conversation history as an individual step and remains active for the remainder of the session alongside the top-level system instruction. When conflicting instructions occur, the model favors the most recent instruction.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Managing Tool Updates Dynamically",
+          "paragraphs": [
+            {
+              "text": "Because tool declarations sit at the start of the prompt, modifying the top-level tools list between turns typically breaks the prompt cache. To resolve this, Google recommends keeping the top-level tools list identical on every turn and utilizing added_tools and removed_tools parameters within the system_input step to manage active functions dynamically.",
+              "links": []
+            },
+            {
+              "text": "When a single step incorporates both fields, the API processes removed_tools before added_tools, allowing developers to cleanly replace tool definitions in place. Google notes that this capability currently supports updating function tools rather than Model Context Protocol (MCP) server tools.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Practical Use Cases for Developers",
+          "paragraphs": [
+            {
+              "text": "The new mid-conversation feature addresses several common challenges in agent orchestration. Use cases highlighted by Google include applying session-dependent constraints like workspace settings or spending limits, re-emphasizing formatting and policy rules in long-horizon sessions, and managing dynamic permissions and mode switches following authentication.",
+              "links": []
+            },
+            {
+              "text": "Additionally, developers can handle live operational changes—such as disabling a tool when a downstream dependency experiences an outage—and work with large tool catalogs by starting with a minimal set of functions and adding more as task requirements expand.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Availability and Getting Started",
+          "paragraphs": [
+            {
+              "text": "Mid-conversation system instructions are available in public preview across all Gemini 4 models via the Interactions API through the v1beta endpoint. Google indicates that support for the Gemini Enterprise Agent Platform will be introduced soon.",
+              "links": [
+                {
+                  "text": "v1beta endpoint",
+                  "url": "https://aistudio.google.com/api-reference/api-versions"
+                }
+              ]
+            },
+            {
+              "text": "Google confirms that mid-conversation system instructions carry no separate standalone fee; tokens within system_input steps are billed at standard input token rates for the designated model, while earlier turns remain eligible for cached-token rates. Developers can review resources for comparing Gemini models to choose the most suitable model for their specific production workloads.",
+              "links": [
+                {
+                  "text": "comparing Gemini models",
+                  "url": "https://aistudio.google.com/docs/choosing-a-model"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Google",
+        "Gemini API",
+        "Interactions API",
+        "Artificial Intelligence",
+        "Developer Tools",
+        "Prompt Caching"
+      ],
+      "entities": [
+        "Google",
+        "Gemini"
+      ],
+      "article_type": "news",
+      "confidence_note": "The article is strictly derived from the provided Google AI blog post regarding mid-conversation instructions in the Gemini API."
+    }
+  },
+  "selected_attempts": [
+    {
+      "attempt": 1,
+      "status": "passed",
+      "errors": [],
+      "word_count_ar": 491,
+      "word_count_en": 636
+    }
+  ],
+  "candidate_reports": [
+    {
+      "rank": 1,
+      "story_id": "4423ff500a05e7a87828",
+      "title": "Introducing mid-conversation instructions in the Gemini API",
+      "status": "passed",
+      "errors": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "passed",
+          "errors": [],
+          "word_count_ar": 491,
+          "word_count_en": 636
+        }
+      ]
+    }
+  ],
+  "slug": "introducing-mid-conversation-instructions-in-the-gemini-api",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/introducing-mid-conversation-instructions-in-the-gemini-api/hero.webp",
+    "card": "/forum/assets/posts/2026/12/introducing-mid-conversation-instructions-in-the-gemini-api/card.webp",
+    "social": "/forum/assets/posts/2026/12/introducing-mid-conversation-instructions-in-the-gemini-api/social.jpg",
+    "alt": {
+      "ar": "جوجل تتيح تعديل تعليمات النظام في منتصف محادثات Gemini API",
+      "en": "Google Brings Mid-Conversation Instructions to Gemini API"
+    },
+    "credit": "Google AI",
+    "sourceUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/hero_light_1a_horizon_2784x1566.width-1300.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/introducing-mid-conversation-instructions-in-the-gemini-api/inline-01.webp",
+        "width": 1400,
+        "height": 867,
+        "alt": {
+          "ar": "جوجل تتيح تعديل تعليمات النظام في منتصف محادثات Gemini API",
+          "en": "Preview of inline option 2 for min-conversation updates. Adding instructions and tools without resetting cache"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Google AI",
+          "en": "Image related to the report from Google AI"
+        },
+        "credit": "Google AI",
+        "sourceUrl": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+        "originalUrl": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/inline_option_2_infra_2352x1458.width-2000.format-webp.webp"
+      }
+    ]
+  }
 }
