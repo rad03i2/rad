@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "c86dc9c84cf7f4909bc1",
+  "slug": "molmo-bringing-3d-understanding-and-grounding-to-an-open-vision-language-model",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/molmo-bringing-3d-understanding-and-grounding-to-an-open-vision-language-model/",
+    "en": "/forum/en/ai/molmo-bringing-3d-understanding-and-grounding-to-an-open-vision-language-model/"
+  },
+  "locales": {
+    "ar": {
+      "title": "إطلاق Molmo 3: نموذج مفتوح يفهم الهندسة ثلاثية الأبعاد",
+      "description": "أطلقت مؤسسة Allen Institute for AI نموذج Molmo 3، وهو نموذج رؤية ولغة مفتوح المصدر يجمع بين الفهم المكاني، التوجيه ثلاثي الأبعاد، والاستدلال الجسدي، متفوقاً على نماذج مغلقة في مهام محددة.",
+      "deck": "يقدّم Molmo 3 نقلة نوعية في نماذج الرؤية واللغة المفتوحة من خلال دمج فهم الهندسة ثلاثية الأبعاد مع القدرات العامة في تحليل الصور والفيديو.",
+      "summaryBullets": [
+        "يجمع النموذج بين فهم هندسة المشهد، التوجيه ثلاثي الأبعاد، والاستدلال المكاني والجسدي في بنية واحدة.",
+        "يتفوق Molmo 3 على نماذج مغلقة مثل Gemini 4 Argon وGPT-6 Astra في مهام التنبؤ بالعمق والسطح.",
+        "أطلقت المؤسسة 11 مجموعة بيانات جديدة، منها DoPoints التي تربط التعليمات النصية بنقاط وحركات محددة.",
+        "يتوفر النموذج بحجمين (4B و8B) مع أوزان مفتوحة، بيانات التدريب، والكود المصدري لتعزيز الشفافية.",
+        "يعتمد على معمارية توجيه قائمة على الانتباه (Attention-based pointing) بدلاً من توليد الإحداثيات كنص."
+      ],
+      "sections": [
+        {
+          "heading": "إطلاق نموذج يجمع الفهم البصري والمكاني",
+          "paragraphs": [
+            {
+              "text": "أعلنت مؤسسة Allen Institute for AI (Ai2) عن إطلاق Molmo 3، وهو عائلة نماذج رؤية ولغة تتميز بأوزان وبيانات وكود مفتوح. يهدف هذا الإصدار إلى سد الفجوة بين القدرة على وصف الصور بدقة وفهم الهندسة ثلاثية الأبعاد للمشهد، مثل تحديد مسافة الكائنات أو رؤية نقطة من زاوية أخرى. تأتي هذه الخطوة كجزء من حزمة \"Beyond the Model\" التي تشمل أربعة إصدارات بحثية مفتوحة لتعزيز الشفافية والمساءلة في مجال الذكاء الاصطناعي.",
+              "links": [
+                {
+                  "text": "Molmo 3",
+                  "url": "https://huggingface.co/collections/allenai/molmo3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "قدرات متقدمة في التوجيه ثلاثي الأبعاد",
+          "paragraphs": [
+            {
+              "text": "يتميز Molmo 3 بدمج مجموعة واسعة من القدرات المكانية في نموذج واحد. يمكنه تقدير المسافة إلى الكائنات، تحديد اتجاه الأسطح، وتحديد موقع نقطة معينة عبر زوايا كاميرا مختلفة، حتى عندما تكون هذه النقطة مخفية. كما يتيح النموذج تحديد الكائنات من خلال أوصاف لغوية طبيعية باستخدام نقاط، أقنعة تجزئة (Segmentation masks)، أو صناديق حدود ثلاثية الأبعاد. على سبيل المثال، عند تقديم صور لكettle، يمكن للنموذج توضيح طريقة استخدامه، بما في ذلك نقاط الإمساك واتجاهات الحركة المطلوبة.",
+              "links": [
+                {
+                  "text": "Molmo 3",
+                  "url": "https://huggingface.co/collections/allenai/molmo3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "أداء يتفوق على النماذج المغلقة",
+          "paragraphs": [
+            {
+              "text": "في التقييمات التي أجرتها المؤسسة، تفوق Molmo 3 على نماذج مغلقة مثل Gemini 4 Argon وGPT-6 Astra في مهام التنبؤ من نقطة إلى عمق (Point-to-depth) ومن نقطة إلى سطح (Point-to-normal). كما تصدر النموذج في معايير التوجيه ثنائي وثلاثي الأبعاد متعددة العروض (Multi-view pointing) بين نماذج الرؤية واللغة المُقيَّمة. وعلى صعيد النماذج المفتوحة، تفوق Molmo 3 على نماذج Qwen3.8-27B وQwen3-VL في التوجيه ثنائي الأبعاد والإجابة على الأسئلة المكانية والجسدية. وعند استخدامه كهيكل أساسي لسياسات الرؤية واللغة والإجراء (Vision-Language-Action)، حقق Molmo 3 بحجم 4B أداءً مماثلاً لنماذج Qwen المماثلة في حجمها في معايير التلاعب الروبوتي القياسية، مع أداء أفضل في المهام المكانية الأكثر تحدياً.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "معمارية توجيه قائمة على الانتباه",
+          "paragraphs": [
+            {
+              "text": "يعتمد Molmo 3 على معمارية التوجيه القائمة على الانتباه التي قدمها MolmoPoint سابقاً. تستخدم هذه المعمارية رموزاً خاصة (Special tokens) لتحديد المواقع في الصورة بدلاً من توليد الإحداثيات كنص، مما يجعل عملية التوجيه أكثر دقة وكفاءة. أظهرت التجارب أن استبدال رأس التوجيه (Pointing head) بإحداثيات مولدة نصياً أدى إلى انخفاض الأداء. كما وسعت المؤسسة هذه المعمارية لدعم التجزئة الأصلية (Native segmentation)، مما يتيح للنموذج تحديد وإبراز الكائنات أو المناطق بأكملها دون الحاجة إلى نموذج تجزئة منفصل. يتشارك رمز القناع الخاص (Mask token) مكونات مع رأس التوجيه، بينما تحسن خطوة تحسين خفيفة من دقة حدود الأقنعة. كما يقبل النموذج خرائط العمق (Depth maps) كمدخلات إضافية لتوفير معلومات عن المسافات.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "بناء 11 مجموعة بيانات جديدة",
+          "paragraphs": [
+            {
+              "text": "لتطوير هذه القدرات، واجهت المؤسسة تحدياً في تنوع مصادر البيانات المكانية الحالية، التي غالباً ما تغطي مجالات ضيقة مثل البيئات الداخلية أو مشاهد القيادة. لسد هذه الفجوات، قامت ببناء 11 مجموعة بيانات جديدة باستخدام الترميز البشري، التوليد الاصطناعي، وتنقية البيانات. تغطي هذه المجموعات كل شيء بدءاً من العمق واتجاه الأسطح وصولاً إلى الأسئلة المكانية والتعليمات المرتبطة بالنقاط والحركات. طورت المؤسسة طريقة لاستخراج أمثلة موثوقة من مصادر ثلاثية الأبعاد غير مكتملة، مثل DepthPoints وNormPoints وMultiViewPoints، من خلال التحقق من كل نقطة على حدة باستخدام أدلة هندسية تشمل قياسات العمق المحلية والملاحظات متعددة العروض.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "مجموعة بيانات DoPoints والتعليمات الجسدية",
+          "paragraphs": [
+            {
+              "text": "من بين المجموعات الجديدة، تبرز DoPoints التي تربط التعليمات خطوة بخطوة بمواقع محددة واتجاهات حركة. على سبيل المثال، توضح المجموعة أين يجب الإمساك بفرشاة المرحاض وكيف تحركها لتنظيف الحوض. جمعت هذه المجموعة بين التعليمات المولدة بالنماذج اللغوية والرموز البشرية، حيث حدد المرمون البشريون النقاط والحركات المقابلة. تضمنت المجموعة 24,000 عرض لكائنات مع 75,000 نقطة مرمزة من 552 مرمياً، بالإضافة إلى 23,000 إطار مهمة يحتوي على 66,000 نقطة إضافية. أظهرت التجارب أن النقاط والحركات المرمزة بشرياً تتفوق على تلك المولدة بالنماذج، خاصة في توقع اتجاهات الحركة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تدريب ثنائي المرحلة وشفافية كاملة",
+          "paragraphs": [
+            {
+              "text": "تم تدريب نماذج Molmo 3 بحجمي 4B و8B في مرحلتين للحفاظ على الفهم البصري العام مع تطوير القدرات المكانية. ركزت المرحلة الأولى على المهارات الأساسية باستخدام الصور، بينما أضافت المرحلة الثانية مدخلات الفيديو والصور المتعددة، مستخدمة 22.32 مليون مثال تدريب فريد. أطلقت المؤسسة الأوزان المفتوحة، البيانات، والكود التدريبي، مما يمنح الباحثين الموارد اللازمة لدراسة هذه القدرات والتعديل عليها. يمكن للمستخدمين استكشاف كيفية فهم النموذج للعمق واتجاه الأسطح والمساحة ثلاثية الأبعاد من خلال الشرح التفاعلي المتاح.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "الرؤية الحاسوبية",
+        "نماذج مفتوحة المصدر",
+        "Molmo 3",
+        "Allen Institute for AI",
+        "الروبوتات",
+        "الهندسة ثلاثية الأبعاد"
+      ],
+      "entities": [
+        "Molmo 3",
+        "Allen Institute for AI (Ai2)",
+        "Gemini 4 Argon",
+        "GPT-6 Astra",
+        "Qwen3.8-27B",
+        "Qwen3-VL",
+        "MolmoPoint",
+        "DoPoints"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "3 ديسمبر 2026",
+      "modifiedLabel": "3 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 743
+    },
+    "en": {
+      "title": "Molmo 3 Brings 3D Understanding and Grounding to AI",
+      "description": "Discover Molmo 3, a new open-weight vision-language model family featuring advanced 3D scene geometry understanding and spatial reasoning.",
+      "deck": "The Allen Institute for AI has introduced Molmo 3, an open vision-language model family designed to integrate 3D geometry understanding, spatial reasoning, and grounding while retaining general image and video capabilities.",
+      "summaryBullets": [
+        "Molmo 3 combines scene geometry understanding, 3D grounding, and spatial reasoning in open-weight models.",
+        "The release includes 4B and 8B versions, along with training code, data, and technical documentation.",
+        "It outperforms several closed and open-weight models on spatial and pointing benchmarks.",
+        "The architecture extends attention-based pointing to support native segmentation and depth map inputs."
+      ],
+      "sections": [
+        {
+          "heading": "Introduction to Molmo 3",
+          "paragraphs": [
+            {
+              "text": "The Allen Institute for AI has launched Molmo 3, a new vision-language model family with open weights, data, and code. According to the official announcement, the models bring together scene geometry understanding, 3D grounding, and spatial and embodied reasoning while maintaining the general image and video comprehension capabilities seen in Molmo 2. More details are available in the official Tech Report.",
+              "links": [
+                {
+                  "text": "Tech Report",
+                  "url": "https://allenai.org/papers/molmo3"
+                },
+                {
+                  "text": "Molmo 3",
+                  "url": "https://huggingface.co/collections/allenai/molmo3"
+                }
+              ]
+            },
+            {
+              "text": "Molmo 3 represents the final release in a series of four updates under the organization's 'Beyond the Model' package, a week-long initiative focused on open research to promote transparency and accountability in artificial intelligence. Researchers can access the models, code, and datasets directly through the dedicated repository collections.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Addressing Spatial and 3D Challenges",
+          "paragraphs": [
+            {
+              "text": "Traditional vision-language models can describe the contents of an image but often fail to understand its underlying 3D geometry, such as object distance or visibility from alternate angles. These shortcomings can affect performance in demanding applications like robotics, augmented reality, and 3D reconstruction. Molmo 3 is designed to tackle these challenges by unifying broad spatial capabilities into a single model architecture.",
+              "links": []
+            },
+            {
+              "text": "The model can estimate distances to specific objects, identify surface orientations, and track points across different camera views—even when an object is partially concealed. Furthermore, it can identify objects from natural-language descriptions using points, segmentation masks, or 3D bounding boxes. For example, given images of a household kettle, Molmo 3 can indicate handling points and suggest movement directions.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Architecture and Technical Innovations",
+          "paragraphs": [
+            {
+              "text": "Molmo 3 builds upon the attention-based pointing architecture previously introduced in MolmoPoint. Instead of generating coordinates as text strings, the system utilizes special tokens to identify specific locations in an image, improving pointing accuracy and efficiency. Experiments by the team demonstrated that replacing this pointing head with text-generated coordinates resulted in reduced performance.",
+              "links": []
+            },
+            {
+              "text": "The developers extended this architecture to natively support segmentation, enabling Molmo 3 to identify and outline entire objects or image regions without requiring a separate segmentation model. A mask token shares components with the pointing head, while a lightweight refinement step sharpens mask boundaries. Additionally, the model can accept depth maps as direct inputs to provide enhanced spatial awareness.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Performance and Benchmarking",
+          "paragraphs": [
+            {
+              "text": "In organizational evaluations, Molmo 3 reportedly outperforms closed models such as Gemini 4 Argon and GPT-6 Astra in point-to-depth and point-to-normal predictions. It also leads evaluated vision-language models across 2D and 3D multi-view pointing benchmarks. Among general-purpose open-weight models, it surpasses alternatives like Qwen3.8-27B and Qwen3-VL in 2D pointing and average spatial and embodied question answering.",
+              "links": []
+            },
+            {
+              "text": "When serving as the backbone for vision-language-action policies, the Molmo 3 4B variant matches similarly sized Qwen models on standard robot manipulation benchmarks while delivering stronger performance on spatially challenging tasks. The project provides both 4B and 8B versions, along with training data and code, via GitHub and interactive demo environments.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Data Curation and Training Methodology",
+          "paragraphs": [
+            {
+              "text": "Training a model across such a diverse set of spatial tasks required addressing gaps in existing datasets, which often cover isolated formats or narrow domains like indoor and driving scenes. To resolve this, the development team built 11 new datasets using human annotation, synthetic generation, and data curation. These resources span depth, surface orientation, spatial questions, and motion-grounded instructions.",
+              "links": []
+            },
+            {
+              "text": "For datasets like DepthPoints, NormPoints, and MultiViewPoints, the creators developed a pipeline to extract reliable examples from imperfect 3D sources using geometric evidence, local depth measurements, and cross-estimator agreement. The training process itself occurred in two stages, beginning with foundational image skills before incorporating video, multi-image inputs, and 22.32 million unique training examples.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Molmo 3",
+        "Allen Institute for AI",
+        "Vision-Language Models",
+        "3D Grounding",
+        "Artificial Intelligence",
+        "Open Weights",
+        "Robotics"
+      ],
+      "entities": [
+        "Allen Institute for AI",
+        "Molmo 3",
+        "MolmoPoint",
+        "Hugging Face",
+        "Gemini",
+        "GPT",
+        "Qwen"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 3, 2026",
+      "modifiedLabel": "December 3, 2026",
+      "readMinutes": 4,
+      "wordCount": 665
+    }
+  },
+  "datePublished": "2026-12-03T20:00:54.850122+03:00",
+  "dateModified": "2026-12-03T20:00:54.850122+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/molmo-bringing-3d-understanding-and-grounding-to-an-open-vision-language-model/hero.webp",
+    "card": "/forum/assets/posts/2026/12/molmo-bringing-3d-understanding-and-grounding-to-an-open-vision-language-model/card.webp",
+    "social": "/forum/assets/posts/2026/12/molmo-bringing-3d-understanding-and-grounding-to-an-open-vision-language-model/social.jpg",
+    "alt": {
+      "ar": "إطلاق Molmo 3: نموذج مفتوح يفهم الهندسة ثلاثية الأبعاد",
+      "en": "Molmo 3 Brings 3D Understanding and Grounding to AI"
+    },
+    "credit": "Hugging Face Blog",
+    "sourceUrl": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mpLewATi6p_otMCAqA1eR.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/molmo-bringing-3d-understanding-and-grounding-to-an-open-vision-language-model/inline-01.webp",
+        "width": 1400,
+        "height": 583,
+        "alt": {
+          "ar": "إطلاق Molmo 3: نموذج مفتوح يفهم الهندسة ثلاثية الأبعاد",
+          "en": "Molmo 3 interactive explainer: See a picture the way Molmo 3 does"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Hugging Face Blog",
+          "en": "Image related to the report from Hugging Face Blog"
+        },
+        "credit": "Hugging Face Blog",
+        "sourceUrl": "https://huggingface.co/blog/allenai/molmo3",
+        "originalUrl": "https://www.datocms-assets.com/64837/1796288514-molmo3-explainer-banner.jpg"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/molmo-bringing-3d-understanding-and-grounding-to-an-open-vision-language-model/inline-02.webp",
+        "width": 1280,
+        "height": 1050,
+        "alt": {
+          "ar": "إطلاق Molmo 3: نموذج مفتوح يفهم الهندسة ثلاثية الأبعاد",
+          "en": "Molmo 3’s mask decoder. A special mask token supplies queries that are scored against image features at several scales. A refinement step uses weights predicted from image features to smooth the mask or sharpen its bound"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Hugging Face Blog",
+          "en": "Image related to the report from Hugging Face Blog"
+        },
+        "credit": "Hugging Face Blog",
+        "sourceUrl": "https://huggingface.co/blog/allenai/molmo3",
+        "originalUrl": "https://www.datocms-assets.com/64837/1796288514-molmo3-mask-decoder.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/molmo-bringing-3d-understanding-and-grounding-to-an-open-vision-language-model/inline-03.webp",
+        "width": 1194,
+        "height": 1050,
+        "alt": {
+          "ar": "إطلاق Molmo 3: نموذج مفتوح يفهم الهندسة ثلاثية الأبعاد",
+          "en": "Local depth measurements, calibrated camera views, and agreement between independent estimators help verify labels from incomplete or noisy 3D sources."
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Hugging Face Blog",
+          "en": "Image related to the report from Hugging Face Blog"
+        },
+        "credit": "Hugging Face Blog",
+        "sourceUrl": "https://huggingface.co/blog/allenai/molmo3",
+        "originalUrl": "https://www.datocms-assets.com/64837/1796288545-molmo3-point-level-verification.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/molmo-bringing-3d-understanding-and-grounding-to-an-open-vision-language-model/inline-04.webp",
+        "width": 1400,
+        "height": 982,
+        "alt": {
+          "ar": "إطلاق Molmo 3: نموذج مفتوح يفهم الهندسة ثلاثية الأبعاد",
+          "en": "DoPoints pairs step-by-step instructions with marked points and directions of movement. The figure shows the data pipeline and two annotated examples."
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Hugging Face Blog",
+          "en": "Image related to the report from Hugging Face Blog"
+        },
+        "credit": "Hugging Face Blog",
+        "sourceUrl": "https://huggingface.co/blog/allenai/molmo3",
+        "originalUrl": "https://www.datocms-assets.com/64837/1796288545-molmo3-dopoints.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "type": "official",
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model"
+    }
+  ],
+  "sourceUrl": "https://huggingface.co/blog/allenai/molmo3",
+  "sourceTitle": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+  "trendScore": 112.16,
+  "verification": {
+    "confidence": 0.98,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-03T17:00:55+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/molmo-bringing-3d-understanding-and-grounding-to-an-open-vision-language-model.json"
+}
