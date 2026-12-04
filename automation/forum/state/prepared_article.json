@@ -1,5 +1,394 @@
 {
-  "status": "empty",
-  "cleared_at": "2026-12-04T16:00:51+00:00",
-  "last_published_story_id": "4d233fcb8e8623e42c81"
+  "status": "ready",
+  "content_format_version": 3,
+  "prepared_at": "2026-12-04T16:12:25+00:00",
+  "target_publish_at": "2026-12-04T19:20:50.426166+03:00",
+  "story": {
+    "title": "Monitor AWS Quick and Kiro usage and adoption across your organization",
+    "url": "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization",
+    "domain": "aws.amazon.com",
+    "summary": "AWS Quick provides native usage datasets that record who uses Quick and Kiro, how much, and where agent hours go. This post shows how to set up the four usage datasets, ask questions about them in plain language, control who can read them, and extend them with Kiro and organizational data.",
+    "published_at": "2026-12-04T15:47:36+00:00",
+    "discovered_at": "2026-12-04T15:50:31+00:00",
+    "source": {
+      "name": "AWS Machine Learning Blog",
+      "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "type": "official",
+      "trust": 1.0,
+      "priority": 27,
+      "defaultCategory": "ai"
+    },
+    "category": "ai",
+    "category_label": "الذكاء الاصطناعي",
+    "score": 66,
+    "verification": {
+      "confidence": 1.0,
+      "reason": "official_source",
+      "official": true,
+      "single_source_trusted": true,
+      "publish_eligible": true,
+      "corroborating_sources": []
+    },
+    "status": "incoming",
+    "id": "3f26aeedf307d65bc673",
+    "trend": {
+      "score": 128.85,
+      "age_hours": 0.4,
+      "corroboration_count": 0,
+      "entity_momentum": 18,
+      "category_boost": 10
+    }
+  },
+  "source_pack": [
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/",
+      "name": "AWS Machine Learning Blog",
+      "domain": null,
+      "kind": "official",
+      "type": "official",
+      "feed_title": "Monitor AWS Quick and Kiro usage and adoption across your organization",
+      "title": "Monitor AWS Quick and Kiro usage and adoption across your organization | Artificial Intelligence",
+      "ok": true
+    }
+  ],
+  "editions": {
+    "ar": {
+      "title": "أمازون تتيح مراقبة استخدام AWS Quick وKiro عبر مجموعات بيانات مدمجة",
+      "description": "توفر أمازون سحابة أدوات جديدة لمراقبة تبنّي AWS Quick وKiro داخل المؤسسات، مع إمكانية تحليل ساعات الوكلاء وتوزيع التكاليف عبر لوحات تحكم ذكية.",
+      "deck": "أطلقت أمازون سحابة آلية لمراقبة استخدام أدوات الذكاء الاصطناعي AWS Quick وKiro، مما يتيح للمؤسسات تتبع النشاط وتوزيع التكاليف بدقة.",
+      "summary_bullets": [
+        "توفر AWS Quick مجموعات بيانات أصلية تسجّل من يستخدم الأدوات، وكمية الاستخدام، وأين تذهب ساعات الوكلاء.",
+        "يتيح سكربت إعداد مفتوح المصدر إنشاء أربع مجموعات بيانات في Amazon S3 تغطي النشاط الدردشي، ساعات الوكلاء، التغذية الراجعة، واستخدام الفهرس.",
+        "يمكن للمستخدمين طرح أسئلة بلغة طبيعية على البيانات واستكشافها عبر لوحات تحكم مدمجة.",
+        "تتيح أدوات إضافية دمج بيانات Kiro والمعلومات التنظيمية مثل الأقسام ومراكز التكلفة لتحليل أعمق.",
+        "يتطلب الإعداد حساب AWS مع دور إداري، وتبدأ المراقبة تلقائياً بعد اكتمال الإعداد مع تحديث يومي."
+      ],
+      "sections": [
+        {
+          "heading": "مراقبة تبنّي الذكاء الاصطناعي في المؤسسات",
+          "paragraphs": [
+            {
+              "text": "عندما يسأل القادة عن من يستخدم AWS Quick وKiro، وكمية الاستخدام، وأين تذهب ساعات الوكلاء، يحتاجون إلى إجابات قابلة للتتبع. توفر AWS Quick مجموعات بيانات أصلية تسجّل هذه المعلومات في حساب المؤسسة، مما يسهّل على المدراء تخصيص التكاليف الداخلية حسب الفريق أو سطح الاستخدام مثل سطح المكتب أو الويب.",
+              "links": [
+                {
+                  "text": "AWS Quick",
+                  "url": "https://aws.amazon.com/quick/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "إعداد مجموعات البيانات عبر سكربت مفتوح المصدر",
+          "paragraphs": [
+            {
+              "text": "يوفر سكربت إعداد مفتوح المصدر أربع مجموعات بيانات تُسلّم إلى دلو Amazon Simple Storage Service (Amazon S3) تملكه المؤسسة. تغطي هذه السجلات نشاط الدردشة، ساعات الوكلاء، التغذية الراجعة، واستخدام الفهرس. يقوم السكربت بإنشاء مجموعات بيانات Quick ولوحة تحكم ابتدائية اختيارية، مما يتيح للمستخدمين طرح أسئلة بلغة طبيعية واستكشاف البيانات.",
+              "links": [
+                {
+                  "text": "Amazon Simple Storage Service (Amazon S3)",
+                  "url": "https://aws.amazon.com/s3/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "تدفق البيانات من السجلات إلى التحليلات",
+          "paragraphs": [
+            {
+              "text": "تنشر AWS Quick أحداث الاستخدام كسجلات مرسلة (vended logs). ينشئ سكربت الإعداد تسليمات Amazon CloudWatch Logs التي تكتب هذه الأحداث إلى دلو S3. ثم ينشئ جداول AWS Glue ومجموعة عمل Amazon Athena وأربع مجموعات بيانات SPICE. يبدأ التسجيل عند اكتمال الإعداد، ويُحدَّث كل مجموعة بيانات يومياً في الساعة 02:00 UTC، مع إمكانية التحديث الفوري عند الحاجة.",
+              "links": [
+                {
+                  "text": "Amazon CloudWatch Logs",
+                  "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html"
+                },
+                {
+                  "text": "AWS Glue",
+                  "url": "https://aws.amazon.com/glue/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "تحليل النشاط والأداء بلغة طبيعية",
+          "paragraphs": [
+            {
+              "text": "يمكن للمستخدمين طرح أسئلة محددة بمقاييس وفترات زمنية على مجموعات البيانات. على سبيل المثال، يمكن سؤال Quick عن عدد رسائل الدردشة التي أرسلها مستخدمون مميزون خلال فترة الإبلاغ. تتطابق النتائج مع السجلات في Athena، مما يتيح التحقق من دقة البيانات. تشمل المقاييس أيضاً نسبة التقييمات غير المفيدة، التي تُحسب بقسمة تقييمات \"غير مفيد\" على إجمالي التقييمات في الفترة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "دمج بيانات Kiro والمعلومات التنظيمية",
+          "paragraphs": [
+            {
+              "text": "بعد الإعداد الأساسي، يمكن استخدام سكربت إضافي لإضافة بيانات استخدام Kiro. يتطلب ذلك ملف تعريف Kiro في نفس الحساب وصلاحيات إدارية. ينشئ السكربت مجموعات بيانات kiro-usage-* ولوحة تحكم مدمجة. كما يتيح سكربت ثانٍ إضافة سياق تنظيمي من AWS IAM Identity Center، مما يضيف فلاتر للقسم ومركز التكلفة على لوحات التحكم. يجب ملاحظة أن بيانات المستخدم تعتبر بيانات شخصية وتتطلب معالجة حذرة.",
+              "links": [
+                {
+                  "text": "Kiro",
+                  "url": "https://kiro.dev/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "التكاليف وإدارة الموارد",
+          "paragraphs": [
+            {
+              "text": "تنشأ التكاليف من عمليات المسح في Athena لكل تحديث، وسعة SPICE، وتخزين S3، وتسليم CloudWatch Logs. في مثال أسبوعي، بلغت السجلات حوالي 89 كيلوبايت، واستخدمت مجموعات البيانات حوالي 0.3 ميغابايت من سعة SPICE، ومسح التحديث اليومي حوالي 77 كيلوبايت في Athena. يمكن إيقاف الخدمة عبر سكربتات التدمير، مع حذف ملفات السجلات تحت quick-usage-analytics/، مع ملاحظة أن السجلات المحذوفة لا يمكن استعادتها.",
+              "links": [
+                {
+                  "text": "SPICE",
+                  "url": "https://docs.aws.amazon.com/quick/latest/userguide/spice.html"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "AWS Quick",
+        "Kiro",
+        "الذكاء الاصطناعي",
+        "مراقبة الاستخدام",
+        "تحليلات البيانات",
+        "إدارة التكاليف",
+        "أمازون سحابة"
+      ],
+      "entities": [
+        "AWS",
+        "AWS Quick",
+        "Kiro",
+        "Amazon S3",
+        "Amazon Athena",
+        "AWS Glue",
+        "Amazon CloudWatch Logs",
+        "SPICE"
+      ],
+      "article_type": "news",
+      "confidence_note": "المقال يعتمد حصرياً على المدونة الرسمية لـ AWS Machine Learning، مع التركيز على آلية العمل والمزايا المذكورة دون إضافة معلومات خارجية."
+    },
+    "en": {
+      "title": "AWS Quick Introduces Native Usage Datasets for Kiro Tracking",
+      "description": "Amazon Web Services details native datasets and scripts to monitor AWS Quick and Kiro adoption, chat activity, feedback, and cost allocation.",
+      "deck": "AWS has outlined new methods for administrators to track user engagement, agent hours, and feedback metrics across organizational teams using native telemetry and reporting dashboards.",
+      "summary_bullets": [
+        "AWS Quick provides four native usage datasets covering chat activity, agent hours, user feedback, and index usage.",
+        "An open-source setup script provisions CloudWatch log deliveries, S3 storage, Glue tables, Athena workgroups, and SPICE datasets.",
+        "Extensions allow administrators to combine Kiro profile usage and AWS IAM Identity Center organizational metadata for cost center reporting.",
+        "Datasets support natural language queries in Quick chat alongside direct SQL verification within Amazon Athena."
+      ],
+      "sections": [
+        {
+          "heading": "Telemetry for Enterprise AI Adoption",
+          "paragraphs": [
+            {
+              "text": "Amazon Web Services has detailed native reporting mechanisms that allow enterprise administrators to track adoption, user interaction, and resource allocation across AWS Quick and Kiro. The native usage datasets address executive demands to identify active user counts, agent hours spent by specific teams, and interaction distribution across desktop and web interfaces. By establishing verified usage telemetry, organizations can accurately calculate internal cost allocation and analyze user engagement patterns across internal business units.",
+              "links": [
+                {
+                  "text": "AWS Quick",
+                  "url": "https://aws.amazon.com/quick/"
+                },
+                {
+                  "text": "Kiro",
+                  "url": "https://kiro.dev/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Pipeline Architecture and Data Ingestion",
+          "paragraphs": [
+            {
+              "text": "The monitoring infrastructure operates by converting platform events into vended logs delivered through Amazon CloudWatch Logs. An open source setup script provisions the underlying pipeline, routing logs directly into an Amazon Simple Storage Service (Amazon S3) bucket managed within the customer's account. This workflow generates AWS Glue catalog tables, configures a dedicated query workgroup, and populates four core datasets stored in high-performance memory.",
+              "links": [
+                {
+                  "text": "open source setup script",
+                  "url": "https://github.com/aws-samples/sample-amazon-quick-suite-knowledge-hub/tree/dbcf6a2eaa4bea70f497aaf721a125b0a0c2f3ab/infrastructure/quick-usage-analytics"
+                },
+                {
+                  "text": "Amazon Simple Storage Service (Amazon S3)",
+                  "url": "https://aws.amazon.com/s3/"
+                }
+              ]
+            },
+            {
+              "text": "The four primary base datasets cover distinct operational categories: chat activity, agent hours, direct user feedback, and index usage. When logging is activated, data collection executes according to a daily schedule that fully refreshes datasets at 02:00 UTC. System administrators can also initiate immediate standard updates by triggering a manual refresh option directly within the platform interface.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Deployment Setup and Query Execution",
+          "paragraphs": [
+            {
+              "text": "Deploying the usage analytics suite requires an active enterprise account in the targeted cloud region, such as us-east-1, paired with administrative role credentials. The administrator executing the setup script assumes primary ownership of the generated datasets and starter dashboards. Execution takes place within AWS CloudShell, where administrators upload the Python script, confirm account identification parameters, and establish log retention limits, which default to 365 days for newly provisioned storage locations.",
+              "links": []
+            },
+            {
+              "text": "Once ingested, administrators can query usage data using natural language prompts inside the chat interface or run direct SQL queries in Amazon Athena for data reconciliation. For instance, natural language questions regarding unique chat senders over a specific reporting period can be cross-verified against raw table counts in Athena using matching date filters. The feedback dataset similarly logs end-user ratings, calculating metrics such as the proportion of responses marked as not useful relative to total submitted feedback.",
+              "links": [
+                {
+                  "text": "Amazon Athena",
+                  "url": "https://aws.amazon.com/athena/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Combining Kiro Profiles and Organizational Structures",
+          "paragraphs": [
+            {
+              "text": "To gain broader operational insights, organizations can extend the foundational logging setup using supplementary scripts designed to integrate Kiro profiles and enterprise directory structures. A secondary script imports Kiro reporting tables into dedicated datasets, recording individual daily activity per user and client interface. Because identity matching relies on unique identifier attributes, records generated from external identity stores are processed to ensure consistent identity alignment across daily report sheets.",
+              "links": []
+            },
+            {
+              "text": "A third configuration script links usage data with AWS IAM Identity Center metadata to map user metrics directly to corporate structures. This mapping enriches base usage metrics with organizational attributes, including specific division names, functional departments, and internal cost center IDs. Consequently, management teams can filter analytics dashboards by internal hierarchy to evaluate adoption rates and properly attribute computational overhead to specific business units.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Security Governance, Operating Costs, and Deletion",
+          "paragraphs": [
+            {
+              "text": "Data governance policies distinguish between infrastructure-level access and reporting permissions. Storage bucket contents remain readable by any identity possessing appropriate bucket access permissions, while internal dashboard viewing is restricted exclusively to the designated owner until explicitly shared. Organizations have the option to enforce a default access policy set to deny, though administrators caution that this global setting restricts access across Athena, S3, and relational database services for users lacking explicit policy assignments.",
+              "links": []
+            },
+            {
+              "text": "Operational expenses for running the usage tracking pipeline derive from underlying infrastructure components, including query scans, in-memory data capacity, cloud storage, and log delivery streams. Deleting the reporting setup requires running cleanup operations on the organizational and Kiro scripts prior to removing the primary base setup. Executing the teardown script permanently removes starter dashboards and archived log files stored under the analytics prefix, leaving user-created storage buckets intact.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "AWS",
+        "AWS Quick",
+        "Kiro",
+        "Cloud Analytics",
+        "Amazon Web Services",
+        "Data Governance"
+      ],
+      "entities": [
+        "AWS",
+        "AWS Quick",
+        "Kiro",
+        "Amazon Web Services"
+      ],
+      "article_type": "news",
+      "confidence_note": "Article strictly relies on provided AWS Machine Learning Blog source material detailing AWS Quick and Kiro usage tracking setup, architectural components, and data management."
+    }
+  },
+  "selected_attempts": [
+    {
+      "attempt": 1,
+      "status": "passed",
+      "errors": [],
+      "word_count_ar": 466,
+      "word_count_en": 731
+    }
+  ],
+  "candidate_reports": [
+    {
+      "rank": 1,
+      "story_id": "3f26aeedf307d65bc673",
+      "title": "Monitor AWS Quick and Kiro usage and adoption across your organization",
+      "status": "passed",
+      "errors": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "passed",
+          "errors": [],
+          "word_count_ar": 466,
+          "word_count_en": 731
+        }
+      ]
+    }
+  ],
+  "slug": "monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/hero.webp",
+    "card": "/forum/assets/posts/2026/12/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/card.webp",
+    "social": "/forum/assets/posts/2026/12/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/social.jpg",
+    "alt": {
+      "ar": "أمازون تتيح مراقبة استخدام AWS Quick وKiro عبر مجموعات بيانات مدمجة",
+      "en": "AWS Quick Introduces Native Usage Datasets for Kiro Tracking"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-22467-featured-image.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/inline-01.webp",
+        "width": 840,
+        "height": 538,
+        "alt": {
+          "ar": "أمازون تتيح مراقبة استخدام AWS Quick وKiro عبر مجموعات بيانات مدمجة",
+          "en": "Flow of AWS Quick usage events through CloudWatch Logs delivery to an S3 bucket, then AWS Glue tables, an Athena workgroup, and four SPICE datasets"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-22467-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/inline-02.webp",
+        "width": 892,
+        "height": 552,
+        "alt": {
+          "ar": "أمازون تتيح مراقبة استخدام AWS Quick وKiro عبر مجموعات بيانات مدمجة",
+          "en": "Quick dashboard chat adoption and performance sheet with Messages and Active users tiles"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-22467-2.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/inline-03.webp",
+        "width": 1028,
+        "height": 696,
+        "alt": {
+          "ar": "أمازون تتيح مراقبة استخدام AWS Quick وKiro عبر مجموعات بيانات مدمجة",
+          "en": "Quick feedback sheet showing 227 ratings with 23.3 percent marked Not Useful"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-22467-3.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/inline-04.webp",
+        "width": 1036,
+        "height": 694,
+        "alt": {
+          "ar": "أمازون تتيح مراقبة استخدام AWS Quick وKiro عبر مجموعات بيانات مدمجة",
+          "en": "Quick dashboard sheet showing agent hours by service"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-22467-4.png"
+      }
+    ]
+  }
 }
