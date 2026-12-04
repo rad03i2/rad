@@ -1,5 +1,293 @@
 {
-  "status": "empty",
-  "cleared_at": "2026-12-04T10:55:48+00:00",
-  "last_published_story_id": "a67393bef202cf58ee48"
+  "status": "ready",
+  "content_format_version": 3,
+  "prepared_at": "2026-12-04T11:06:48+00:00",
+  "target_publish_at": "2026-12-04T14:15:46.571115+03:00",
+  "story": {
+    "title": "JetBrains TeamCity Vulnerability Exploited One Day After Disclosure",
+    "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure",
+    "domain": "securityweek.com",
+    "summary": "Tracked as CVE-2026-136858, the flaw allows attackers to impersonate a build agent and intercept builds assigned to it. The post JetBrains TeamCity Vulnerability Exploited One Day After Disclosure appeared first on SecurityWeek .",
+    "published_at": "2026-12-04T10:51:24+00:00",
+    "discovered_at": "2026-12-04T10:55:24+00:00",
+    "source": {
+      "name": "SecurityWeek",
+      "feed": "https://www.securityweek.com/feed/",
+      "type": "journalism",
+      "trust": 0.87,
+      "priority": 21,
+      "defaultCategory": "security"
+    },
+    "category": "security",
+    "category_label": "الأمن التقني",
+    "score": 51,
+    "verification": {
+      "confidence": 0.87,
+      "reason": "trusted_journalism_single_source",
+      "official": false,
+      "single_source_trusted": true,
+      "publish_eligible": true,
+      "corroborating_sources": []
+    },
+    "status": "incoming",
+    "id": "3c166e5c4e881e5430e5",
+    "trend": {
+      "score": 107.91,
+      "age_hours": 0.22,
+      "corroboration_count": 0,
+      "entity_momentum": 18,
+      "category_boost": 6
+    }
+  },
+  "source_pack": [
+    {
+      "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/",
+      "name": "SecurityWeek",
+      "domain": null,
+      "kind": "journalism",
+      "type": "journalism",
+      "feed_title": "JetBrains TeamCity Vulnerability Exploited One Day After Disclosure",
+      "title": "JetBrains TeamCity Vulnerability Exploited",
+      "ok": true
+    }
+  ],
+  "editions": {
+    "ar": {
+      "title": "استغلال ثغرة JetBrains TeamCity خلال 24 ساعة من الكشف عنها",
+      "description": "حذّرت WatchTowr من استغلال نشط لثغرة CVE-2026-136858 في خوادم TeamCity، مما يتيح للمهاجمين انتحال هوية وكلاء البناء وسرقة الأسرار، مع توصية عاجلة بتحديث الإصدارات.",
+      "deck": "تحوّلت ثغرة في نظام إدارة التكامل والاختبار التلقائي إلى تهديد حقيقي خلال يوم واحد فقط، حيث رصدت أنظمة المراقبة محاولات استغلال نشطة تستهدف سرقة البيانات الحساسة.",
+      "summary_bullets": [
+        "رصدت WatchTowr استغلالاً فعلياً لثغرة CVE-2026-136858 في خوادم JetBrains TeamCity بعد يوم واحد من الإعلان الرسمي.",
+        "تتيح الثغرة للمهاجمين انتحال هوية وكيل بناء (Build Agent) للوصول إلى الأسرار وتعديل نتائج البناء.",
+        "أصدرت JetBrains تحديثات عاجلة للإصدارات 2026.1.7 و2026.2.3 و2026.3، مع توفير إضافة تصحيحية لمن لا يستطيعون التحديث الكامل.",
+        "توصي الجهات الأمنية بتقييد الوصول إلى مسارات /app/agents من عناوين IP موثوقة فقط كإجراء احترازي فوري."
+      ],
+      "sections": [
+        {
+          "heading": "تحذير عاجل من استغلال نشط",
+          "paragraphs": [
+            {
+              "text": "أصدرت شركة الأمن السيبراني WatchTowr تحذيراً عاجلاً يفيد بأن فاعلي التهديد بدأوا في استغلال ثغرة أمنية جديدة في خوادم JetBrains TeamCity On-Premises، وذلك بعد يوم واحد فقط من الكشف العلني عنها. وتُصنَّف هذه الثغرة برقم CVE-2026-136858، وتحمل درجة خطورة عالية تبلغ 9.1 على مقياس CVSS، مما يجعلها هدفاً جذاباً للمهاجمين الذين يبحثون عن نقاط ضعف ذات أثر واسع في بنية تحتية الشركات. ويمكن الرجوع إلى SecurityWeek للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "SecurityWeek",
+                  "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "آلية عمل الثغرة وأثرها",
+          "paragraphs": [
+            {
+              "text": "تتمثل الثغرة في تجاوز مصادقة (Authentication Bypass) يسمح للمهاجم غير المصادق بانتحال هوية وكيل بناء (Build Agent) موجود مسبقاً في النظام. من خلال هذا الانتحال، يستطيع المهاجم اعتراض عمليات البناء (Builds) المخصصة لذلك الوكيل، مما يمنحه وصولاً مباشراً إلى الأسرار والمفاتيح الحساسة المرتبطة بها. كما يتيح له هذا الوصول القدرة على تعديل نتائج البناء والمخرجات (Artifacts)، وهو ما قد يؤدي إلى تنفيذ أكواد خبيثة في عمليات البناء اللاحقة التي تستهلك هذه المخرجات المعدلة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "استجابة JetBrains السريعة",
+          "paragraphs": [
+            {
+              "text": "كشفت شركة JetBrains عن هذه العيب الأمني في الثاني من ديسمبر، محذرةً من أن جميع إصدارات TeamCity On-Premises المتوفرة حالياً متأثرة بالثغرة. ودعت الشركة مستخدميها إلى تحديث خوادمهم فوراً إلى الإصدارات المحدثة: 2026.1.7، و2026.2.3، و2026.3. أما بالنسبة لمستخدمي TeamCity Cloud، فقد تم تحديث هذه النسخ تلقائياً من قبل الشركة. ولتغطية الفجوة الأمنية لمن لا يستطيعون إجراء التحديث الكامل على خوادمهم المحلية، أصدرت JetBrains إضافة تصحيحية أمنية (Security Patch Plugin) متوافقة مع الإصدارات 2021.2 وما بعده، والتي تعالج الثغرة دون الحاجة إلى إعادة تشغيل الخادم.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "رصد الهجمات عبر شبكة العسل",
+          "paragraphs": [
+            {
+              "text": "في الثاني من ديسمبر، أكدت JetBrains أنها لم تكن على علم بأي استغلال نشط للثغرة في ذلك الوقت، لكنها شاركت مؤشرات الاختراق (IOCs) لمساعدة المؤسسات على تحديد محاولات الاستغلال المحتملة. ومع ذلك، وبعد يوم واحد فقط، حذرت WatchTowr من رصد استغلال فعلي. وأوضح جاك نوت، رئيس استخبارات التهديدات في WatchTowr، أن الثغرة تم عكس هندستها وإعادة إنتاجها واستغلالها ضد شبكة العسل الخاصة بالشركة المعروفة باسم Attacker Eye. وأشار نوت إلى أن المهاجمين حاولوا تخمين أرقام تعريف (ID) وكلاء البناء المعتمدين، وهو شرط مسبق للاستغلال، مبيناً أن العملية تصبح أسهل بكثير إذا كانت أرقام الوكلاء متسلسلة أو شائعة الاستخدام.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "نمط مهاجمين يستهدفون الثغرات الحرجة",
+          "paragraphs": [
+            {
+              "text": "أشار خبراء WatchTowr إلى أن نفس المهاجم الذي استغل ثغرة TeamCity كان قد نجح سابقاً في استغلال ثغرة PHP2Shell ضد جهاز Palo Alto PAN-OS ضمن شبكة العسل ذاتها. هذا النمط السلوكي يقترح أن الفاعل يستهدف بشكل متعمد الثغرات ذات الأثر العالي التي تتيح وصولاً جذرياً أو سرقة بيانات حساسة. ويؤكد هذا السلوك على ضرورة التعامل مع أي ثغرة حرجة في أنظمة CI/CD كحالة طوارئ أمنية، نظراً لدورها المحوري في سلسلة التوريد البرمجية.",
+              "links": [
+                {
+                  "text": "PHP2Shell",
+                  "url": "https://www.securityweek.com/topics/PHP2Shell/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "توصيات فورية للمؤسسات",
+          "paragraphs": [
+            {
+              "text": "توصي WatchTowr المؤسسات بتحديث نشرات TeamCity On-Premises الخاصة بها في أسرع وقت ممكن. ويجب أن يكون الأولوية للخوادم القابلة للوصول من الويب، تليها تلك التي تتعامل عمليات البناء فيها مع بيانات اعتماد أو أسرار حساسة. بالإضافة إلى التحديث، أوصت JetBrains بتقييد الطلبات الموجهة إلى مسار /app/agents ومساراته الفرعية من عناوين IP موثوقة فقط، مما يقلل من سطح الهجوم ويصعب على المهاجمين الوصول إلى نقاط الضعف حتى في حال تأخر التحديث.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الأمن السيبراني",
+        "JetBrains",
+        "TeamCity",
+        "CVE-2026-136858",
+        "CI/CD",
+        "استغلال ثغرات",
+        "WatchTowr"
+      ],
+      "entities": [
+        "JetBrains",
+        "TeamCity",
+        "WatchTowr",
+        "CVE-2026-136858",
+        "Palo Alto Networks"
+      ],
+      "article_type": "news",
+      "confidence_note": "المعلومات مستمدة حصرياً من تقرير SecurityWeek وتحذيرات WatchTowr، مع التأكيد على التوقيت الدقيق للاستغلال (يوم واحد بعد الكشف)."
+    },
+    "en": {
+      "title": "JetBrains TeamCity Flaw Exploited Day After Disclosure",
+      "description": "Authentication bypass CVE-2026-136858 in TeamCity On-Premises allows build agent impersonation; WatchTowr observes active exploitation within 24 hours of public disclosure.",
+      "deck": "Threat actors began exploiting a critical authentication bypass in JetBrains TeamCity On-Premises just one day after public disclosure, according to security firm WatchTowr.",
+      "summary_bullets": [
+        "CVE-2026-136858 (CVSS 9.1) allows unauthenticated attackers to impersonate build agents and intercept builds",
+        "JetBrains disclosed the flaw on December 2 and urged immediate updates to patched versions",
+        "WatchTowr observed exploitation in its honeypot network approximately 24 hours after disclosure",
+        "Attackers guess build agent IDs; commonly numbered agents make exploitation significantly easier",
+        "The same threat actor previously exploited PHP2Shell against Palo Alto PAN-OS devices"
+      ],
+      "sections": [
+        {
+          "heading": "Vulnerability Details and Disclosure",
+          "paragraphs": [
+            {
+              "text": "JetBrains disclosed a critical authentication bypass vulnerability in TeamCity On-Premises on December 2, tracked as CVE-2026-136858 with a CVSS score of 9.1. The flaw affects all TeamCity On-Premises versions and allows an unauthenticated attacker to impersonate an existing build agent over HTTP(S), intercept builds assigned to that agent, access secrets passed to the agent, and modify build results and artifacts. JetBrains warned that by modifying build artifacts, an attacker could achieve code execution on downstream builds that consume those artifacts.",
+              "links": [
+                {
+                  "text": "disclosed",
+                  "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/"
+                }
+              ]
+            },
+            {
+              "text": "The company urged users to update their servers to versions 2026.1.7, 2026.2.3, and 2026.3. TeamCity Cloud instances have been automatically updated. For customers running TeamCity 2021.2 and later who are unable to update immediately, JetBrains released a security patch plugin that fixes the vulnerability without requiring a server restart. On the day of disclosure, JetBrains said it was not aware of CVE-2026-136858 being exploited in the wild but shared indicators of compromise to identify potential exploitation attempts and recommended restricting requests to /app/agents and its subpaths to trusted IP addresses.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Rapid Exploitation Observed",
+          "paragraphs": [
+            {
+              "text": "One day after JetBrains' disclosure, preemptive security firm WatchTowr warned that threat actors had already started exploiting the security defect in the wild. The latest authentication bypass vulnerability in JetBrains TeamCity, tracked as CVE-2026-136858, was reverse engineered, reproduced, and exploited in the wild against the WatchTowr Attacker Eye honeypot network around a day after disclosure, WatchTowr head of threat intelligence Jake Knott told SecurityWeek.",
+              "links": [
+                {
+                  "text": "warned",
+                  "url": "https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/"
+                },
+                {
+                  "text": "SecurityWeek",
+                  "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Attack Methodology and Indicators",
+          "paragraphs": [
+            {
+              "text": "As part of the observed attacks, the threat actors attempted to guess the ID numbers of established build agents, a prerequisite for exploitation. If the build agents are commonly numbered, the exploitation is rather easy, Knott points out. This observation suggests that organizations using predictable agent numbering schemes face higher risk. WatchTowr's honeypot telemetry provided early visibility into the exploitation timeline, confirming that weaponization occurred significantly faster than typical vulnerability exploitation windows.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Threat Actor Profile",
+          "paragraphs": [
+            {
+              "text": "According to Knott, the same attacker previously successfully exploited PHP2Shell against a Palo Alto PAN-OS device in WatchTowr's honeypot network, suggesting they are targeting high-impact vulnerabilities. This pattern indicates a threat actor capable of quickly weaponizing newly disclosed flaws across different technology stacks. The PHP2Shell exploitation against Palo Alto networks demonstrates the actor's focus on critical infrastructure and widely deployed enterprise software.",
+              "links": [
+                {
+                  "text": "PHP2Shell",
+                  "url": "https://www.securityweek.com/topics/PHP2Shell/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Mitigation and Recommendations",
+          "paragraphs": [
+            {
+              "text": "WatchTowr recommends that organizations update their TeamCity On-Premises deployments as soon as possible, prioritizing servers accessible from the web and then those with builds that handle credentials. JetBrains' patch plugin offers an immediate mitigation path for teams unable to perform full version upgrades. Security teams should also review the shared indicators of compromise and implement network-level restrictions on /app/agents endpoints as advised by JetBrains. The rapid exploitation timeline underscores the importance of maintaining automated patch management for internet-facing CI/CD infrastructure.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "JetBrains",
+        "TeamCity",
+        "CVE-2026-136858",
+        "authentication bypass",
+        "CI/CD security",
+        "WatchTowr",
+        "vulnerability exploitation",
+        "supply chain security"
+      ],
+      "entities": [
+        "JetBrains",
+        "TeamCity",
+        "WatchTowr",
+        "CVE-2026-136858"
+      ],
+      "article_type": "news",
+      "confidence_note": "Single-source report from SecurityWeek citing WatchTowr honeypot data and JetBrains advisory; no independent confirmation of exploitation scope beyond honeypot observations."
+    }
+  },
+  "selected_attempts": [
+    {
+      "attempt": 1,
+      "status": "passed",
+      "errors": [],
+      "word_count_ar": 583,
+      "word_count_en": 551
+    }
+  ],
+  "candidate_reports": [
+    {
+      "rank": 1,
+      "story_id": "3c166e5c4e881e5430e5",
+      "title": "JetBrains TeamCity Vulnerability Exploited One Day After Disclosure",
+      "status": "passed",
+      "errors": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "passed",
+          "errors": [],
+          "word_count_ar": 583,
+          "word_count_en": 551
+        }
+      ]
+    }
+  ],
+  "slug": "jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/hero.webp",
+    "card": "/forum/assets/posts/2026/12/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/card.webp",
+    "social": "/forum/assets/posts/2026/12/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/social.jpg",
+    "alt": {
+      "ar": "استغلال ثغرة JetBrains TeamCity خلال 24 ساعة من الكشف عنها",
+      "en": "JetBrains TeamCity Flaw Exploited Day After Disclosure"
+    },
+    "credit": "SecurityWeek",
+    "sourceUrl": "https://www.securityweek.com/wp-content/uploads/2026/08/Jetbrains.jpeg",
+    "sourceType": "journalism",
+    "generatedFallback": false,
+    "inline": []
+  }
 }
