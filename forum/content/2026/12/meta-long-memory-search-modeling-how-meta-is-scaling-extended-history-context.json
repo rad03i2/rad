@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "5b5bc2018cb0a3d64790",
+  "slug": "meta-long-memory-search-modeling-how-meta-is-scaling-extended-history-context",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/meta-long-memory-search-modeling-how-meta-is-scaling-extended-history-context/",
+    "en": "/forum/en/ai/meta-long-memory-search-modeling-how-meta-is-scaling-extended-history-context/"
+  },
+  "locales": {
+    "ar": {
+      "title": "ميتا تعزز توصيات الإعلانات عبر تقنية البحث في الذاكرة الطويلة",
+      "description": "تطلق ميتا تقنية تعلم آلي جديدة تستغل تاريخ تفاعل المستخدمين الطويل لتحسين دقة توصيات الإعلانات، مع تحقيق كفاءة حوسبية أعلى بنسبة 10 أضعاف.",
+      "deck": "اعتمدت ميتا على تقنيات استرجاع المعززات من نماذج اللغة الكبيرة لبناء نظام ذكي يوازن بين الأهمية والتنوع في بيانات المستخدمين.",
+      "summaryBullets": [
+        "تحويل تاريخ التفاعل إلى مشكلة استرجاع معلومات بدلاً من معالجة تسلسلية كاملة.",
+        "تحقيق زيادة بنسبة 1% في معدل النقر و1.2% في معدل التحويل على فيسبوك ورييلز.",
+        "استخدام خوارزمية MMR لضمان تنوع النتائج وتجنب تكرار الاهتمامات القريبة.",
+        "تقليل تكاليف الحوسبة عبر تقطيع زمني وتمثيل مضغوط للبيانات."
+      ],
+      "sections": [
+        {
+          "heading": "تجاوز حدود النوافذ الزمنية القصيرة",
+          "paragraphs": [
+            {
+              "text": "أعلنت شركة ميتا عن إطلاق تقنية تعلم آلي جديدة تحت اسم Meta Long Memory Search Modeling، تهدف إلى تحسين توصيات الإعلانات من خلال استغلال تاريخ تفاعل المستخدمين الأطول. تعتمد هذه التقنية على تكييف تقنيات الاسترجاع المعزز (RAG) المستخدمة في نماذج اللغة الكبيرة (LLMs) لتطبيقها على أنظمة التوصية الإعلانية. بدلاً من الاعتماد على النوافذ الزمنية القصيرة التي تتجاهل الأنماط طويلة الأمد مثل العادات الموسمية، تعالج التقنية تاريخ التفاعل كمجموعة من المستندات المفهرسة، مما يتيح اختيار مجموعة فرعية ذات صلة لضمان مراعاة التفضيلات طويلة المدى في التوصيات. ويمكن الرجوع إلى Meta Engineering للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "Meta Engineering",
+                  "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "تحديات توسيع نطاق التاريخ المستخدم",
+          "paragraphs": [
+            {
+              "text": "تواجه أنظمة التوصية التقليدية، التي تعتمد عادةً على آخر N حدثاً (LastN)، تحديات كبيرة عند محاولة توسيع نطاق البيانات. بينما توفر هذه الطريقة البسيطة فلترة الضوضاء، إلا أنها تتجاهل تاريخاً ذا صلة وتطبق نفس الحد الأقصى على جميع المستخدمين. يبرز ثلاثة تحديات مترابطة عند تجاوز هذا النهج: أولاً، تحديد التفاعلات الأكثر صلة، حيث أن التاريخ الكامل ليس مفيداً دائماً ويجب اختيار الجزء الذي يعزز أداء المعلنين دون تخفيف أثره. ثانياً، قيود الموارد، حيث تنمو تكلفة تخزين ومعالجة التاريخ الكامل بشكل خطي أو تربيعي، وهو ما لا تتحمله أنظمة الترتيب الفوري. ثالثاً، النسيان الكارثي، حيث تميل النماذج المدربة على نوافذ متدحرجة من البيانات الحديثة إلى تجاوز الأنماط القديمة، مما يؤدي إلى فقدان سياق مهم من الأحداث السابقة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "معالجة التاريخ كمسألة استرجاع",
+          "paragraphs": [
+            {
+              "text": "تعتمد تقنية ميتا الجديدة على معالجة توسيع نطاق التاريخ كمسألة استرجاع معلومات، على غرار تقنيات RAG في نماذج اللغة. في هذا السياق، يُعامل تاريخ التفاعل كمخزن للمستندات، بينما يُعتبر كل طلب إعلاني استعلاماً. يقوم النظام باسترجاع مجموعة فرعية من الإشارات السابقة ذات الصلة والمتنوعة. يتكون هذا النظام من أربعة مكونات رئيسية: الاستعلام، الذي يرمز لإشارات مثل حداثة التفاعل وفئة الإعلان؛ والفهرس، الذي يorganizes تاريخ التفاعل المؤهل في وحدات قابلة للاسترجاع عبر الزمن والموضوع؛ والاسترجاع، حيث يقوم نموذج بتقييم مدخلات الفهرس مقابل الاستعلام لتحويل البيانات الضجيجية إلى مجموعة مضغوطة من الإشارات غير المتكررة؛ والتعزيز، حيث تصبح المدخلات المسترجعة سياقاً إضافياً لنماذج الترتيب.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "التوازن بين الصلة والتنوع",
+          "paragraphs": [
+            {
+              "text": "لا يقتصر جودة الاسترجاع على إيجاد أقوى التطابقات فقط، إذ تميل السلوكيات الحديثة إلى التكرار، مما يجعل أقرب التطابقات نسخاً تقريبية من نفس الاهتمام الأخير. رغم صلة هذه التطابقات، إلا أنها تضيف معلومات جديدة ضئيلة وقد تحجب الإشارات الأقدم التي كان الهدف من توسيع التاريخ استيعابها. لتحقيق التوازن بين الصلة والتنوع، تستخدم ميتا خوارزمية Maximal Marginal Relevance (MMR). تقوم هذه الخوارزمية بتقييم كل مرشح بناءً على مدى ملاءمته للقرار الحالي، مقاساً ضد اهتمامات المستخدم الحالية والإعلان المراد ترتيبه، بالإضافة إلى مدى اختلافه عن ما تم اختياره مسبقاً. يتم معاقبة المرشح الذي يكرر شيئاً موجوداً بالفعل في المجموعة، حتى لو كان ذا صلة بذاته. هذا التوازن يتيح تغطية أوسع للتاريخ، حيث يمكن تمثيل الاهتمام الحديث والمتكرر ودورة التفكير الطويلة بدلاً من تكرار اهتمام واحد عدة مرات.",
+              "links": [
+                {
+                  "text": "Maximal Marginal Relevance",
+                  "url": "https://dl.acm.org/doi/10.1145/290941.291025"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "الكفاءة التشغيلية والقيود الزمنية",
+          "paragraphs": [
+            {
+              "text": "تعمل أنظمة إعلانات ميتا على ترتيب عدد كبير من الإعلانات المرشحة لكل طلب ضمن ميزانية زمن استجابة ضيقة. يجب أن تتلاءم جميع عمليات المعالجة المسبقة، بما في ذلك البحث في الذاكرة الطويلة والتلخيص، داخل هذه الميزانية مع كفاية الكفاءة لتوسيع نطاقها عبر نماذج الترتيب المختلفة. تعتمد التقنية على عدة اختيارات تصميمية لضمان ذلك: التقطيع الزمني، حيث تُجمَّع الأيام المتتالية من التاريخ في وحدات أسبوعية أكثر خشونة لتقليل حجم التخزين والبحث مع الاستفادة من المعلومات المهمة. التمثيلات المضغوطة، حيث يتم كمّ التمثيلات المتعلمة إلى صيغ رقمية مضغوطة لتقليل الذاكرة والبنود المطلوبة للتخزين والنقل. البحث عن أقرب جارٍ عبر فهرس متجهي، حيث يُفهرس التاريخ في قاعدة بيانات متجهية، مما يتيح للبحث عن التطابقات القوية بسرعة بدلاً من مسح تاريخ المستخدم الكامل لكل طلب. التحضير غير المتزامن، حيث تحدث عمليات الفهرسة والتحضيرات الأخرى قبل وصول الطلب، مما يبقي هذه الأعمال خارج المسار الحرج للزمن الاستجابة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "النتائج والتطبيقات العملية",
+          "paragraphs": [
+            {
+              "text": "حققت تقنية Meta Long Memory Search Modeling نتائج ملموسة، حيث ساهمت في زيادة معدل النقر (CTR) بنسبة 1% على فيسبوك فيد ورييلز، وزيادة معدل التحويل بنسبة 1.2%. كما أظهرت كفاءة حوسبية أعلى بنسبة 5 إلى 10 أضعاف مقارنة بتوسيع التاريخ الخطي. تتعدد تطبيقات هذه التقنية، حيث تشترك في خط أنابيب مشترك لكن تستهدف مراحل مختلفة من ترتيب الإعلانات. في وقت الاستدلال (Inference)، يمكن استرجاع تمثيلات تاريخية تستخدمها نماذج الترتيب كميزات إضافية. في وقت التدريب (Training)، يمكن استرجاع أمثلة تدريب أقدم وإعادة تشغيلها في مسار تدريب ثانٍ لمكافحة النسيان. هذا النهج يساعد في محاذاة فرص الإعلانات مع دورات التفكير للمستخدمين، مما يضمن أن تبقى القرارات مرتكزة على الطلب الحالي مع الاستفادة من الاهتمامات المتكررة التي قد تكون ظهرت قبل أشهر.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "السياق الأوسع لنظام التوصية",
+          "paragraphs": [
+            {
+              "text": "تواصل ميتا توسيع نطاق الذكاء الاصطناعي وراء نظام توصية إعلاناتها، بدءاً من تعلم التسلسلات وصولاً إلى نماذج الأساس مثل GEM المدرَّبة على نطاق نماذج اللغة الكبيرة. يساعد هذا التوسع في النموذج المستخدمين على اكتشاف الأعمال التي يهتمون بها، والمعلنين على الوصول إلى العملاء المناسبين. على الرغم من قدرة النماذج الأكبر على تعلم علاقات أكثر تعقيداً بين الأشخاص والإعلانات، فإنها تقتصر على كمية تاريخ البيانات التي يمكنها استخدامها. توفر الأنماط طويلة الأمد، مثل عادات التسوق الموسمية والاهتمامات المتطورة، إشارات تفوتها نوافذ التاريخ القصيرة. من خلال دمج تقنيات الاسترجاع المتقدمة، تسعى ميتا إلى سد هذه الفجوة، مما يعزز قيمة المنصة لكل من المستخدمين والمعلنين من خلال فهم أعمق وأكثر شمولاً لتفضيلات الجمهور.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "ميتا",
+        "ذكاء اصطناعي",
+        "توصيات إعلانية",
+        "تعلم آلي",
+        "RAG",
+        "تحسين الأداء"
+      ],
+      "entities": [
+        "Meta",
+        "Meta Long Memory Search Modeling",
+        "GEM",
+        "RAG",
+        "MMR"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "4 ديسمبر 2026",
+      "modifiedLabel": "4 ديسمبر 2026",
+      "readMinutes": 5,
+      "wordCount": 902
+    },
+    "en": {
+      "title": "Meta Introduces Long Memory Search for Ads Recommendation",
+      "description": "Meta details its new Long Memory Search Modeling technology, adapting RAG techniques to scale extended user history for ad recommendations.",
+      "deck": "Meta has announced its Long Memory Search Modeling technology, bringing retrieval-augmented generation techniques from large language models to ads recommendations.",
+      "summaryBullets": [
+        "Meta Long Memory Search Modeling adapts RAG techniques from LLMs for ads recommendations.",
+        "The approach treats user engagement history as an indexed set of documents to select relevant context.",
+        "It delivers a 1% lift in click-through rate on Facebook Feed and Reels alongside a 1.2% lift in conversion rate.",
+        "Maximal Marginal Relevance helps balance relevance with diversity in historical context retrieval."
+      ],
+      "sections": [
+        {
+          "heading": "Scaling Extended User History in Ads Recommendation",
+          "paragraphs": [
+            {
+              "text": "Meta has detailed its machine learning technology known as Meta Long Memory Search Modeling, designed to leverage longer user engagement history to improve ads recommendations and deliver value to people and advertisers. As outlined by Meta Engineering, this modeling approach adapts retrieval-augmented generation (RAG) techniques typically used in large language models for use in ads recommendations. By treating user engagement history as an indexed set of documents, the system can select a small subset of relevant context to ensure recommendations account for long-term preferences.",
+              "links": [
+                {
+                  "text": "Meta Engineering",
+                  "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+                }
+              ]
+            },
+            {
+              "text": "Meta continues to scale the artificial intelligence behind its ads recommendation system. Prior innovations range from sequence learning to foundation models such as GEM trained at LLM scale, helping people discover businesses they care about while enabling advertisers to reach the right customers. While larger models can learn more complex relationships, they have traditionally been limited by the amount of data history they can utilize.",
+              "links": [
+                {
+                  "text": "GEM",
+                  "url": "https://engineering.fb.com/2025/11/10/ml-applications/metas-generative-ads-model-gem-the-central-brain-accelerating-ads-recommendation-ai-innovation/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Limitations of Default History and Scaling Challenges",
+          "paragraphs": [
+            {
+              "text": "Long-term patterns like seasonal shopping habits and evolving interests carry signals that short history windows miss. The default approach to history, known as LastN, keeps only the last N events or days for ads recommendations. While LastN is simple and filters noise, it discards relevant history and applies the same cutoff to every person.",
+              "links": []
+            },
+            {
+              "text": "Scaling history beyond LastN poses three interrelated challenges. First, identifying the most relevant interactions is difficult because an entire history of events is generally not relevant for improving model quality. Second, resource constraints and system efficiency pose barriers since the cost of storing, serving, and processing full histories grows rapidly. Finally, catastrophic forgetting occurs when models trained on rolling windows of recent data gradually overwrite older patterns.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Adapting RAG and Ensuring Diversity in Retrieval",
+          "paragraphs": [
+            {
+              "text": "Meta Long Memory Search Modeling treats history scaling as a retrieval problem. Similar to RAG for LLMs, it treats engagement history as a document corpus and each ad request as a query, retrieving a subset of relevant and diverse past signals. The architecture adapts the four parts of a RAG pipeline—query, index, retrieval, and augmentation—to extended user history.",
+              "links": []
+            },
+            {
+              "text": "Retrieval quality depends on balancing relevance with diversity. Because recent behavior tends to repeat itself, the closest matches to a request are often near-copies of the same recent interest. To avoid crowding out older signals, Meta utilizes Maximal Marginal Relevance. Each candidate is scored on how well it fits the current decision and how different it is from what has already been selected.",
+              "links": [
+                {
+                  "text": "Maximal Marginal Relevance",
+                  "url": "https://dl.acm.org/doi/10.1145/290941.291025"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "System Efficiency and Infrastructure Design",
+          "paragraphs": [
+            {
+              "text": "Meta's ads systems must rank a large number of candidate ads for every request within a tight latency budget. To function within these constraints, the company implements time-based chunking by grouping consecutive days into coarser weekly units, compact representations by quantizing learned representations into compact numeric formats, and nearest-neighbor search over a vector index. Additionally, asynchronous preparation occurs before a request arrives to keep work off the latency-critical path.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Performance Lifts and Applications",
+          "paragraphs": [
+            {
+              "text": "Meta Long Memory Search Modeling has enabled long history utilization and delivered notable performance improvements. According to the engineering team, the approach achieved a 1% lift in click-through rate on Facebook Feed and Reels alongside a 1.2% lift in conversion rate, while operating 5-10 times more efficient on compute than linear history scaling. These improvements extend across various components, including user sequence models and broader ranking frameworks.",
+              "links": [
+                {
+                  "text": "user sequence models",
+                  "url": "https://engineering.fb.com/2026/08/05/ml-applications/from-user-sequences-to-scaling-laws-a-multi-stage-architecture-for-metas-ads-ranking/"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Meta",
+        "Artificial Intelligence",
+        "Ads Recommendation",
+        "Machine Learning",
+        "RAG",
+        "Retrieval-Augmented Generation"
+      ],
+      "entities": [
+        "Meta",
+        "Facebook",
+        "GEM",
+        "Meta Long Memory Search Modeling"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 4, 2026",
+      "modifiedLabel": "December 4, 2026",
+      "readMinutes": 3,
+      "wordCount": 638
+    }
+  },
+  "datePublished": "2026-12-04T22:26:20.780402+03:00",
+  "dateModified": "2026-12-04T22:26:20.780402+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/meta-long-memory-search-modeling-how-meta-is-scaling-extended-history-context/hero.webp",
+    "card": "/forum/assets/posts/2026/12/meta-long-memory-search-modeling-how-meta-is-scaling-extended-history-context/card.webp",
+    "social": "/forum/assets/posts/2026/12/meta-long-memory-search-modeling-how-meta-is-scaling-extended-history-context/social.jpg",
+    "alt": {
+      "ar": "ميتا تعزز توصيات الإعلانات عبر تقنية البحث في الذاكرة الطويلة",
+      "en": "Meta Introduces Long Memory Search for Ads Recommendation"
+    },
+    "credit": "Meta Engineering",
+    "sourceUrl": "https://engineering.fb.com/wp-content/uploads/2026/12/Meta-Long-Memory-Search-Modeling.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": []
+  },
+  "sources": [
+    {
+      "name": "Meta Engineering",
+      "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/",
+      "type": "official",
+      "title": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling"
+    }
+  ],
+  "sourceUrl": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search",
+  "sourceTitle": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling",
+  "trendScore": 133.4,
+  "verification": {
+    "confidence": 0.98,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-04T19:26:21+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/meta-long-memory-search-modeling-how-meta-is-scaling-extended-history-context.json"
+}
