@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "4ff93e3e5d9968b92ca6",
+  "slug": "new-github-apps-and-oauth-apps-require-expiring-user-tokens",
+  "categorySlug": "apps",
+  "urls": {
+    "ar": "/forum/ar/apps/new-github-apps-and-oauth-apps-require-expiring-user-tokens/",
+    "en": "/forum/en/apps/new-github-apps-and-oauth-apps-require-expiring-user-tokens/"
+  },
+  "locales": {
+    "ar": {
+      "title": "GitHub يفرض رموز وصول مؤقتة للتطبيقات الجديدة",
+      "description": "اعتباراً من 5 يناير 2027، ستصدر تطبيقات GitHub وOAuth المسجلة حديثاً رموز وصول للمستخدمين تنتهي بعد ثماني ساعات، مع اعتماد التجديد بدلاً من الرموز الدائمة.",
+      "deck": "ستُلغي GitHub خيار تعطيل انتهاء صلاحية رموز وصول المستخدمين للتطبيقات المسجلة حديثاً اعتباراً من 5 يناير 2027. وستحتاج التطبيقات الجديدة إلى دعم مسار تجديد الرمز كي تحصل على وصول جديد من دون مطالبة المستخدم بتسجيل الدخول مجدداً.",
+      "summaryBullets": [
+        "القرار يشمل تطبيقات GitHub وOAuth التي يبدأ تسجيلها في 5 يناير 2027 أو بعده.",
+        "رمز وصول المستخدم للتطبيقات الجديدة تنتهي صلاحيته بعد ثماني ساعات.",
+        "يمكن للتطبيق استخدام رمز التجديد للحصول على رمز وصول جديد من دون تسجيل دخول المستخدم مجدداً.",
+        "الرموز التي صدرت قبل بدء تطبيق التغيير لن تتأثر به.",
+        "على المطورين التأكد من دعم التطبيق أو حزمة المصادقة لمسار التجديد قبل تسجيل تطبيق جديد."
+      ],
+      "sections": [
+        {
+          "heading": "موعد التطبيق ونطاق القرار",
+          "paragraphs": [
+            {
+              "text": "أعلنت GitHub أن التطبيقات الجديدة من نوع GitHub Apps وتطبيقات OAuth ستدعم رموز وصول المستخدمين محدودة الصلاحية فقط، ابتداءً من 5 يناير 2027. ويعني ذلك أن المطور الذي يسجل أحد هذين النوعين من التطبيقات في ذلك التاريخ أو بعده لن يجد خياراً لتعطيل انتهاء صلاحية رموز المستخدم. ويشمل موعد التطبيق كلاً من GitHub.com وGHE.com، بحسب ما ورد في إعلان الشركة المنشور عبر GitHub Changelog.",
+              "links": [
+                {
+                  "text": "GitHub Changelog",
+                  "url": "https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/"
+                }
+              ]
+            },
+            {
+              "text": "النطاق هنا محدد بالتطبيقات التي يجري تسجيلها حديثاً، لا بجميع التطبيقات القائمة. كما أن الإعلان يتناول رموز وصول المستخدمين الصادرة للتطبيقات، ولا يذكر تغييراً مماثلاً لأنواع أخرى من الرموز أو آليات الوصول. لذلك يرتبط الأثر المباشر بقرار التسجيل الجديد، وبكيفية إعداد التطبيق للتعامل مع انتهاء الرمز وتجديده، لا بمجرد استخدام GitHub أو تحديث تطبيق قائم.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "ما الذي يتغير في إعداد التطبيق؟",
+          "paragraphs": [
+            {
+              "text": "كانت صلاحية رموز المستخدمين المنتهية مفعّلة افتراضياً للتطبيقات الجديدة، لكن كان بإمكان المطور إلغاء هذا الإعداد أثناء التسجيل، ثم إصدار رموز لا تنتهي صلاحيتها تلقائياً. اعتباراً من الموعد الجديد، لن يتاح خيار الانسحاب هذا عند تسجيل تطبيق GitHub أو OAuth جديد. وبهذا يصبح انتهاء الصلاحية شرطاً موحداً للتطبيقات الجديدة بدلاً من كونه إعداداً افتراضياً يمكن تغييره في صفحة التسجيل.",
+              "links": []
+            },
+            {
+              "text": "أما الرموز التي صدرت بالفعل قبل بدء تطبيق السياسة، فتظل خارج نطاق التغيير المعلن؛ إذ تؤكد GitHub أنها لن تتأثر. ولا يقول الإعلان إن هذه الرموز ستُلغى أو ستُحوّل تلقائياً إلى رموز قصيرة الأجل، كما لا يحدد إجراءً مطلوباً من أصحابها. الفارق العملي الذي يوضحه هو بين رمز سبق إصداره، ورمز سيصدر لتطبيق جديد بعد تاريخ بدء السياسة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "انتهاء الرمز بعد ثماني ساعات",
+          "paragraphs": [
+            {
+              "text": "بحسب GitHub، تنتهي صلاحية رموز وصول المستخدم للتطبيقات الجديدة بعد ثماني ساعات. وهذا يجعل الرمز نفسه غير صالح للاستخدام بعد انقضاء هذه المدة، على خلاف الرمز غير المنتهي الذي يظل سارياً إلى أن يُلغى. وتشرح الشركة أن استمرار صلاحية الرمز غير المحدود قد يتيح استخدامه إلى أجل غير محدد إذا تسرّب، بينما تحدد الصلاحية الزمنية مدة التعرض المرتبطة به. ولا يعني ذلك أن انتهاء الصلاحية يمنع التسريب أو يلغي الحاجة إلى حماية بيانات المصادقة؛ إنما يحد من استمرار صلاحية الرمز وفق الآلية المعلنة.",
+              "links": []
+            },
+            {
+              "text": "بعد انتهاء رمز الوصول، يعتمد استمرار الوصول على آلية التجديد التي يتلقاها التطبيق ضمن مسار المصادقة. وتشير الوثائق التي أحالت إليها GitHub إلى إمكانية استخدام رمز التجديد للحصول على رمز وصول جديد. وبذلك لا يضطر المستخدم إلى تسجيل الدخول من جديد عند كل انتهاء للرمز، وفق وصف الشركة. وتفاصيل استخدام هذه الآلية، بما فيها تجديد رموز الوصول، موضحة في وثائق GitHub الخاصة بـ",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "ما يحتاج المطورون إلى مراجعته",
+          "paragraphs": [
+            {
+              "text": "تطلب GitHub من مطوري التطبيقات الجديدة التأكد، قبل التسجيل، من أن التطبيق أو حزمة تطوير المصادقة التي يستخدمونها تدعم مسار رمز التجديد. وتنبع أهمية هذه الخطوة من أن التطبيق لن يستطيع بعد بدء السياسة اختيار رمز مستخدم دائم بدلاً من الرمز المنتهي. فإذا كان تدفق المصادقة في التطبيق يعتمد على بقاء رمز الوصول صالحاً بلا انتهاء، فعلى المطور التحقق من توافقه مع آلية التجديد قبل إنشاء التطبيق الجديد، لا افتراض أن خياراً لتعطيل انتهاء الصلاحية سيظل متاحاً.",
+              "links": []
+            },
+            {
+              "text": "يشمل ذلك مراجعة الكيفية التي يتعامل بها التطبيق مع انتهاء الرمز، وكيفية استخدام رمز التجديد للحصول على رمز وصول بديل، مع الرجوع إلى الوثائق المناسبة لنوع التطبيق. وتعرض وثائق OAuth من GitHub معلومات عن الرموز المنتهية ضمن قسم «الرموز المنتهية الصلاحية». أما التفاصيل التنفيذية الخاصة بتجديد رموز الوصول فترد في وثائق المصادقة لتطبيقات GitHub. والإعلان لا يحدد حزمة تطوير بعينها أو خطوات برمجية موحدة لجميع التطبيقات، لذا تظل المراجعة مرتبطة بطريقة المصادقة التي اختارها المطور.",
+              "links": [
+                {
+                  "text": "الرموز المنتهية الصلاحية",
+                  "url": "https://docs.github.com/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#expiring-access-tokens"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "الأثر على التطبيقات الحالية",
+          "paragraphs": [
+            {
+              "text": "بالنسبة إلى التطبيقات المسجلة والرموز الصادرة قبل 5 يناير 2027، النقطة المؤكدة في الإعلان هي أن الرموز التي صدرت قبل ذلك الموعد لن تتأثر بهذا التغيير. لذلك لا ينبغي الخلط بين موعد بدء السياسة وبين إعلان عن إبطال فوري للرموز الموجودة؛ فالمصدر لا يعلن إجراءً من هذا النوع. وفي الوقت نفسه، يقتصر هذا التأكيد على الرموز الصادرة سابقاً، ولا يقدم تفاصيل إضافية بشأن تغييرات مستقبلية محتملة أو جداول انتقال أخرى.",
+              "links": []
+            },
+            {
+              "text": "وعليه، فإن التغيير الأساسي يقع عند إنشاء تطبيق GitHub أو OAuth جديد بعد الموعد المحدد: لا خيار لرموز المستخدم غير المنتهية، وصلاحية رمز الوصول الجديد ثماني ساعات، والتجديد هو المسار الذي توضحه الشركة لمواصلة الوصول من دون مطالبة المستخدم بتسجيل الدخول مجدداً في كل مرة. أما من يستعد لتسجيل تطبيق جديد، فعليه تضمين دعم هذا التدفق في التطبيق أو حزمة المصادقة قبل التسجيل، مع الاستناد إلى وثائق GitHub الخاصة بنوع التطبيق.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "تطبيقات OAuth",
+        "رموز الوصول",
+        "المصادقة",
+        "أمن التطبيقات",
+        "تطوير البرمجيات"
+      ],
+      "entities": [
+        "GitHub",
+        "GitHub Apps",
+        "OAuth",
+        "GitHub.com",
+        "GHE.com"
+      ],
+      "category": "التطبيقات والبرامج",
+      "dateLabel": "5 ديسمبر 2026",
+      "modifiedLabel": "5 ديسمبر 2026",
+      "readMinutes": 5,
+      "wordCount": 801
+    },
+    "en": {
+      "title": "GitHub to Require Expiring Tokens for New Apps",
+      "description": "From January 5, 2027, newly registered GitHub Apps and OAuth apps must use expiring user access tokens, with eight-hour lifetimes and refresh flows.",
+      "deck": "GitHub says newly registered GitHub Apps and OAuth apps will no longer be able to opt out of user access token expiration from January 5, 2027. Their user access tokens will expire after eight hours, and apps must use refresh tokens to obtain replacements.",
+      "summaryBullets": [
+        "The requirement applies to GitHub Apps and OAuth apps newly registered from January 5, 2027.",
+        "User access tokens for those apps expire after eight hours.",
+        "Apps can use refresh tokens to obtain new access tokens without asking users to sign in again.",
+        "Tokens issued before the change are not affected.",
+        "The change applies to GitHub.com and GHE.com."
+      ],
+      "sections": [
+        {
+          "heading": "Opt-out removed for new registrations",
+          "paragraphs": [
+            {
+              "text": "GitHub will require newly registered GitHub Apps and OAuth apps to use expiring user access tokens starting January 5, 2027. The company announced the change in its changelog, saying the option to disable expiration during app registration will no longer be available from that date. The requirement concerns new registrations; GitHub says tokens issued before the change are not affected. Further details are available from GitHub Changelog in the original source material.",
+              "links": [
+                {
+                  "text": "GitHub Changelog",
+                  "url": "https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/"
+                }
+              ]
+            },
+            {
+              "text": "Expiration was already enabled by default for new apps, according to GitHub, but developers could opt out while registering an app and issue user tokens that did not expire. The upcoming change removes that choice for apps registered from January 5. It does not state that tokens already issued will be revoked or changed: GitHub explicitly says previously issued tokens are unaffected.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Eight-hour token lifetime",
+          "paragraphs": [
+            {
+              "text": "For newly registered apps covered by the policy, user access tokens will expire after eight hours. GitHub says an app can use the refresh token it receives to get a new access token without asking the user to sign in again. As a result, developers will need to account for token renewal in their app's authentication flow rather than relying on a user access token remaining valid indefinitely.",
+              "links": []
+            },
+            {
+              "text": "The announcement applies the expiration requirement to user access tokens and describes the refresh-token flow as the way to obtain a replacement. It does not provide additional token lifetime options or describe changes to other kinds of credentials. Developers should therefore distinguish the stated eight-hour lifetime for these user access tokens from any behavior not addressed in the announcement.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Developers should check authentication support",
+          "paragraphs": [
+            {
+              "text": "GitHub advises anyone building a new app to make sure the app or its authentication software development kit supports the refresh-token flow before registering. That preparation matters because new registrations after the effective date will not have the option to issue user tokens without expiration. The company points GitHub App developers to its documentation on refreshing user access tokens and OAuth developers to the expiring-access-tokens section of its authorization guide.",
+              "links": [
+                {
+                  "text": "the expiring-access-tokens section of its authorization guide",
+                  "url": "https://docs.github.com/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#expiring-access-tokens"
+                }
+              ]
+            },
+            {
+              "text": "The guidance puts the implementation check before registration: developers should verify that their app or SDK can handle the refresh flow, rather than discovering after registration that the app expects a token with no expiration. GitHub's announcement does not give a migration deadline for apps already registered, and it says tokens issued before January 5, 2027 are not affected by this change.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Scope includes GitHub.com and GHE.com",
+          "paragraphs": [
+            {
+              "text": "GitHub says the policy will apply to both GitHub.com and GHE.com starting January 5, 2027. The date and platform scope are the same for the newly registered GitHub Apps and OAuth apps described in the announcement. Developers working with either service should use the applicable authentication documentation to prepare for expiring user access tokens and refresh-token renewal.",
+              "links": []
+            },
+            {
+              "text": "The change is limited in the announcement to newly registered apps and does not alter tokens that have already been issued. GitHub presents expiration as a way to limit the exposure associated with a leaked, non-expiring token, which can remain valid until it is revoked. For developers planning a new registration, the practical requirement is to support renewal as part of the authentication flow before the new rule takes effect.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "GitHub Apps",
+        "OAuth",
+        "Access tokens",
+        "Authentication",
+        "Developer tools"
+      ],
+      "entities": [
+        "GitHub",
+        "GitHub Apps",
+        "OAuth apps",
+        "GitHub.com",
+        "GHE.com"
+      ],
+      "category": "Apps & Software",
+      "dateLabel": "December 5, 2026",
+      "modifiedLabel": "December 5, 2026",
+      "readMinutes": 3,
+      "wordCount": 639
+    }
+  },
+  "datePublished": "2026-12-05T02:30:39.497379+03:00",
+  "dateModified": "2026-12-05T02:30:39.497379+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/new-github-apps-and-oauth-apps-require-expiring-user-tokens/hero.webp",
+    "card": "/forum/assets/posts/2026/12/new-github-apps-and-oauth-apps-require-expiring-user-tokens/card.webp",
+    "social": "/forum/assets/posts/2026/12/new-github-apps-and-oauth-apps-require-expiring-user-tokens/social.jpg",
+    "alt": {
+      "ar": "GitHub يفرض رموز وصول مؤقتة للتطبيقات الجديدة",
+      "en": "GitHub to Require Expiring Tokens for New Apps"
+    },
+    "credit": "GitHub Changelog",
+    "sourceUrl": "https://blog.github.com/changelog-social/improvements.jpg",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": []
+  },
+  "sources": [
+    {
+      "name": "GitHub Changelog",
+      "url": "https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/",
+      "type": "official",
+      "title": "New GitHub Apps and OAuth apps require expiring user tokens"
+    }
+  ],
+  "sourceUrl": "https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga",
+  "sourceTitle": "New GitHub Apps and OAuth apps require expiring user tokens",
+  "trendScore": 123.38,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-04T23:30:39+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 2
+  },
+  "contentFile": "forum/content/2026/12/new-github-apps-and-oauth-apps-require-expiring-user-tokens.json"
+}
