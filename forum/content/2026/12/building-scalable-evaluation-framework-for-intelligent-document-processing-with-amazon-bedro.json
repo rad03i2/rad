@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "b36859673833b74192b4",
+  "slug": "building-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedro",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/building-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedro/",
+    "en": "/forum/en/ai/building-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedro/"
+  },
+  "locales": {
+    "ar": {
+      "title": "إطار جديد من AWS وNMDP لتقييم معالجة المستندات الذكية",
+      "description": "طورت منظمة NMDP بالتعاون مع AWS إطار تقييم لاخادمي للتحقق من مخرجات معالجة المستندات الذكية عبر وكلاء الذكاء الاصطناعي على Amazon Bedrock AgentCore.",
+      "deck": "أعلنت منظمة NMDP بالشراكة مع AWS عن إنشاء إطار تقييم ذكي يعتمد على وكلاء الذكاء الاصطناعي للتحقق من صحة البيانات المستخرجة من المستندات وفق قواعد عمل قابلة للتهيئة دون الحاجة لتعديل البرمجيات.",
+      "summaryBullets": [
+        "تطوير إطار تقييم لاخادمي يعتمد على وكلاء الذكاء الاصطناعي للتحقق من مخرجات المعالجة الذكية للمستندات (IDP).",
+        "فصل كامل بين عملية تقييم بيانات المستندات وتقييم أداء وكيل الذكاء الاصطناعي الذي يحلل تلك المستندات.",
+        "اعتماد نظام الوصف بالبيانات (JSON recipe) لإضافة أنواع مستندات وقواعد تحقق جديدة دون إعادة كتابة الكود البرمجي.",
+        "استخدام بروتوكول MCP عبر بوابة AgentCore Gateway لتحويل وظائف AWS Lambda إلى أدوات يستدعيها الوكلاء الذكيون.",
+        "المراقبة والتقييم المستمر لسلوك الوكلاء اعتماداً على تتبعات OpenTelemetry وأداة AgentCore Evaluations."
+      ],
+      "sections": [
+        {
+          "heading": "تعاون تقني لتسريع التحقق من المستندات الطبية",
+          "paragraphs": [
+            {
+              "text": "أعلنت منظمة NMDP غير الربحية والمتخصصة في العلاج بالخلايا، بالتعاون مع فريق الذكاء الاصطناعي في شركة AWS، عن تطوير إطار تقييم لاخادمي يعتمد على وكلاء الذكاء الاصطناعي المتقدمة لتحسين عمليات المعالجة الذكية للمستندات (IDP). ويستهدف هذا الإطار فحص البيانات المستخرجة والتحقق من صحتها قبل إرسالها إلى الأنظمة اللاحقة، مما يضمن خلو البيانات من الأخطاء التنسيقية ومطابقتها لقواعد العمل والمعايير المحددة.",
+              "links": [
+                {
+                  "text": "NMDP",
+                  "url": "https://www.nmdp.org/"
+                }
+              ]
+            },
+            {
+              "text": "تتطلب عمليات التحقق من البيانات الناتجة عن المعالجة الذكية للمستندات تأكيد مطابقة الحقول للقيود التنسيقية وقواعد التبعية بين الحقول المختلفة، بالإضافة إلى المراجع الخارجية، إذ إن مجرد استخراج النصوص لا يكفي لضمان دقتها. وفي هذا السياق، تعمل NMDP على التحقق من بيانات التنميط الجيني لمستضدات الكريات البيضاء البشرية (HLA) المستخدمة في مطابقة زراعة نخاع العظم، حيث يتطلب كل سجل دقة متناهية لمعرفة النسخة الجينية لكل موقع جيني قبل البدء في عمليات المطابقة مع التبرعات. وتعتمد المنظومة الجديدة على منصة Amazon Bedrock AgentCore لإدارة وتنفيذ عمليات التحقق بشكل ذاتي دون الحاجة لإدارة بنية تحتية خادمية.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore",
+                  "url": "https://aws.amazon.com/bedrock/agentcore/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "تجاوز قيود محركات القواعد التقليدية",
+          "paragraphs": [
+            {
+              "text": "في الحلول التقليدية لمعالجة المستندات، عادة ما تُدار عملية التحقق من خلال محركات قواعد برمجية صلبة. وفي هذا النموذج التقليدي، تؤدي إضافة أي نوع جديد من المستندات أو تعديل شروط التحقق إلى الحاجة لكتابة كود برمجي جديد وإعادة نشر التطبيق بالكامل. كما يعبر خبراء المجالات عادة عن منطق التحقق بلغة طبيعية، مثل الشروط المتعلقة بالأعمار والتواريخ والمصطلحات الطبية، مما يتطلب وجود مهندس برمجيات لترجمة تلك الشروط إلى شفرات برمجية، وهو ما يتسبب في إبطاء وتيرة العمل وانتظار القدرات الهندسية.",
+              "links": []
+            },
+            {
+              "text": "لتجاوز هذه العقبة، أتاح الإطار المطور لخبراء المجال كتابة قواعد التحقق في شكل وصف بيانات محدد بصيغة JSON دون الحاجة إلى تعديل الكود البرمجي. وتتولى وكلاء الذكاء الاصطناعي تفسير هذه القواعد واستكشاف الأدوات البرمجية المتاحة واستدعائها ذاتياً لتأكيد جودة البيانات المستخرجة، وهو ما يسمح بإدراج أنواع جديدة من المستندات وقواعد العمل فوراً ودون تعطيل التطوير الهيكلي للنظام.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "طبقتان متكاملتان: تقييم المستندات وتقييم الوكيل",
+          "paragraphs": [
+            {
+              "text": "يعتمد التصميم المعماري للمنظومة على فصل واضح بين مسؤوليتين رئيسيتين تُخلط بينهما عادة في تطبيقات الذكاء الاصطناعي؛ وهما طبقة تقييم البيانات المستخرجة من المستندات وطبقة تقييم الوكيل نفسه. وتوفر خدمة AgentCore Evaluations إمكانية عمل لوحة تحكم مركزية لتقييم سلوك وكيل الذكاء الاصطناعي ومراقبة جودة التفكير والاستنتاج لديه على نحو مستمر، في حين تقتصر وظيفة وكيل التقييم على التحقق من تنسيق البيانات وقواعد العمل المحددة في المستندات.",
+              "links": [
+                {
+                  "text": "AgentCore Evaluations",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html"
+                }
+              ]
+            },
+            {
+              "text": "تجدر الإشارة إلى أن إطار التقييم المطور يعمل كطبقة ضمان لجودة البيانات ولا يحل محل التقدير البشري أو السريري في القرارات الطبية، حيث يقتصر دوره على فحص التنسيقات وقواعد العمل البرمجية دون إصدار أحكام سريرية. كما تمتاز هذه البنية التحتية بقدرتها على التكيف مع مختلف مجالات العمل، بحيث يمكن تطبيقها على الفواتير والمستندات التأمينية وغيرها من استخدامات المعالجة الذكية للمستندات بغض النظر عن الوسيلة المستخدمة في عملية الاستخراج الأولى.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "البنية التحتية وسير العمل الخادمي",
+          "paragraphs": [
+            {
+              "text": "تبدأ الدورة التشغيلية لإطار التقييم عندما تُطلِق دالة محرّكة تستند إلى خدمة AWS Lambda سير العمل عبر أربع خطوات متتالية. تكمن الخطوة الأولى في استرجاع وصفة التحقق المخصصة لنوع المستند من قاعدة بيانات Amazon Relational Database Service (Amazon RDS) المعتمدة على PostgreSQL والتحقق من سلامة هيكلها. بعد ذلك، تعتمد دالة العمل على خدمة Amazon Textract لاستخراج النص الخام من المستند المرفوع.",
+              "links": [
+                {
+                  "text": "AWS Lambda",
+                  "url": "https://aws.amazon.com/lambda/"
+                }
+              ]
+            },
+            {
+              "text": "في الخطوات التالية، يُحمَّل مخرج عملية المعالجة ومخطط الاستخراج من خدمة Amazon Simple Storage Service (Amazon S3)، ثم يُستدعى وكيل الذكاء الاصطناعي ليعمل ضمن بيئة تشغيل منصة Amazon Bedrock AgentCore. وبعد انتهاء عمليات التحقق، تُنشر النتائج النهائية في طابور الرسائل Amazon Simple Queue Service (Amazon SQS)، لتتولى دالة Lambda أخرى استهلاك هذه الرسائل وحفظ النتائج في جدول التقييم المخزن في قاعدة بيانات RDS لتحليلها مستقبلاً.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الرسوم البيانية متعددة الوكلاء وبروتوكول MCP",
+          "paragraphs": [
+            {
+              "text": "تعتمد بيئة تشغيل الوكيل على رسم بياني متعدد الوكلاء تم بناؤه باستخدام مكتبة Strands Agents SDK، حيث ينفذ هذا الرسم مسارين متوازيين للتحقق قبل الدمج في ملخص نهائي. يتولى المسار الأول معالجة الكيانات وتطبيق أدوات التحقق الأساسية الخاصة ببيانات HLA، بينما يتولى المسار الثاني فحص جودة الحقول الفردية وتنسيقها.",
+              "links": [
+                {
+                  "text": "Strands Agents SDK",
+                  "url": "https://strandsagents.com/"
+                }
+              ]
+            },
+            {
+              "text": "تتكامل أدوات التحقق البرمجية مع وكيل الذكاء الاصطناعي من خلال بوابة AgentCore Gateway التي تحول الدوال الخادمية إلى أدوات متوافقة مع بروتوكول فتح السياق للنماذج (MCP) مع تطبيق أذونات الوصول المعتمدة على نظام IAM. يتيح هذا التصميم النمطي توسيع المنظومة وإضافة وكلاء أو أدوات جديدة بسهولة دون الحاجة لتغيير النواة الأساسية للنظام.",
+              "links": [
+                {
+                  "text": "AgentCore Gateway",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "المراقبة المستمرة وتقييم أداء النموذج",
+          "paragraphs": [
+            {
+              "text": "بما أن إطار التقييم يعتمد في جوهره على نظام ذكاء اصطناعي، يغدو من الضروري التحقق المستمر من كفاءة الوكيل ودقة أدائه. ولتحقيق ذلك، تم تصدير تتبعات OpenTelemetry لكل خطوة واستدعاء أداة يقوم بها الوكيل إلى نظام مراقبة التوليد الذكي في Amazon CloudWatch. ومن ثم تستعين خدمة AgentCore Evaluations بهذه التتبعات لقياس الأداء وفق مقاييس مدمجة ومخصصة.",
+              "links": []
+            },
+            {
+              "text": "تدير طبقة تقييم الوكلاء دورة حياة التقييم من خلال تشغيل فحوصات عند الطلب أو أخذ عينات مستمرة من حركة المرور الحية في بيئة الإنتاج. وتتضمن هذه العملية حساب التقييمات التجميعية بناءً على أدوات تقييم مدمجة مثل الأمانة والدقة ونسبة تحقيق الهدف، إلى جانب أدوات تقييم مخصصة تستخدم نماذج اللغات الكبيرة كمحكّمين. وتُخزن المقاييس النهائية في نظام CloudWatch لمتابعة جودة الوكيل عبر الزمن واكتشاف أي تراجع في الأداء بمرور الوقت.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "AWS",
+        "Amazon Bedrock AgentCore",
+        "معالجة المستندات",
+        "NMDP",
+        "وكلاء الذكاء الاصطناعي",
+        "الخدمات السحابية"
+      ],
+      "entities": [
+        "AWS",
+        "NMDP",
+        "Amazon Bedrock AgentCore",
+        "AgentCore Evaluations",
+        "AgentCore Gateway",
+        "AWS Lambda",
+        "Amazon Textract",
+        "Amazon RDS",
+        "Amazon S3",
+        "Strands Agents SDK"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "7 ديسمبر 2026",
+      "modifiedLabel": "7 ديسمبر 2026",
+      "readMinutes": 5,
+      "wordCount": 920
+    },
+    "en": {
+      "title": "AWS and NMDP Unveil Serverless Agentic IDP Evaluation System",
+      "description": "NMDP and AWS have introduced a serverless agentic framework using Amazon Bedrock AgentCore to validate document processing outputs.",
+      "deck": "NMDP and AWS have engineered a serverless, agentic evaluation framework on Amazon Bedrock AgentCore to validate intelligent document processing outputs against customizable natural-language rules.",
+      "summaryBullets": [
+        "NMDP and AWS developed a serverless framework on Amazon Bedrock AgentCore to evaluate intelligent document processing data.",
+        "Domain experts define validation logic using JSON recipes without requiring code redeployments or engineering changes.",
+        "The multi-agent graph leverages the Strands Agents SDK and exposes validation functions via AgentCore Gateway using MCP.",
+        "AgentCore Evaluations monitors agent quality continuously by analyzing OpenTelemetry traces in Amazon CloudWatch GenAI Observability."
+      ],
+      "sections": [
+        {
+          "heading": "Serverless Agentic Framework for IDP Validation",
+          "paragraphs": [
+            {
+              "text": "NMDP, a global nonprofit specializing in cell therapy, has collaborated with Amazon Web Services (AWS) to build a serverless, agentic evaluation framework designed to validate intelligent document processing (IDP) output. Built on Amazon Bedrock AgentCore, the architecture enables organization domain experts to configure natural-language business rules without modifying underlying code. According to an engineering overview co-authored by NMDP's Giri Reddy on the AWS Machine Learning Blog, the system automates rule validation after document extraction, ensuring data compliance across complex workflows.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore",
+                  "url": "https://aws.amazon.com/bedrock/agentcore/"
+                },
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/building-a-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedrock-agentcore/"
+                }
+              ]
+            },
+            {
+              "text": "Intelligent document processing workflows often extract data using automated tools or large language models, but raw extraction alone does not guarantee that output satisfies formatting rules, business constraints, or cross-field dependencies. By introducing an agentic evaluation layer post-extraction, the joint solution allows artificial intelligence agents to autonomously discover validation tools, evaluate extracted fields against configurable business logic, and score overall document quality.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Addressing Complexity in Medical Data Validation",
+          "paragraphs": [
+            {
+              "text": "A primary use case driving the framework's development is NMDP's work in bone marrow transplant matching, which relies on precise Human Leukocyte Antigen (HLA) typing data. HLA typing records the specific allele carried at each gene locus—such as A 02:01—and requires rigorous verification before entering donor matching systems. Traditionally, updating validation logic for new document types or business rules required software engineers to translate domain rules into code and redeploy rule engines, creating operational bottlenecks.",
+              "links": []
+            },
+            {
+              "text": "The new framework addresses this operational overhead by converting validation rules into structured JSON recipes written directly by domain experts. The system separates field-level evaluation from clinical decision-making: it verifies formatting, data structures, and business logic, but does not replace human or clinical judgment in transplant donor matching. Furthermore, because the framework operates entirely after initial document parsing, it remains agnostic regarding the initial extraction technique, whether processed through optical character recognition tools, specialized models, or foundational language models.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "The Architecture of the Agentic Execution Layer",
+          "paragraphs": [
+            {
+              "text": "The processing architecture separates document evaluation from agent performance monitoring. The first layer, focused on evaluating extracted document output, relies on a serverless workflow initiated by an AWS Lambda trigger function. When a document task begins, the trigger function retrieves the specific document evaluation recipe from an Amazon Relational Database Service (Amazon RDS) PostgreSQL database and validates its structural integrity.",
+              "links": [
+                {
+                  "text": "AWS Lambda",
+                  "url": "https://aws.amazon.com/lambda/"
+                },
+                {
+                  "text": "Amazon Relational Database Service",
+                  "url": "https://aws.amazon.com/rds/"
+                }
+              ]
+            },
+            {
+              "text": "Next, the workflow extracts raw document text using Amazon Textract and loads the existing IDP output alongside an extraction blueprint from Amazon Simple Storage Service (Amazon S3). The trigger function then passes the assembly to an AI agent running on AgentCore runtime. Built using the Strands Agents SDK, the agent executes a multi-agent graph featuring parallel execution streams for entity processing and field-level quality scoring, which subsequently converge on a summarization node.",
+              "links": [
+                {
+                  "text": "Amazon Textract",
+                  "url": "https://aws.amazon.com/textract/"
+                },
+                {
+                  "text": "Amazon Simple Storage Service",
+                  "url": "https://aws.amazon.com/s3/"
+                },
+                {
+                  "text": "Strands Agents SDK",
+                  "url": "https://strandsagents.com/"
+                }
+              ]
+            },
+            {
+              "text": "During entity processing, validation tools implemented as serverless functions are exposed via AgentCore Gateway using the Model Context Protocol (MCP) with IAM authorization. Once validation completes, AgentCore runtime publishes the output to an Amazon Simple Queue Service (Amazon SQS) queue, where a dedicated result ingestion function persists the final structured scores into the evaluation_results table in Amazon RDS for historical analysis.",
+              "links": [
+                {
+                  "text": "AgentCore Gateway",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Continuous Quality Governance with AgentCore Evaluations",
+          "paragraphs": [
+            {
+              "text": "Because the evaluation engine itself is driven by artificial intelligence agents, maintaining reliability requires continuous monitoring of agent behavior. To accomplish this, the framework incorporates AgentCore Evaluations to serve as a control plane for governance. Built on top of AgentCore Observability, the system reads OpenTelemetry traces emitted by AgentCore runtime into Amazon CloudWatch GenAI Observability.",
+              "links": [
+                {
+                  "text": "AgentCore Evaluations",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html"
+                }
+              ]
+            },
+            {
+              "text": "AgentCore Evaluations computes metrics covering agent faithfulness, correctness, and goal success using both built-in evaluators and custom large language model evaluators tailored to domain requirements. The platform supports on-demand evaluation runs against individual sessions as well as continuous online monitoring that samples live production traffic. Storing metrics over time allows development teams to detect regressions and monitor reasoning performance across system updates.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Design Principles and Domain-Agnostic Extensibility",
+          "paragraphs": [
+            {
+              "text": "The joint AWS and NMDP framework is built around three foundational design principles: recipe-driven logic, modular tools, and parallel execution. By encapsulating validation rules inside JSON recipes rather than compiled code, organizations can onboard new document types instantly without engineering redeployments. Modular tools registered through AgentCore Gateway ensure that validation functions remain discoverable and reusable across different document processing pipelines.",
+              "links": []
+            },
+            {
+              "text": "Although developed to handle sensitive HLA typing data for NMDP, the underlying architecture is fully domain-agnostic. The serverless, agentic evaluation pattern can be deployed across commercial environments such as invoice verification, insurance claim processing, and financial reporting. By eliminating agent infrastructure management and decoupling document validation from agent trace monitoring, the system provides a scalable template for enterprise document quality assurance.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "AWS",
+        "NMDP",
+        "Amazon Bedrock AgentCore",
+        "Intelligent Document Processing",
+        "AI Agents",
+        "AWS Lambda",
+        "Machine Learning"
+      ],
+      "entities": [
+        "AWS",
+        "NMDP",
+        "Amazon Bedrock AgentCore",
+        "Amazon Textract",
+        "Amazon RDS",
+        "Amazon S3",
+        "Strands Agents SDK"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 7, 2026",
+      "modifiedLabel": "December 7, 2026",
+      "readMinutes": 4,
+      "wordCount": 845
+    }
+  },
+  "datePublished": "2026-12-07T19:09:51.777786+03:00",
+  "dateModified": "2026-12-07T19:09:51.777786+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/building-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedro/hero.webp",
+    "card": "/forum/assets/posts/2026/12/building-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedro/card.webp",
+    "social": "/forum/assets/posts/2026/12/building-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedro/social.jpg",
+    "alt": {
+      "ar": "إطار جديد من AWS وNMDP لتقييم معالجة المستندات الذكية",
+      "en": "AWS and NMDP Unveil Serverless Agentic IDP Evaluation System"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-20952-featured-image.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/building-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedro/inline-01.webp",
+        "width": 800,
+        "height": 354,
+        "alt": {
+          "ar": "إطار جديد من AWS وNMDP لتقييم معالجة المستندات الذكية",
+          "en": "Conceptual diagram. An unstructured document enters an IDP router, which sends it to Amazon Bedrock Data Automation, Amazon Textract, Amazon Bedrock LLM inference, or another method. The extracted data and metadata flow"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/building-a-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedrock-agentcore/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/04/ML-20952-figure1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/building-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedro/inline-02.webp",
+        "width": 800,
+        "height": 736,
+        "alt": {
+          "ar": "إطار جديد من AWS وNMDP لتقييم معالجة المستندات الذكية",
+          "en": "Architecture diagram of the IDP evaluation framework in one AWS account and Region. A workflow trigger Lambda function reads the recipe from Amazon RDS, uses Amazon S3 and Amazon Textract, and invokes the agent on AgentC"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/building-a-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedrock-agentcore/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/04/ML-20952-figure2.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/building-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedro/inline-03.webp",
+        "width": 1400,
+        "height": 963,
+        "alt": {
+          "ar": "إطار جديد من AWS وNMDP لتقييم معالجة المستندات الذكية",
+          "en": "Multi-agent evaluation graph inside AgentCore runtime. A workflow trigger Lambda function invokes the Evaluation Service, which initializes the agents and builds the graph. The Field Processor Node scores fields with Dee"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/building-a-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedrock-agentcore/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-20952-2.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/building-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedro/inline-04.webp",
+        "width": 800,
+        "height": 668,
+        "alt": {
+          "ar": "إطار جديد من AWS وNMDP لتقييم معالجة المستندات الذكية",
+          "en": "Dashboard card for an HLA lab report with plus-sign notation. All five evaluator scores are 1.00. The agent response table lists nine entities with the agent’s reasoning: eight are valid, and HLA-B is invalid because B*4"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/building-a-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedrock-agentcore/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/04/ML-20952-figure4.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/building-a-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedrock-agentcore/",
+      "type": "official",
+      "title": "Building a scalable evaluation framework for intelligent document processing with Amazon Bedrock AgentCore"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/building-a-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedrock-agentcore",
+  "sourceTitle": "Building a scalable evaluation framework for intelligent document processing with Amazon Bedrock AgentCore",
+  "trendScore": 121.5,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-07T16:09:52+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 2
+  },
+  "contentFile": "forum/content/2026/12/building-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedro.json"
+}
