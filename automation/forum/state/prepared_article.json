@@ -1,5 +1,368 @@
 {
-  "status": "empty",
-  "cleared_at": "2026-12-07T18:31:35+00:00",
-  "last_published_story_id": "8069a655fcba98ba42cd"
+  "status": "ready",
+  "content_format_version": 3,
+  "prepared_at": "2026-12-07T18:41:04+00:00",
+  "target_publish_at": "2026-12-07T21:51:33.998822+03:00",
+  "story": {
+    "title": "How to use prompt caching for LLMs on Amazon SageMaker AI",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai",
+    "domain": "aws.amazon.com",
+    "summary": "Prompt caching is a property of the inference engine, not only a managed-API feature. This post shows how to turn on SGLang prefix caching for open-weight LLMs on Amazon SageMaker AI, and measures the time-to-first-token, throughput, and cost savings on real-time endpoints.",
+    "published_at": "2026-12-07T16:19:03+00:00",
+    "discovered_at": "2026-12-07T16:20:41+00:00",
+    "source": {
+      "name": "AWS Machine Learning Blog",
+      "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "type": "official",
+      "trust": 1.0,
+      "priority": 27,
+      "defaultCategory": "ai"
+    },
+    "category": "ai",
+    "category_label": "الذكاء الاصطناعي",
+    "score": 69,
+    "verification": {
+      "confidence": 1.0,
+      "reason": "official_source",
+      "official": true,
+      "single_source_trusted": true,
+      "publish_eligible": true,
+      "corroborating_sources": []
+    },
+    "status": "incoming",
+    "id": "a5d50d19e9540f4c9cd0",
+    "trend": {
+      "score": 120.08,
+      "age_hours": 2.36,
+      "corroboration_count": 0,
+      "entity_momentum": 18,
+      "category_boost": 10
+    }
+  },
+  "source_pack": [
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
+      "name": "AWS Machine Learning Blog",
+      "domain": null,
+      "kind": "official",
+      "type": "official",
+      "feed_title": "How to use prompt caching for LLMs on Amazon SageMaker AI",
+      "title": "How to use prompt caching for LLMs on Amazon SageMaker AI | Artificial Intelligence",
+      "ok": true
+    }
+  ],
+  "editions": {
+    "ar": {
+      "title": "أمازون SageMaker AI تفعّل كاش البرومبت لخفض زمن الاستجابة والتكلفة",
+      "description": "تشرح أمازون كيفية تفعيل كاش البرومبت عبر SGLang على SageMaker AI، مما يقلل زمن أول رمز بنسبة تصل إلى 96% ويزيد الإنتاجية بأربعة أضعاف.",
+      "deck": "توضح أمازون أن كاش البرومبت ليس ميزة حصرية للواجهات البرمجية المدارة، بل خاصية للمحرك الاستنتاجي يمكن تفعيلها على نماذج مفتوحة المصدر.",
+      "summary_bullets": [
+        "يقلل كاش البرومبت زمن أول رمز (TTFT) بنسبة 86.3% للنماذج ذات 7 مليارات معامل.",
+        "تزداد الإنتاجية تحت الحمل المتزامن 4 أضعاف، مما يخفض التكلفة لكل مليون طلب بشكل كبير.",
+        "يعتمد الحل على حاوية SGLang مع تقنية RadixAttention لإعادة استخدام حالة KV المشتركة.",
+        "الاختبارات شملت نماذج DeepSeek-R1 على أجهزة GPU من نوع ml.g5.xlarge في منطقة us-east-1."
+      ],
+      "sections": [
+        {
+          "heading": "كاش البرومبت: خاصية للمحرك لا للواجهة",
+          "paragraphs": [
+            {
+              "text": "توضح مدونة أمازون للتعلم الآلي أن كاش البرومبت (Prompt Caching) غالباً ما يُفهم خطأً على أنه ميزة حصرية للواجهات البرمجية المدارة، لكنه في الحقيقة خاصية جوهرية لمحرك الاستنتاج (Inference Engine). عندما تتشارك الطلبات الأوامر النظامية الطويلة أو مخططات الأدوات، يعيد المحرك الذي يفتقر إلى كاش البادئة (Prefix Caching) معالجة نفس الرموز في كل طلب، مما يستهلك وقت وحدة معالجة الرسوميات (GPU) دون داعٍ. الهدف هو إعادة استخدام الحالة الوسيطة (KV State) المحسوبة سابقاً لتسريع الاستجابة وتحرير سعة المعالج للطلبات الجديدة. ويمكن الرجوع إلى AWS Machine Learning Blog للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "آلية عمل RadixAttention في SGLang",
+          "paragraphs": [
+            {
+              "text": "تعتمد أمازون في هذا الشرح على حاوية التعلم العميق (DLC) الخاصة بـ SGLang، والتي تستخدم تقنية RadixAttention. تحتفظ هذه التقنية بحالة KV في شجرة جذرية (Radix Tree) مفهرسة حسب تسلسل الرموز. عند وصول طلب جديد، يتجول المحرك في الشجرة لإعادة استخدام أطول بادئة مطابقة، بما في ذلك التطابقات الجزئية. على عكس vLLM الذي يعتمد على تجزئة كتل ثابتة الحجم، يسمح SGLang بإعادة استخدام الرموز بشكل أدق، مما يزيد من فرص الإصابة بالكاش (Cache Hit) ويحسن الأداء في الأنظمة الوكيلية (Agentic Systems) حيث تكون البادئات المشتركة طويلة. ويمكن الرجوع إلى Artificial Intelligence للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "Artificial Intelligence",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "إعداد البيئة على Amazon SageMaker AI",
+          "paragraphs": [
+            {
+              "text": "لتفعيل هذه الميزة، نشر فريق أمازون نماذج DeepSeek-R1-Distill-Qwen بحجمي 1.5 و7 مليارات معامل على نقاط نهاية (Endpoints) فورية في Amazon SageMaker AI. استُخدمت أجهزة من نوع ml.g5.xlarge بذاكرة GPU تبلغ 24 جيجابايت. تم ضبط متغيرات البيئة مثل SM_SGLANG_MEM_FRACTION_STATIC لتحديد نسبة الذاكرة المخصصة للكاش. يؤكد سجل الإقلاع أن RadixAttention مفعّل افتراضياً، مما يعني أن تفعيل الكاش لا يتطلب إعدادات معقدة، بل يكفي ضبط متغيرات التشغيل المناسبة لضمان كفاءة استخدام الذاكرة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "نتائج الأداء: انخفاض حاد في زمن الاستجابة",
+          "paragraphs": [
+            {
+              "text": "أظهرت القياسات أن تفعيل الكاش يحقق مكاسب كبيرة في زمن أول رمز (TTFT). بالنسبة لنموذج 7B مع بادئة مشتركة من 2,048 رمز، انخفض زمن TTFT بنسبة 86.3%، من 530.3 مللي ثانية إلى 72.6 مللي ثانية. وعند زيادة طول البادئة المشتركة إلى 8,192 رمز، ارتفعت نسبة الانخفاض إلى 96.4%. كما انخفضت زمن الاستجابة الكلي (End-to-end latency) الذي يشمل فك تشفير 32 رمزاً، بنسبة تصل إلى 64.6% في السيناريوهات ذات البادئات الطويلة، مما يعكس كفاءة إعادة استخدام الحسابات السابقة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الأثر الاقتصادي على الإنتاجية والتكلفة",
+          "paragraphs": [
+            {
+              "text": "تحت الحمل المتزامن، استمرت نقطة نهاية واحدة لنموذج 7B بمعالجة 6.26 طلباً في الثانية مع تفعيل الكاش، مقابل 1.56 طلباً فقط دون تفعيله. هذا يعني زيادة في الإنتاجية بأربعة أضعاف لكل ساعة تشغيل. من الناحية المالية، انخفضت التكلفة لكل مليون طلب من 251.17 دولاراً إلى 62.48 دولاراً عند استغلال كامل سعة الجهاز. هذه الأرقام توضح أن كاش البرومبت ليس مجرد تحسين تقني، بل عامل حاسم في خفض التكاليف التشغيلية للأنظمة التي تتعامل مع حجم كبير من الطلبات المتشابهة جزئياً.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "أفضل الممارسات للتطبيق العملي",
+          "paragraphs": [
+            {
+              "text": "ينصح المقال بهيكلة البرومبت بحيث تكون الأوامر النظامية ومخططات الأدوات في البداية لضمان أكبر قدر من التطابق. كما يجب مراقبة نسبة الإصابة بالكاش (Hit Rate) ومتابعة الذاكرة المتبقية لحالة KV، خاصة عند امتلاء الكاش. يوفر مستودع GitHub الرسمي أمثلة برمجية جاهزة لبناء هذه البنية، مما يسهل على المطورين تطبيق هذه الاستراتيجيات على بيئاتهم الخاصة. يُشدد على أهمية قياس الأداء الفعلي لكل محرك استنتاج، حيث تختلف سلوكيات الإخلاء (Eviction) بين SGLang وvLLM.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Amazon SageMaker AI",
+        "Prompt Caching",
+        "SGLang",
+        "LLM Inference",
+        "Cloud Computing",
+        "DeepSeek",
+        "Performance Optimization"
+      ],
+      "entities": [
+        "Amazon SageMaker AI",
+        "SGLang",
+        "DeepSeek-R1-Distill-Qwen",
+        "AWS",
+        "vLLM"
+      ],
+      "article_type": "news",
+      "confidence_note": "المعلومات مستخلصة حصرياً من مدونة أمازون الرسمية، والأرقام تعكس نتائج اختبارات محددة على أجهزة ml.g5.xlarge."
+    },
+    "en": {
+      "title": "Using Prompt Caching for LLMs on Amazon SageMaker AI",
+      "description": "Discover how to implement prompt caching for open-weight large language models on Amazon SageMaker AI using SGLang prefix caching and RadixAttention.",
+      "deck": "A recent guide published on the AWS Machine Learning Blog details how developers can leverage SGLang prefix caching on Amazon SageMaker AI to significantly reduce time-to-first-token and improve throughput.",
+      "summary_bullets": [
+        "Prompt caching allows inference engines to reuse intermediate key/value (KV) states computed for prompt prefixes across subsequent requests.",
+        "Benchmarks deployed on single-GPU ml.g5.xlarge instances showed time-to-first-token drops of up to 96.4% for a 7B model with an 8,192-token shared prefix.",
+        "Concurrent load testing demonstrated a 4.0x increase in requests per instance-hour, reducing costs per million requests under full utilization.",
+        "The implementation uses the AWS SGLang Deep Learning Container and SGLang’s RadixAttention property, which is enabled by default."
+      ],
+      "sections": [
+        {
+          "heading": "Understanding Prompt Caching and Inference Engines",
+          "paragraphs": [
+            {
+              "text": "Prompt caching is frequently viewed strictly as a managed model API feature, but it fundamentally operates as a property of the underlying inference engine. According to the AWS Machine Learning Blog, when prompts share substantial commonalities such as system instructions, tool schemas, or few-shot blocks, an engine without prefix caching repeatedly processes thousands of tokens on every incoming request, consuming GPU resources for redundant calculations.",
+              "links": [
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/"
+                }
+              ]
+            },
+            {
+              "text": "When an inference engine retains the intermediate key/value (KV) state computed for a prompt prefix, later requests beginning with the same prefix can reuse it. This cache hit bypasses the prefill phase for shared tokens, lowering the time-to-first-token (TTFT) and freeing GPU capacity to handle additional incoming requests.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Deploying Open-Weight Models on SageMaker AI",
+          "paragraphs": [
+            {
+              "text": "To demonstrate the performance impact, tests were conducted using DeepSeek-R1-Distill-Qwen-1.5B and DeepSeek-R1-Distill-Qwen-7B deployed to real-time endpoints on a single-gpu ml.g5.xlarge instance containing 24 GB of GPU memory. The setup utilized the AWS SGLang Deep Learning Container (DLC) and relied on SGLang’s RadixAttention mechanism to handle prefix caching.",
+              "links": []
+            },
+            {
+              "text": "The AWS SGLang DLC packages SGLang and maps environment variables into server flags, where RadixAttention remains active by default. Developers evaluating infrastructure economics can reference current pricing details on Amazon SageMaker AI pricing to calculate operating expenses for single-GPU instances.",
+              "links": [
+                {
+                  "text": "Amazon SageMaker AI pricing",
+                  "url": "https://aws.amazon.com/sagemaker/ai/pricing/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Benchmark Results and Performance Metrics",
+          "paragraphs": [
+            {
+              "text": "Measurements comparing cache-enabled endpoints against control configurations revealed substantial efficiency gains. For the 7B model utilizing a 2,048-token shared prefix alongside distinct user queries, cache hits reduced TTFT by 86.3%, dropping from 530.3 milliseconds down to 72.6 milliseconds. At an 8,192-token shared prefix length, the TTFT reduction reached 96.4%.",
+              "links": []
+            },
+            {
+              "text": "End-to-end latency—which included thirty-two decoded tokens—dropped by 29.8% for a 2,048-token prefix and by 64.6% for an 8,192-token prefix. Because the decode phase is not cached, these figures represent conservative estimates of overall system acceleration.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Throughput and Cost Implications",
+          "paragraphs": [
+            {
+              "text": "Under concurrent load testing, a single 7B endpoint sustained 6.26 requests per second with prompt caching enabled, compared to 1.56 requests per second when caching was disabled. This translates to a fourfold increase in processed requests per instance-hour.",
+              "links": []
+            },
+            {
+              "text": "At full utilization under these tested parameters, the operational cost shifted from $251.17 down to $62.48 per million requests. These economic benefits highlight how prefix caching alters workload capacity for agentic systems where system instructions and tool schemas remain constant across multiple user interactions.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Resources and Implementation Guidance",
+          "paragraphs": [
+            {
+              "text": "Engineers looking to reproduce or build upon these configurations can inspect the provided implementation samples. A dedicated GitHub repository offers structured guidance and code snippets to assist developers in setting up prompt caching workflows for open-weight models.",
+              "links": [
+                {
+                  "text": "GitHub repository",
+                  "url": "https://github.com/aws-samples/sample-build-prompt-cache-for-open-weight-models"
+                }
+              ]
+            },
+            {
+              "text": "Deploying these endpoints typically requires an AWS account with appropriate permissions to configure SageMaker AI models, execution roles, and service quotas for ml.g5.xlarge instances. By structuring prompts effectively and monitoring KV cache memory limits, technical teams can optimize their inference architectures for production workloads.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Amazon SageMaker AI",
+        "Prompt Caching",
+        "SGLang",
+        "LLM Inference",
+        "DeepSeek",
+        "RadixAttention",
+        "AWS"
+      ],
+      "entities": [
+        "Amazon Web Services",
+        "SageMaker AI",
+        "SGLang",
+        "DeepSeek"
+      ],
+      "article_type": "news",
+      "confidence_note": "The article strictly reflects the provided AWS Machine Learning Blog source material without introducing external facts, speculative context, or unverified claims."
+    }
+  },
+  "selected_attempts": [
+    {
+      "attempt": 1,
+      "status": "passed",
+      "errors": [],
+      "word_count_ar": 593,
+      "word_count_en": 578
+    }
+  ],
+  "candidate_reports": [
+    {
+      "rank": 1,
+      "story_id": "a5d50d19e9540f4c9cd0",
+      "title": "How to use prompt caching for LLMs on Amazon SageMaker AI",
+      "status": "passed",
+      "errors": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "passed",
+          "errors": [],
+          "word_count_ar": 593,
+          "word_count_en": 578
+        }
+      ]
+    }
+  ],
+  "slug": "how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/hero.webp",
+    "card": "/forum/assets/posts/2026/12/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/card.webp",
+    "social": "/forum/assets/posts/2026/12/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/social.jpg",
+    "alt": {
+      "ar": "أمازون SageMaker AI تفعّل كاش البرومبت لخفض زمن الاستجابة والتكلفة",
+      "en": "Using Prompt Caching for LLMs on Amazon SageMaker AI"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/23/ML-21433-featured-image.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/inline-01.webp",
+        "width": 1047,
+        "height": 672,
+        "alt": {
+          "ar": "أمازون SageMaker AI تفعّل كاش البرومبت لخفض زمن الاستجابة والتكلفة",
+          "en": "Line chart showing TTFT and end-to-end latency reduction rising with shared-prefix length for the 1.5B and 7B models"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/23/ML-21433-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/inline-02.webp",
+        "width": 1400,
+        "height": 467,
+        "alt": {
+          "ar": "أمازون SageMaker AI تفعّل كاش البرومبت لخفض زمن الاستجابة والتكلفة",
+          "en": "Chart comparing median cold and warm TTFT at each prefix length for the 1.5B and 7B models"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/23/ML-21433-2.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/inline-03.webp",
+        "width": 1400,
+        "height": 467,
+        "alt": {
+          "ar": "أمازون SageMaker AI تفعّل كاش البرومبت لخفض زمن الاستجابة والتكلفة",
+          "en": "Charts of throughput and p95 TTFT versus concurrency with the cache on and off"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/23/ML-21433-3.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/inline-04.webp",
+        "width": 1050,
+        "height": 600,
+        "alt": {
+          "ar": "أمازون SageMaker AI تفعّل كاش البرومبت لخفض زمن الاستجابة والتكلفة",
+          "en": "Line chart of prefix-cache hit rate dropping sharply once the working set exceeds the KV pool"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/23/ML-21433-4.png"
+      }
+    ]
+  }
 }
