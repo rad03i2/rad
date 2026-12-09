@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "25cabf7b0ce6901d03ed",
+  "slug": "deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon/",
+    "en": "/forum/en/ai/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon/"
+  },
+  "locales": {
+    "ar": {
+      "title": "AWS تطلق دعم Strands Box على Bedrock AgentCore لعزل وكلاء الذكاء الاصطناعي",
+      "description": "تتيح AWS الآن تشغيل وكلاء الذكاء الاصطناعي في بيئة معزولة آمنة عبر Strands Box على Bedrock AgentCore، مما يضمن طبقات حماية متعددة للسيطرة على الأدوات والبيانات دون مشاركة الأسرار.",
+      "deck": "أعلنت شركة أمازون ويب سيرفيسز (AWS) عن دمج إطار عمل العزل المفتوح المصدر Strands Box مع بيئة التشغيل Amazon Bedrock AgentCore، مما يتيح للمطورين نشر وكلاء ذكاء اصطناعي يعملون داخل بيئات معزولة تماماً محكومة بسياسات صارمة، سواء في التطوير المحلي أو في بيئة الإنتاج السحابية.",
+      "summaryBullets": [
+        "تفعيل دعم Strands Box على Amazon Bedrock AgentCore يتيح عزل الوكلاء داخل microVM مع سياسات Dogwood الدقيقة.",
+        "نظام البوابة (Gateway) يحقن بيانات الاعتماد خارج بيئة العزل، مما يمنع الوكيل من الوصول المباشر إلى مفاتيح الأدوات.",
+        "يمكن للمطورين اختبار الوكيل محلياً بنفس السياسات المستخدمة في الإنتاج عبر AgentCore CLI.",
+        "توفر البنية الجديدة طبقات حماية متعددة تشمل العزل على مستوى النواة، والتحكم في حركة المرور، وعزل الشبكة الخاصة (VPC)."
+      ],
+      "sections": [
+        {
+          "heading": "تحدّي الثقة في وكلاء الذكاء الاصطناعي",
+          "paragraphs": [
+            {
+              "text": "تزداد فائدة وكلاء الذكاء الاصطناعي عندما يكتسبون القدرة على اتخاذ إجراءات فعلية، مثل تنفيذ أوامر النظام، وكتابة الكود، واستدعاء واجهات برمجة التطبيقات. لكن هذه القدرات نفسها تجعلها صعبة الثقة بها؛ فوكيل ذكاء اصطناعي خاطئ أو مخترق قد يقرأ ملفات غير مصرح بها، أو يرسل بيانات إلى خوادم غير معروفة، أو يسرق بيانات اعتماد لاستخدامها في أماكن أخرى. يتطلب احتواء هذه الوكلاء وضع حدود صارمة تبقى سارية حتى عندما يحاول الوكيل التحايل عليها عمداً.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "إطلاق Strands Box على بيئة AgentCore",
+          "paragraphs": [
+            {
+              "text": "في أكتوبر الماضي، قدمت أمازون إطار عمل Strands Box في مرحلة المعاينة للمطورين، وهو صندوق عزل مفتوح المصدر يجمع بين احتواء نظام التشغيل والسياسات الدقيقة المكتوبة بلغة Dogwood. وفي نوفمبر، أصبح بإمكان المستخدمين تشغيله على أنظمة لينكس. ومع ذلك، كان النشر السحابي يتطلب تغليف الصندوق يدوياً وإعداد الموارد. الآن، وبعد الإعلان في مؤتمر re:Invent 2026، أصبح من الممكن نشر Strands Box مباشرة على Amazon Bedrock AgentCore runtime باستخدام AgentCore CLI، مما يوفر حماية متعددة الطبقات حيث يعمل الوكيل داخل صندوق Box داخل microVM خاص به.",
+              "links": [
+                {
+                  "text": "Strands Box",
+                  "url": "https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/"
+                },
+                {
+                  "text": "Amazon Bedrock AgentCore runtime",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "آلية عمل العزل متعدد الطبقات",
+          "paragraphs": [
+            {
+              "text": "يعتمد النظام على مبدأ الدفاع في العمق؛ فكل طبقة تتحكم في جانب لا تراه الطبقات الأخرى. توفر بيئة التشغيل microVM لكل جلسة، وهو حد عتاد يضمن أساساً صغيراً للحساب الموثوق. لكن لأن حركة المرور الخارجة مشفرة، لا يمكن للتحكم الشبكي التمييز بين استدعاء API مسموح به وتسريب بيانات. هنا يتدخل Strands Box على مستوى أعلى، حيث يحدد محرك السياسات كل مسار ملف، وأمر، وطلب HTTP، واستدعاء أداة. كما يمكن لـ AgentCore gateway، الموجود خارج الـ microVM، الاحتفاظ ببيانات اعتماد الأدوات، مما يمنع الوكيل من رؤيتها أبداً.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تدفق الطلبات وإدارة بيانات الاعتماد",
+          "paragraphs": [
+            {
+              "text": "عندما يستدعي العميل الوكيل، تبدأ بيئة التشغيل microVM، ويبدأ Box الوكيل داخل العزل. عندما يستدعي الوكيل وجهة حقيقية مثل نموذج في Amazon Bedrock أو واجهة GitHub، يعترض وكيل الإخراج (Egress Proxy) الطلب ويقرر السماح به أو رفضه بناءً على السياسة. ثم يعيد توجيه الطلب المسموح به إلى هدف المرور الشفاف (Passthrough Target) على بوابة المشروع، ويوقّعه بدور بيئة التشغيل. تضيف البوابة بعد ذلك بيانات الاعتماد الخاصة بالوجهة وتحوّل الطلب. في حالة الخدمات مثل Amazon Bedrock، توقّع البوابة الطلب بدورها الخاص من IAM، مما يعني أن الوكيل لا يحمل أي أسرار حقيقية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "التطوير المحلي والنشر السحابي",
+          "paragraphs": [
+            {
+              "text": "لا يتطلب هذا النظام تغيير كود الوكيل للتوجيه عبر البوابة؛ فالوكيل يرسل بدلاً من ذلك رمزاً مؤقتاً (Placeholder)، ويتولى Box والبوابة الباقي. يمتلك المطور ملف إعداد واحد (Profile) يستخدمه AgentCore CLI لتشغيل الوكيل محلياً داخل Box. عند النشر، يولّد CLI ملف إعداد بيئة التشغيل من نفس الملف، مع الحفاظ على نفس الوكيل والسياسات ومنح الأدوات، مع تغيير مسارات الإخراج لتشير إلى البوابة. هذا يضمن أن ما يعمل في الإنتاج هو نفس الوكيل والسياسة المستخدمة في الاختبار المحلي، مما يقلل من أخطاء النشر.",
+              "links": [
+                {
+                  "text": "AgentCore CLI",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-way-to-interact.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "المتطلبات التقنية والبنية التحتية",
+          "paragraphs": [
+            {
+              "text": "يتطلب هذا السيناريو حساب AWS مع وصول إلى نماذج Anthropic Claude Sonnet 5.5 في منطقة us-west-2، وتثبيت AgentCore CLI والإصدار 0.3.3 أو الأحدث من Box CLI. يعمل Box على أنظمة macOS بمعالجات Apple Silicon وعلى لينكس بمعمارية ARM64. كما يتطلب الأمر Python 3.10 أو أحدث، وأدوات مثل uv وDocker أو Finch لتشغيل الوكيل محلياً. يمكن للمطورين أيضاً استخدام شبكة خاصة افتراضية (VPC) بدون مسار للإنترنت كطبقة عزل إضافية، حيث تكون نقطة نهاية البوابة هي المخرج الوحيد، مما يعزز الأمان بشكل كبير.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "AWS",
+        "أمن السيبراني",
+        "وكلاء الذكاء الاصطناعي",
+        "Strands Box",
+        "Bedrock AgentCore",
+        "DevOps"
+      ],
+      "entities": [
+        "AWS",
+        "Strands Box",
+        "Amazon Bedrock AgentCore",
+        "Dogwood",
+        "AgentCore CLI",
+        "Anthropic"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "9 ديسمبر 2026",
+      "modifiedLabel": "9 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 640
+    },
+    "en": {
+      "title": "Deploy Isolated AI Agents With Strands Box on Bedrock",
+      "description": "Learn how Strands Box on Amazon Bedrock AgentCore runtime delivers layered, policy-governed isolation for AI agents without holding tool credentials.",
+      "deck": "AWS has introduced a new capability to deploy Strands Box on the Amazon Bedrock AgentCore runtime, providing multi-layered security and policy-governed isolation for AI agents locally and in production environments.",
+      "summaryBullets": [
+        "Strands Box now runs natively on the Amazon Bedrock AgentCore runtime, enabling uniform local and production sandboxes.",
+        "The integration provides defense in depth by pairing Box containment with dedicated microVMs and an AgentCore gateway.",
+        "Credentials remain entirely within the AgentCore identity and gateway layers, preventing the agent from ever holding tool tokens.",
+        "Developers can use the AgentCore CLI to build, test locally under Dogwood policies, and deploy secure agent projects effortlessly."
+      ],
+      "sections": [
+        {
+          "heading": "Introduction to Layered Agent Isolation",
+          "paragraphs": [
+            {
+              "text": "Artificial intelligence agents offer tremendous utility when given the ability to execute shell commands, write and run code, call APIs, and modify operational systems. However, these same capabilities introduce significant trust and security challenges. If an agent is compromised or produces erroneous actions, it might access unauthorized files, transmit data to unintended hosts, or misappropriate credentials. Addressing these risks requires robust containment boundaries that hold firm even when an agent attempts to circumvent them.",
+              "links": []
+            },
+            {
+              "text": "To solve these containment challenges, developers can utilize open-source tooling. Originally introduced as a developer preview in October, Strands Box pairs operating-system containment with fine-grained policies written in Dogwood, an open-source governance language designed specifically for agents and their tools. Following the expansion of Strands Box came to Linux, developers gained the ability to apply these controls across various enterprise environments.",
+              "links": [
+                {
+                  "text": "Strands Box",
+                  "url": "https://aws.amazon.com/blogs/opensource/introducing-strands-box-ai-agent-sandboxes-powered-by-dogwood/"
+                },
+                {
+                  "text": "Dogwood",
+                  "url": "https://aws.amazon.com/blogs/opensource/introducing-dogwood-runtime-verification-for-ai-agents/"
+                },
+                {
+                  "text": "Strands Box came to Linux",
+                  "url": "https://strandsagents.com/blog/strands-box-linux-sandbox/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "New Deployment Capabilities at re:Invent 2026",
+          "paragraphs": [
+            {
+              "text": "During re:Invent 2026, a new integration was announced allowing developers to deploy Strands Box directly onto the Amazon Bedrock AgentCore runtime using the AgentCore CLI. This architecture establishes defense in depth by running the agent inside a Box container within its own dedicated runtime microVM. Outbound traffic is routed through an Amazon Bedrock AgentCore gateway, which injects credentials outside the microVM so the agent never directly holds sensitive tool secrets.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore runtime",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html"
+                },
+                {
+                  "text": "AgentCore CLI",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-cli-way-to-interact.html"
+                },
+                {
+                  "text": "Amazon Bedrock AgentCore gateway",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
+                }
+              ]
+            },
+            {
+              "text": "By leveraging these native cloud integrations, engineering teams can implement additional isolation layers, such as placing the agent inside a virtual private cloud with restricted network routes. Developers can initiate a project where the agent executes inside a Box container from inception, testing it locally using the same policy governance that will govern its production deployment.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Understanding the Multi-Layered Security Architecture",
+          "paragraphs": [
+            {
+              "text": "Isolating an autonomous agent is an ongoing balancing act between overly strict boundaries that impede productivity and loose controls that permit unintended behavior. Because different isolation technologies evaluate agents at distinct operational layers, combining multiple mechanisms creates a comprehensive security posture. As outlined in insights regarding Strands Box: The Big Picture, multi-tenant cloud deployments benefit immensely from pairing Box isolation with a dedicated microVM for every active session.",
+              "links": [
+                {
+                  "text": "Strands Box: The Big Picture",
+                  "url": "https://strandsagents.com/blog/strands-box-the-big-picture/"
+                }
+              ]
+            },
+            {
+              "text": "Each layer of the architecture controls elements that other layers cannot see. The runtime environment assigns every session an individual Firecracker microVM, while Strands Box handles kernel containment through its policy engine. This engine scrutinizes file paths, commands, HTTP requests, and Model Context Protocol calls based on historical context, ensuring rules can dynamically block actions like sending outbound emails after reading sensitive data.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Request Flow Through the Isolation Layers",
+          "paragraphs": [
+            {
+              "text": "When a client initiates an agent invocation, the runtime initializes a dedicated microVM session. Strands Box starts the agent within its secure containment boundary and relays the incoming request. As the agent attempts to reach destinations like models in Amazon Bedrock or external APIs, the egress proxy intercepts the traffic, allowing only policy-approved actions to pass through.",
+              "links": []
+            },
+            {
+              "text": "Allowed requests are re-routed to the designated passthrough target on the project gateway and signed appropriately. If additional capabilities are integrated, such as utilizing AgentCore memory for persistent context, those specific memory calls bypass standard routing and go directly to the service while maintaining secure runtime signatures.",
+              "links": [
+                {
+                  "text": "AgentCore memory",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Deployment Workflow and Prerequisites",
+          "paragraphs": [
+            {
+              "text": "Setting up this architecture requires an appropriate AWS account configuration with access to supported foundation models, alongside the AWS Command Line Interface and the necessary CLI toolsets. Developers maintain a single Box profile locally, which the development tools utilize to execute and test the agent directly on a local machine.",
+              "links": []
+            },
+            {
+              "text": "When moving from local testing to production, the deployment tooling automatically generates the runtime profile using the identical agent code, policy definitions, and tool grants. This ensures that the production environment mirrors local execution behavior while securely routing all external traffic through the managed gateway infrastructure.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "AWS",
+        "Amazon Bedrock",
+        "Strands Box",
+        "Artificial Intelligence",
+        "Cloud Security",
+        "MicroVM",
+        "AgentCore"
+      ],
+      "entities": [
+        "Amazon Web Services",
+        "Strands Box",
+        "Amazon Bedrock AgentCore",
+        "Dogwood"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 9, 2026",
+      "modifiedLabel": "December 9, 2026",
+      "readMinutes": 4,
+      "wordCount": 719
+    }
+  },
+  "datePublished": "2026-12-09T11:03:18.921820+03:00",
+  "dateModified": "2026-12-09T11:03:18.921820+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon/hero.webp",
+    "card": "/forum/assets/posts/2026/12/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon/card.webp",
+    "social": "/forum/assets/posts/2026/12/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon/social.jpg",
+    "alt": {
+      "ar": "AWS تطلق دعم Strands Box على Bedrock AgentCore لعزل وكلاء الذكاء الاصطناعي",
+      "en": "Deploy Isolated AI Agents With Strands Box on Bedrock"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-22474-featured-image.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon/inline-01.webp",
+        "width": 1400,
+        "height": 978,
+        "alt": {
+          "ar": "AWS تطلق دعم Strands Box على Bedrock AgentCore لعزل وكلاء الذكاء الاصطناعي",
+          "en": "Request flow through Strands Box on AgentCore runtime: a client reaches the agent in a Box inside a microVM, and allowed traffic exits through AgentCore Gateway"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-22474-1-2.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/",
+      "type": "official",
+      "title": "Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime",
+  "sourceTitle": "Deploy AI agents with layered, policy-governed isolation using Strands Box on Amazon Bedrock AgentCore runtime",
+  "trendScore": 126.04,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-09T08:03:19+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon.json"
+}
