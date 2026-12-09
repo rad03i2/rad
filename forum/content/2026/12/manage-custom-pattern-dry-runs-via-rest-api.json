@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "554d2ac6315c9f1b3146",
+  "slug": "manage-custom-pattern-dry-runs-via-rest-api",
+  "categorySlug": "web",
+  "urls": {
+    "ar": "/forum/ar/web/manage-custom-pattern-dry-runs-via-rest-api/",
+    "en": "/forum/en/web/manage-custom-pattern-dry-runs-via-rest-api/"
+  },
+  "locales": {
+    "ar": {
+      "title": "GitHub تتيح إدارة اختبارات الأنماط المخصصة عبر واجهة REST API",
+      "description": "أطلقت GitHub ميزة جديدة تتيح بدء ومراقبة وإلغاء اختبارات الأنماط المخصصة للكشف عن الأسرار عبر REST API، مما يعزز أتمتة أمان الشيفرة.",
+      "deck": "تتيح GitHub الآن للمطورين والإداريين إدارة دورة حياة اختبارات الأنماط المخصصة (Dry Runs) بالكامل عبر واجهة REST API، مما يسهل التكامل مع أدوات الأتمتة.",
+      "summaryBullets": [
+        "إمكانية بدء اختبارات حتى 100 نمط مخصص غير منشور في طلب واحد.",
+        "دعم مراقبة حالة الاختبار وعدد التطابقات لكل نمط بشكل منفصل.",
+        "إتاحة طلب إلغاء الاختبارات النشطة عبر نقطة نهاية DELETE.",
+        "تقييد الصلاحيات حسب مستوى الوصول (مستودع، منظمة، أو مؤسسة)."
+      ],
+      "sections": [
+        {
+          "heading": "إطلاق ميزة الأتمتة الجديدة",
+          "paragraphs": [
+            {
+              "text": "أعلنت GitHub عن توفر عام لوظائف جديدة في واجهة REST API تتيح للمستخدمين إدارة اختبارات الأنماط المخصصة (Custom Pattern Dry Runs) الخاصة بمسح الأسرار. تتيح هذه الميزة بدء الاختبارات، ومراقبة تقدمها، وطلب إلغائها برمجياً، مما يوفر بديلاً عن الاعتماد الحصري على الواجهة الرسومية لإدارة هذه العمليات. ويمكن الرجوع إلى GitHub Changelog للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "GitHub Changelog",
+                  "url": "https://blog.github.com/changelog/2026-12-08-manage-custom-pattern-dry-runs-via-rest-api/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "آلية عمل الاختبارات الجماعية",
+          "paragraphs": [
+            {
+              "text": "تسمح الميزة الجديدة بإجراء اختبار واحد يشمل حتى 100 نمط مخصص غير منشور. إذا فشل أي نمط في عملية التحقق (Validation)، فإن الدفعة بأكملها لن تبدأ، مما يضمن عدم تنفيذ اختبارات غير صالحة. عند نجاح التحقق، يتم تنفيذ الاختبار على المستودعات المؤهلة حسب نطاق الصلاحية. ويمكن الرجوع إلى Back to changelog للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "Back to changelog",
+                  "url": "https://blog.github.com/changelog/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "نطاقات الاختبار والمستودعات المؤهلة",
+          "paragraphs": [
+            {
+              "text": "تختلف آلية اختيار المستودعات حسب مستوى الإدارة. بالنسبة للمنظمات، يمكن للاختبار مسح جميع المستودعات المؤهلة أو حتى 10 مستودعات محددة يدوياً. أما على مستوى المؤسسات (Enterprise)، فيجب اختيار من 1 إلى 10 مستودعات مؤهلة على الأقل. يشترط أن يكون مسح الأسرار مفعلاً في المستودعات المستهدفة حتى يتم تضمينها في عملية الاختبار.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "نقاط النهاية المتاحة (Endpoints)",
+          "paragraphs": [
+            {
+              "text": "أصبحت ثلاث نقاط نهاية متاحة بشكل عام لإدارة هذه العملية. أولاً، يستخدم طلب POST لبدء الاختبار. ثانياً، يتيح طلب GET استعلام حالة التنفيذ الحالي والحصول على عدد التطابقات لكل نمط. ثالثاً، يسمح طلب DELETE بطلب إلغاء الاختبار النشط. كما تتضمن نقاط نهاية قائمة الأنماط بيانات وصفية لآخر اختبار لكل نمط وتدعم التصفية حسب حالة الاختبار.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الإشعارات والنتائج التفصيلية",
+          "paragraphs": [
+            {
+              "text": "توفر النتائج تفاصيل لكل نمط، بما في ذلك الحالة وعدد التطابقات، مع مؤشر يوضح إذا تم الوصول إلى حد النتائج الأقصى. عند اكتمال الاختبار، تُرسل بريد إلكتروني تلخيصي للمستخدم الذي بدأ العملية. كما يمكن للمطورين الاشتراك في حدث webhook الخاص بـ secret_scanning_custom_pattern للتعامل مع إجراء bulk_dry_run_completed تلقائياً.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الصلاحيات ومتطلبات الوصول",
+          "paragraphs": [
+            {
+              "text": "يمكن لمديري المستودعات، ومالكي المنظمات، ومديري أمان المنظمات إدارة الاختبارات ضمن نطاقاتهم. أما على مستوى المؤسسات، فتتطلب النقاط النهاية صلاحية مالك المؤسسة أو مدير أمان المؤسسة مع إذن إدارة مسح الأسرار في المنظمات المالكة للمستودعات المحددة. يجب ملاحظة أن نقاط النهاية على مستوى المؤسسة تتطلب رمز وصول شخصي (classic) بصلاحية admin:enterprise، ولا تدعم الرموز الدقيقة أو تطبيقات GitHub Apps.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "المتطلبات والتوفر",
+          "paragraphs": [
+            {
+              "text": "تتوفر الأنماط المخصصة للمستودعات المملوكة للمنظمات على خطط GitHub Team أو GitHub Enterprise مع تفعيل حماية الأسرار (GitHub Secret Protection). لا تزال عملية نشر الأنماط المخصصة تتم عبر الواجهة الرسومية، بينما تركز الميزة الجديدة على إدارة مرحلة الاختبار (Dry Run) قبل النشر. توفر هذه التحديثات أدوات أمان أكثر دقة للمؤسسات التي تعتمد على الكشف المخصص عن التسريبات.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "REST API",
+        "أمن المعلومات",
+        "مسح الأسرار",
+        "تطوير البرمجيات",
+        "أتمتة"
+      ],
+      "entities": [
+        "GitHub",
+        "REST API",
+        "Secret Scanning",
+        "Custom Patterns"
+      ],
+      "category": "الويب",
+      "dateLabel": "9 ديسمبر 2026",
+      "modifiedLabel": "9 ديسمبر 2026",
+      "readMinutes": 3,
+      "wordCount": 469
+    },
+    "en": {
+      "title": "Manage Custom Pattern Dry Runs via REST API",
+      "description": "Developers can now start, monitor, and request cancellation of secret scanning custom pattern dry runs using the new REST API endpoints.",
+      "deck": "GitHub has announced the release of REST API functionality allowing users to start, monitor, and cancel secret scanning custom pattern dry runs.",
+      "summaryBullets": [
+        "Start, monitor, and request cancellation of secret scanning custom pattern dry runs via REST API.",
+        "A single request can dry run up to 100 unpublished custom patterns, failing the entire batch if any pattern validation fails.",
+        "Organization and enterprise dry runs require eligible repositories with secret scanning enabled.",
+        "Completion emails summarize runs, and notifications can be received by subscribing to webhook events."
+      ],
+      "sections": [
+        {
+          "heading": "Overview of Custom Pattern Dry Runs",
+          "paragraphs": [
+            {
+              "text": "Secret scanning users can now start, monitor, and request cancellation of custom pattern dry runs directly through the REST API. According to the official [GitHub Changelog](https://blog.github.com/changelog/2026-12-08-manage-custom-pattern-dry-runs-via-rest-api/), a single request can handle up to 100 unpublished custom patterns. If validation fails for even a single pattern in the batch, the entire batch will not start.",
+              "links": [
+                {
+                  "text": "GitHub Changelog",
+                  "url": "https://blog.github.com/changelog/2026-12-08-manage-custom-pattern-dry-runs-via-rest-api/"
+                }
+              ]
+            },
+            {
+              "text": "Organization-level dry runs scan all eligible repositories or up to ten selected repositories. Meanwhile, enterprise dry runs require between one and ten selected eligible repositories. For a repository to be included, it must have secret scanning enabled.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "API Endpoints and Results",
+          "paragraphs": [
+            {
+              "text": "Several new endpoints are now generally available to manage the lifecycle of custom pattern dry runs. Developers can review the specific parameters and response structures in the official [REST API documentation for secret scanning custom patterns](https://docs.github.com/rest/secret-scanning/custom-patterns).",
+              "links": [
+                {
+                  "text": "REST API documentation for secret scanning custom patterns",
+                  "url": "https://docs.github.com/rest/secret-scanning/custom-patterns"
+                }
+              ]
+            },
+            {
+              "text": "The generally available endpoints include a POST request to initiate a dry run, a GET request to retrieve run status and per-pattern match counts, and a DELETE request to cancel an active run. Per-pattern results include the current status, match counts, and a notification when the result limit is reached.",
+              "links": []
+            },
+            {
+              "text": "Additionally, custom pattern list endpoints now feature latest dry-run metadata when available and support the dry_run_status filter for easier querying.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Notifications and Webhooks",
+          "paragraphs": [
+            {
+              "text": "Completion emails are sent to summarize the run for the user who originally initiated it. For automated monitoring and notifications, users can subscribe to the secret_scanning_custom_pattern webhook event and configure their integrations to handle the bulk_dry_run_completed action.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Permissions and Scope Requirements",
+          "paragraphs": [
+            {
+              "text": "Permissions to manage these dry runs map directly to user roles across different scopes. Repository administrators, organization owners, and organization security managers can oversee dry runs at their respective levels.",
+              "links": []
+            },
+            {
+              "text": "Enterprise-level endpoints are restricted to enterprise owners or enterprise security managers who also hold permissions to manage secret scanning within the organizations that own the selected repositories. Furthermore, enterprise-level endpoints require a personal access token (classic) with the admin:enterprise scope and do not support fine-grained tokens or GitHub Apps.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Availability and Resources",
+          "paragraphs": [
+            {
+              "text": "Custom patterns remain available for organization-owned repositories on GitHub Team or GitHub Enterprise accounts that have GitHub Secret Protection enabled. While management can now be handled programmatically via the API, publishing a custom pattern continues to be completed directly in the user interface. Developers can learn more about formatting rules by [about defining custom patterns](https://docs.github.com/code-security/how-tos/secure-your-secrets/customize-leak-detection/define-custom-patterns).",
+              "links": [
+                {
+                  "text": "about defining custom patterns",
+                  "url": "https://docs.github.com/code-security/how-tos/secure-your-secrets/customize-leak-detection/define-custom-patterns"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "REST API",
+        "Secret Scanning",
+        "Security",
+        "Application Security",
+        "Developer Tools"
+      ],
+      "entities": [
+        "GitHub"
+      ],
+      "category": "Web",
+      "dateLabel": "December 9, 2026",
+      "modifiedLabel": "December 9, 2026",
+      "readMinutes": 3,
+      "wordCount": 472
+    }
+  },
+  "datePublished": "2026-12-09T04:56:13.156809+03:00",
+  "dateModified": "2026-12-09T04:56:13.156809+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/manage-custom-pattern-dry-runs-via-rest-api/hero.webp",
+    "card": "/forum/assets/posts/2026/12/manage-custom-pattern-dry-runs-via-rest-api/card.webp",
+    "social": "/forum/assets/posts/2026/12/manage-custom-pattern-dry-runs-via-rest-api/social.jpg",
+    "alt": {
+      "ar": "GitHub تتيح إدارة اختبارات الأنماط المخصصة عبر واجهة REST API",
+      "en": "Manage Custom Pattern Dry Runs via REST API"
+    },
+    "credit": "GitHub Changelog",
+    "sourceUrl": "https://blog.github.com/changelog-social/improvements.jpg",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": []
+  },
+  "sources": [
+    {
+      "name": "GitHub Changelog",
+      "url": "https://blog.github.com/changelog/2026-12-08-manage-custom-pattern-dry-runs-via-rest-api/",
+      "type": "official",
+      "title": "Manage custom pattern dry runs via REST API"
+    }
+  ],
+  "sourceUrl": "https://blog.github.com/changelog/2026-12-08-manage-custom-pattern-dry-runs-via-rest-api",
+  "sourceTitle": "Manage custom pattern dry runs via REST API",
+  "trendScore": 126.45,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-09T01:56:13+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/manage-custom-pattern-dry-runs-via-rest-api.json"
+}
