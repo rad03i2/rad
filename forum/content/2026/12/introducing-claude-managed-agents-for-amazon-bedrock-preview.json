@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "e27a1dbbe2b6f08aae19",
+  "slug": "introducing-claude-managed-agents-for-amazon-bedrock-preview",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+    "en": "/forum/en/ai/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
+  },
+  "locales": {
+    "ar": {
+      "title": "إطلاق ميزة Claude Managed Agents في منصة Amazon Bedrock",
+      "description": "أعلنت أمازون عن معاينة ميزة Claude Managed Agents لتمكين المطورين من بناء وتشغيل وكلاء ذكاء اصطناعي مستقلين.",
+      "deck": "أتاحت أمازون للمطورين فرصة معاينة ميزة جديدة لتسهيل تطوير وتشغيل وكلاء الذكاء الاصطناعي المستقلين طويلة الأمد ضمن البنية التحتية السحابية.",
+      "summaryBullets": [
+        "إطلاق معاينة ميزة Claude Managed Agents عبر منصة أمازون سحابياً.",
+        "الخدمة الجديدة تتولى إدارة حلقة العمل والاحتفاظ بسجلات الجلسات تلقائياً.",
+        "تنفيذ الأدوات يتم ضمن بيئات تحكم آمنة وخاصة بالمستخدمين.",
+        "ربط الأنظمة الخاصة وتوجيه النماذج عبر صلاحيات تحكم مركزية."
+      ],
+      "sections": [
+        {
+          "heading": "مفهوم وكلاء الذكاء الاصطناعي المُدارة",
+          "paragraphs": [
+            {
+              "text": "أعلنت منصة AWS Machine Learning Blog عن إطلاق معاينة Claude Managed Agents for Amazon Bedrock، وهي خدمة جديدة تهدف إلى تبسيط عملية بناء وتشغيل وكلاء الذكاء الاصطناعي المستقلة وطويلة الأمد. وفي الوقت الذي تتطلب فيه برمجة الوكلاء التقليدية كتابة شيفرات معقدة لإدارة دورة حياة الحوارات وحلقة العمل، تأتي هذه الميزة لتوفر البنية التحتية اللازمة كخدمة مُدارة بالكامل.",
+              "links": [
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
+                }
+              ]
+            },
+            {
+              "text": "تعتمد النماذج اللغوية عادةً على استجابة واحدة لكل رسالة، بينما يعمل الوكيل عبر خطوات متعددة تشمل تنفيذ الأوامر، قراءة الملفات، واستدعاء واجهات البرمجة. وبما أن النماذج لا تحتفظ بذاكرة تلقائية بين المكالمات، فإن حلقة العمل تتطلب إرسال كامل سياق المحادثة في كل خطوة، وهي العملية التي تتولى الخدمة الجديدة إدارتها لتخفيف الأعباء البرمجية عن المفرقين.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "آلية العمل والبنية المعمارية للخدمة",
+          "paragraphs": [
+            {
+              "text": "تعمل الخدمة الجديدة من خلال توزيع المهام بين البنية المُدارة على سحابة أمازون وتلك التابعة للمستخدم. تتولى الخدمة إدارة حلقة العمل، واستدعاء نماذج الذكاء الاصطناعي، والاحتفاظ بسجلات الجلسات، بينما تُنفذ أدوات الوكيل في بيئة يتحكم بها المستخدم بالكامل. ويمكن للتطبيقات التواصل مع هذه الخدمة عبر واجهة برمجة تطبيقات متوافقة مع Claude API مع توقيع الطلبات باستخدام الاعتمادات السحابية.",
+              "links": [
+                {
+                  "text": "Claude API",
+                  "url": "https://platform.claude.com/docs/en/api/overview"
+                }
+              ]
+            },
+            {
+              "text": "تتضمن البنية مفاهيم رئيسية مثل الوكيل الذي يحدد النموذج والتعليمات البرمجية، والجلسات التي تتابع تاريخ الحوار، والأحداث التي تسجل رسائل التقدم والردود النهائية. وتضمن هذه الهيكلية قدرة المطورين على التدخل وتوجيه الوكيل أو مقاطعة عمله أثناء تنفيذ المهام بدقة عالية ودون تعقيدات تقنية تذكر.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "بيئة التشغيل وتنفيذ الأدوات الآمنة",
+          "paragraphs": [
+            {
+              "text": "تتيح الخدمة خيارات متعددة لتشغيل أدوات الوكيل، إما من خلال بيئة التشغيل المُدارة أو عبر الموارد الحاسوبية الخاصة بالمستخدم. عند الاعتماد على بيئة التشغيل السحابية، تقوم الخدمة بإنشاء حاويات معزولة لكل جلسة عمل باستخدام Amazon Bedrock AgentCore runtime، مما يضمن استقلالية الجلسات دون الحاجة لإدارة الخوادم يدوياً.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore runtime",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html"
+                }
+              ]
+            },
+            {
+              "text": "بدلاً من ذلك، يمكن للمطورين تشغيل بيئات الأدوات الخاصة بهم على خيارات حوسبة متنوعة مثل Amazon Elastic Compute Cloud (Amazon EC2)، أو منصات الحاويات مثل Amazon Elastic Container Service (Amazon ECS) وAmazon Elastic Kubernetes Service (Amazon EKS)، أو حتى عبر الحواسيب الشخصية باستخدام خدمات مثل AWS Lambda MicroVMs.",
+              "links": [
+                {
+                  "text": "Amazon Elastic Compute Cloud (Amazon EC2)",
+                  "url": "https://aws.amazon.com/ec2/"
+                },
+                {
+                  "text": "Amazon Elastic Container Service (Amazon ECS)",
+                  "url": "https://aws.amazon.com/ecs/"
+                },
+                {
+                  "text": "Amazon Elastic Kubernetes Service (Amazon EKS)",
+                  "url": "https://aws.amazon.com/eks/"
+                },
+                {
+                  "text": "AWS Lambda MicroVMs",
+                  "url": "https://aws.amazon.com/lambda/lambda-microvms/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "الأمان والتحكم بالصلاحيات السحابية",
+          "paragraphs": [
+            {
+              "text": "تعتمد الخدمة على آليات أمان صارمة تضمن تشغيل الوكلاء ضمن نطاق الصلاحيات المحددة لحساب المستخدم السحابي. وتلعب أدوار الأمان دوراً محورياً في تحديد صلاحيات الوصول والتحكم، حيث يتم استخدام سياسات وتصاريح متقدمة لتنظيم التفاعل بين النماذج وأدوات التنفيذ المختلفة.",
+              "links": []
+            },
+            {
+              "text": "تتطلب عملية إدارة الصلاحيات تكويناً دقيقاً للأدوار عبر استخدام خدمات الهوية مثل AWS Identity and Access Management (IAM)، والتي تحدد بدقة الجهات المخولة باستخدام الوكلاء وتشغيل جلسات العمل. كما يمكن ربط أدوات التشغيل الآمنة عبر شبكات خاصة باستخدام تقنيات مثل AWS PrivateLink لضمان حماية البيانات المتبادلة أثناء معالجة المهام البرمجية.",
+              "links": [
+                {
+                  "text": "AWS Identity and Access Management (IAM)",
+                  "url": "https://aws.amazon.com/iam/"
+                },
+                {
+                  "text": "AWS PrivateLink",
+                  "url": "https://aws.amazon.com/privatelink/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "آفاق الاستخدام والتطوير المستقبلي",
+          "paragraphs": [
+            {
+              "text": "تمثل الميزة الجديدة خطوة متقدمة نحو تسهيل تبني الذكاء الاصطناعي التوليدي في بيئات العمل الإنتاجية، حيث لم يعد على فرق التطوير إهدار الوقت في كتابة الشيفرات المكررة لإدارة حلقات العمل أو تخزين حالة الجلسات. وبدلاً من ذلك، تركز الفرق بشكل كامل على تصميم مهام الوكيل واختيار الأدوات المناسبة لتحقيق الأهداف التجارية المطلوبة.",
+              "links": []
+            },
+            {
+              "text": "تستمر أمازون في توسيع قدرات هذه المنصة من خلال توفير ميزات تخزين مؤقت للرسائل، ودعم ربط الوكلاء المتعددة، والاحتفاظ بذاكرة مستمرة عبر الجلسات المختلفة. ومع توفر الخدمة حالياً مرحلة المعاينة، يُتوقع أن تساهم هذه التحسينات في تمكين الشركات من نشر وكلاء أكثر ذكاءً واعتمادية في بيئاتها التشغيلية المختلفة.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "أمازون",
+        "الحوسبة السحابية",
+        "نماذج اللغات الكبيرة",
+        "التطوير البرمجي"
+      ],
+      "entities": [
+        "Amazon Bedrock",
+        "Claude Managed Agents",
+        "AWS",
+        "Anthropic"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "12 ديسمبر 2026",
+      "modifiedLabel": "12 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 579
+    },
+    "en": {
+      "title": "Introducing Claude Managed Agents for Amazon Bedrock",
+      "description": "Amazon Bedrock introduces Claude Managed Agents in preview, providing a fully managed agent loop and infrastructure service operated by AWS.",
+      "deck": "AWS has announced the preview of Claude Managed Agents for Amazon Bedrock, bringing a managed agent loop and infrastructure directly to developers.",
+      "summaryBullets": [
+        "Claude Managed Agents for Amazon Bedrock is now available in preview.",
+        "Anthropic's managed agent loop runs as a fully integrated AWS service.",
+        "Model calls operate securely under an IAM role within your account.",
+        "Tools run within an environment you control, using AWS security controls."
+      ],
+      "sections": [
+        {
+          "heading": "Preview Announcement and Overview",
+          "paragraphs": [
+            {
+              "text": "AWS has announced the preview of Claude Managed Agents for Amazon Bedrock, allowing Amazon Bedrock customers to build and run long-running autonomous agents while AWS operates the underlying service and processes the data. Historically, development teams building AI agents have had to personally write and manage the agent loop, sandboxing infrastructure, and session state management.",
+              "links": [
+                {
+                  "text": "Claude Managed Agents for Amazon Bedrock",
+                  "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html"
+                }
+              ]
+            },
+            {
+              "text": "The newly introduced service provides that exact loop and infrastructure as a managed offering on AWS. Tools run in an environment controlled by the user, while leveraging existing AWS controls and services that teams already utilize in their daily workflows.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Understanding the Agent Loop and Architecture",
+          "paragraphs": [
+            {
+              "text": "Unlike a single model call that answers a single message, an autonomous agent works through a task in multiple iterative steps using various tools such as running commands, reading files, or calling APIs. Because the model retains no native memory between separate calls, each interaction sends the entire conversation history forward, including the task, tool requests, and resulting outputs.",
+              "links": []
+            },
+            {
+              "text": "Anthropic built Claude Managed Agents to handle this foundational layer specifically tuned for Claude models. AWS operates the overarching service to run the execution loop and maintain each conversation's session state, allowing application code to easily send messages and read real-time progress updates from the agent.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Core Architectural Components",
+          "paragraphs": [
+            {
+              "text": "The architecture of the new offering is divided into two primary zones: the managed service on AWS and the user's side, which houses the application and the tool runner. The core components include the agent definition, execution environment, active session, events, and the tool runner process itself.",
+              "links": []
+            },
+            {
+              "text": "Sessions maintain conversation history across messages so developers can ask follow-up questions for complex workflows. Security and execution permissions are strictly governed using AWS Identity and Access Management (IAM), ensuring that model calls and container operations adhere to established enterprise policies.",
+              "links": [
+                {
+                  "text": "AWS Identity and Access Management (IAM)",
+                  "url": "https://aws.amazon.com/iam/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Tool Execution Environments",
+          "paragraphs": [
+            {
+              "text": "Developers can choose where tool runners execute when starting a session. When utilizing the Amazon Bedrock AgentCore runtime, the service automatically initiates a fresh container within the user's AWS account upon receiving the first session message, isolating sessions completely without requiring the management of dedicated servers.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore runtime",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html"
+                }
+              ]
+            },
+            {
+              "text": "Alternatively, teams can run tool runners independently on any compute environment capable of supporting the container image or binary. Supported environments include Amazon Elastic Compute Cloud (Amazon EC2), Amazon Elastic Container Service (Amazon ECS), Amazon Elastic Kubernetes Service (Amazon EKS), or AWS Lambda MicroVMs.",
+              "links": [
+                {
+                  "text": "Amazon Elastic Compute Cloud (Amazon EC2)",
+                  "url": "https://aws.amazon.com/ec2/"
+                }
+              ]
+            },
+            {
+              "text": "Additional infrastructure choices for self-hosted tool runners range across Amazon Elastic Container Service (Amazon ECS), Amazon Elastic Kubernetes Service (Amazon EKS), and AWS Lambda MicroVMs, providing flexibility depending on existing workload architectures.",
+              "links": [
+                {
+                  "text": "Amazon Elastic Container Service (Amazon ECS)",
+                  "url": "https://aws.amazon.com/ecs/"
+                }
+              ]
+            },
+            {
+              "text": "Kubernetes environments and serverless architectures are fully supported, allowing organizations using Amazon Elastic Kubernetes Service (Amazon EKS) or AWS Lambda MicroVMs to securely integrate agent tool execution directly into their infrastructure pipelines.",
+              "links": [
+                {
+                  "text": "Amazon Elastic Kubernetes Service (Amazon EKS)",
+                  "url": "https://aws.amazon.com/eks/"
+                }
+              ]
+            },
+            {
+              "text": "For lightweight or event-driven tool execution patterns, developers can deploy tool runners utilizing AWS Lambda MicroVMs alongside private networking connections managed through AWS PrivateLink.",
+              "links": [
+                {
+                  "text": "AWS Lambda MicroVMs",
+                  "url": "https://aws.amazon.com/lambda/lambda-microvms/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Security, Connectivity, and Data Control",
+          "paragraphs": [
+            {
+              "text": "Security and data privacy remain central to the Claude Managed Agents preview. Tool runners can connect safely back to the service through AWS PrivateLink, ensuring private systems are reached securely without exposing unnecessary network ports to the public internet.",
+              "links": [
+                {
+                  "text": "AWS PrivateLink",
+                  "url": "https://aws.amazon.com/privatelink/"
+                }
+              ]
+            },
+            {
+              "text": "AWS stores session history and memory parameters securely until administrators explicitly delete them, while granular model usage is billed directly through the standard AWS account structure. Teams retain total control over defining what tasks the agent performs, which tools are granted, and how success is evaluated.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "AWS",
+        "Amazon Bedrock",
+        "Anthropic",
+        "Claude",
+        "Artificial Intelligence",
+        "Cloud Computing"
+      ],
+      "entities": [
+        "AWS",
+        "Amazon Bedrock",
+        "Anthropic",
+        "Claude"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 12, 2026",
+      "modifiedLabel": "December 12, 2026",
+      "readMinutes": 3,
+      "wordCount": 638
+    }
+  },
+  "datePublished": "2026-12-12T00:30:11.898446+03:00",
+  "dateModified": "2026-12-12T00:30:11.898446+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/introducing-claude-managed-agents-for-amazon-bedrock-preview/hero.webp",
+    "card": "/forum/assets/posts/2026/12/introducing-claude-managed-agents-for-amazon-bedrock-preview/card.webp",
+    "social": "/forum/assets/posts/2026/12/introducing-claude-managed-agents-for-amazon-bedrock-preview/social.jpg",
+    "alt": {
+      "ar": "إطلاق ميزة Claude Managed Agents في منصة Amazon Bedrock",
+      "en": "Introducing Claude Managed Agents for Amazon Bedrock"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/introducing-claude-managed-agents-for-amazon-bedrock-preview/inline-01.webp",
+        "width": 1400,
+        "height": 615,
+        "alt": {
+          "ar": "إطلاق ميزة Claude Managed Agents في منصة Amazon Bedrock",
+          "en": "Agent loop: the application sends a task, the model requests a tool, the tool runner returns a result, and the model answers"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/introducing-claude-managed-agents-for-amazon-bedrock-preview/inline-02.webp",
+        "width": 1400,
+        "height": 670,
+        "alt": {
+          "ar": "إطلاق ميزة Claude Managed Agents في منصة Amazon Bedrock",
+          "en": "Architecture: the managed service runs the agent loop and calls Claude; your tool runner runs tools in your environment"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-2.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/introducing-claude-managed-agents-for-amazon-bedrock-preview/inline-03.webp",
+        "width": 1400,
+        "height": 518,
+        "alt": {
+          "ar": "إطلاق ميزة Claude Managed Agents في منصة Amazon Bedrock",
+          "en": "Tool runner running in a per-session container on Amazon Bedrock AgentCore runtime in your AWS account"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-3.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/introducing-claude-managed-agents-for-amazon-bedrock-preview/inline-04.webp",
+        "width": 1400,
+        "height": 531,
+        "alt": {
+          "ar": "إطلاق ميزة Claude Managed Agents في منصة Amazon Bedrock",
+          "en": "Tool runner running on your own compute, connecting out to the managed service for each session"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22350-4.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+      "type": "official",
+      "title": "Introducing Claude Managed Agents for Amazon Bedrock (preview)"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview",
+  "sourceTitle": "Introducing Claude Managed Agents for Amazon Bedrock (preview)",
+  "trendScore": 125.95,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-11T21:30:12+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 2
+  },
+  "contentFile": "forum/content/2026/12/introducing-claude-managed-agents-for-amazon-bedrock-preview.json"
+}
