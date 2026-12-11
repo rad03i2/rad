@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "3492d036a7244fc7eb3a",
+  "slug": "oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta",
+  "categorySlug": "social",
+  "urls": {
+    "ar": "/forum/ar/social/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/",
+    "en": "/forum/en/social/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/"
+  },
+  "locales": {
+    "ar": {
+      "title": "ميتا تعتمد بروتوكول OHTTP لتعزيز الخصوصية في واتساب وماسنجر",
+      "description": "تستثمر ميتا تقنية HTTP المحجوبة للفصل بين هويات المستخدمين والطلبات البرمجية، لرفع معايير الخصوصية وحماية البيانات في واتساب وماسنجر.",
+      "deck": "أعلنت شركة ميتا عن دمج تقنية بروتوكول HTTP المحجوبة ضمن ميزات مختارة في تطبيقي واتساب وماسنجر، بهدف تعزيز خصوصية المستخدمين وفصل هوياتهم الرقمية تماماً عن الطلبات التي يرسلونها عبر البنية التحتية.",
+      "summaryBullets": [
+        "تعتمد ميتا على بروتوكول Oblivious HTTP (OHTTP) لفصل هوية المستخدم عن الطلبات البرمجية.",
+        "يتم إرسال الطلبات المشفرة عبر وسيط ثالث يخفي عناوين بروتوكول الإنترنت (IP) عن خوادم الشركة.",
+        "التقنية تتوافق مع معايير IETF المحددة في RFC 9458 لضمان حماية الخصوصية لكل رسالة على حدة.",
+        "تتكامل هذه الجهود مع خدمات الاعتماد المجهول (ACS) لضمان عدم استهداف المستخدمين دون المساس بالنظام ككل."
+      ],
+      "sections": [
+        {
+          "heading": "تعزيز معايير الخصوصية الرقمية عبر بروتوكول OHTTP",
+          "paragraphs": [
+            {
+              "text": "في إطار التزامها المستمر بتطوير ميزات الأمان والخصوصية عبر مختلف تطبيقاتها وخدماتها، كشفت منصة Meta Engineering عن توسيع نطاق استخدام تقنية بروتوكول HTTP المحجوبة والمعروفة اختصاراً باسم Oblivious HTTP (OHTTP). تأتي هذه الخطوة لتلبي تطلعات المستخدمين المتزايدة نحو حماية بياناتهم الشخصية في البيئات الرقمية المعقدة، وخصوصاً في السيناريوهات التي تتطلب منع تتبع الهويات أو ربطها بالطلبات المرسلة.",
+              "links": [
+                {
+                  "text": "Meta Engineering",
+                  "url": "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/"
+                }
+              ]
+            },
+            {
+              "text": "تعمل هذه التقنية المتقدمة على قطع الصلة المباشرة بين هوية المستخدم العادي والطلب البرمجي الذي يجريه عبر تطبيق واتساب أو ماسنجر. وبفضل هذا الفصل المحكم، لا يمكن لأي طرف منفرد -سواء كانت الشركة نفسها أو أطراف ثالثة وسيطة- مطابقة هوية الشخص مع محتوى طلبه، مما يمثل نقلة نوعية في هندسة أمن البيانات وحماية الخصوصية الشخصية على نطاق واسع.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "آلية العمل التقنية: كيف يحمي بروتوكول HTTP المحجوب بياناتك؟",
+          "paragraphs": [
+            {
+              "text": "يستند النظام الجديد إلى المعيار المعتمد من قبل مجموعة مهندسي الإنترنت (IETF) والمعروف باسم RFC 9458، والذي يوفر آليات حماية صارمة لكل رسالة على حدة. تبدأ العملية عندما يقوم المستخدم بإنشاء رسالة HTTP تتضمن طلبه، ثم يقوم بترميزها في تنسيق ثنائي وتشفيرها خصيصاً لخوادم الشركة باستخدام تقنية التشفير بالمفتاح العام الهجين (HPKE).",
+              "links": [
+                {
+                  "text": "RFC 9458",
+                  "url": "https://datatracker.ietf.org/doc/rfc9458/"
+                }
+              ]
+            },
+            {
+              "text": "بعد عملية التشفير، يمرر الطلب عبر وسيط خارجي يُعرف بمرحل OHTTP التابع لطرف ثالث. لا يرى هذا المرحل سوى عنوان بروتوكول الإنترنت الخاص بالمصدر ورؤوس رسائل HTTP الخارجية التي تخلو تماماً من أي معرفات مباشرة للمستخدم. ورغم قدرة المرحل على مراقبة بعض البيانات الوصفية مثل توقيت وأحجام الرسائل المشفرة، إلا أنه يظل عاجزاً كلياً عن قراءة محتوى الطلب الأساسي، مما يمنع عمليات التوجيه المسبق أو التتبع.",
+              "links": []
+            },
+            {
+              "text": "عندما تتلقى خوادم الشركة الطلب المشفر من المرحل، فإنها لا تتمكن من رؤية عنوان بروتوكول الإنترنت الأصلي للمستخدم، إذ يبدو الطلب وكأنه صادر عن المرحل نفسه. تقوم البنية التحتية بفك تشفير الطلب ومعالجته قبل عكس العملية لتشفير الرد وإعادته للمستخدم بنفس الطريقة الآمنة والمحافظة على الخصوصية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "مواجهة تحديات القياس الضخم والتكامل مع خدمات الاعتماد",
+          "paragraphs": [
+            {
+              "text": "إن توسيع نطاق تطبيق بروتوكول OHTTP ليخدم مليارات المستخدمين حول العالم يحمل في طياته تحديات هندسية فريدة. وللتغلب على هذه العقبات، أدخلت فرق الهندسة تحسينات جوهرية تشمل تحسين مسارات توجيه الطلبات من المرحل الخارجي إلى الخوادم الداخلية، إلى جانب اعتماد تقنية Chunked OHTTP التي تتيح تقسيم الرسائل الكبيرة إلى أجزاء أصغر ومعالجتها بشكل تدراسي مرن.",
+              "links": []
+            },
+            {
+              "text": "تساعد هذه التحسينات بشكل مباشر في تقليص زمن الاستجابة وتحسين كفاءة استهلاك الموارد عند التعامل مع التفاعلات الغنية بالمحتوى، مثل ميزات الذكاء الاصطناعي التي تعتمد على البث الحي للبيانات. وفي الجانب الأمني، تستخدم الشركة نقطة نهاية عامة واحدة للحد من قدرة المرحل على استنتاج المنتجات أو الميزات التي يتفاعل معها المستخدمون، مع ضمان عدم الكشف عن أي معلومات إضافية في رؤوس الطلبات.",
+              "links": []
+            },
+            {
+              "text": "لإتمام هذه المنظومة بأمان، يمر المستخدمون بعملية مصادقة عبر اتصال موثق للحصول على بيانات اعتماد مجهولة من خدمة Anonymous Credential Service (ACS). تتيح هذه الاعتمادية للمستخدمين إثبات هويتهم لاحقاً دون الكشف عن بياناتهم الحقيقية، حيث تُستخدم لفترة محدودة قبل أن تنتهي صلاحيتها وتتطلب إعادة التوليد.",
+              "links": [
+                {
+                  "text": "Anonymous Credential Service (ACS)",
+                  "url": "https://engineering.fb.com/2022/03/30/security/de-identified-authentication-at-scale/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "دمج التقنية مع ميزات المعالجة الخاصة وأدوات الذكاء الاصطناعي",
+          "paragraphs": [
+            {
+              "text": "لا تقتصر فائدة هذه الهندسة على نقل البيانات فحسب، بل تمتد لتشمل ميزات متقدمة مثل Private Processing التي تركز على جعل 'عدم قابلية الاستهداف' مطلباً أساسياً في التصميم. ويعني هذا المفهوم أنه لا يمكن لأي مهاجم أو جهة استهداف مستخدم بعينه دون محاولة اختراق النظام بأكمله، حيث تظل هويات مطلقي الطلبات خفية تماماً عن البنية التحتية أثناء عملية التوجيه.",
+              "links": [
+                {
+                  "text": "Private Processing",
+                  "url": "https://engineering.fb.com/2025/04/29/security/whatsapp-private-processing-ai-tools/"
+                }
+              ]
+            },
+            {
+              "text": "تجري عملية المعالجة الخاصة عبر جلب إعدادات المفاتيح مباشرة من مزود خارجي مستقل، مع إرفاق توقيع رقمي يتيح للمستخدمين التحقق من مصدرها الأصلي وعدم تعرضها لأي تعديل. وعند تنفيذ مهام مثل تلخيص الرسائل غير المقروءة في واتساب، يتم توجيه الطلب عبر الوسيط الخارجي إلى بوابة الشركة مع تضمين بيانات الاعتماد المجهولة، مما يحافظ على الخصوصية التامة طوال دورة حياة الطلب والرد.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "ميتا",
+        "واتساب",
+        "ماسنجر",
+        "أمن المعلومات",
+        "الخصوصية الرقمية",
+        "الذكاء الاصطناعي"
+      ],
+      "entities": [
+        "Meta",
+        "WhatsApp",
+        "Messenger",
+        "IETF"
+      ],
+      "category": "التواصل الاجتماعي",
+      "dateLabel": "11 ديسمبر 2026",
+      "modifiedLabel": "11 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 685
+    },
+    "en": {
+      "title": "Meta Integrates Oblivious HTTP for WhatsApp and Messenger Privacy",
+      "description": "Meta has implemented Oblivious HTTP across WhatsApp and Messenger to separate user identities from data requests and enhance privacy.",
+      "deck": "Meta is adopting Oblivious HTTP across select WhatsApp and Messenger features to prevent network requests from being linked to individual user identities.",
+      "summaryBullets": [
+        "Meta is deploying Oblivious HTTP (OHTTP) to separate user identities from data requests on WhatsApp and Messenger.",
+        "The implementation routes encrypted requests through third-party relays, hiding user IP addresses from Meta's infrastructure.",
+        "The framework relies on IETF RFC 9458 standards alongside Hybrid Public Key Encryption and Anonymous Credential Service tokens.",
+        "Extensions like Chunked OHTTP enable real-time response streaming for latency-sensitive features such as Private Processing."
+      ],
+      "sections": [
+        {
+          "heading": "Meta Adopts Oblivious HTTP for WhatsApp and Messenger",
+          "paragraphs": [
+            {
+              "text": "In an engineering update from Meta Engineering, Meta outlined how it is integrating Oblivious HTTP (OHTTP) into select features across WhatsApp and Messenger. The privacy-focused architecture is designed to disconnect a user's account identity from the network requests sent to Meta's servers. By establishing this separation, Meta aims to ensure that neither the company itself nor intermediate network providers can link individual user identities to their underlying data requests.",
+              "links": [
+                {
+                  "text": "Meta Engineering",
+                  "url": "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/"
+                },
+                {
+                  "text": "Oblivious HTTP (OHTTP)",
+                  "url": "https://datatracker.ietf.org/doc/rfc9458/"
+                }
+              ]
+            },
+            {
+              "text": "The technical deployment targets persistent privacy risks present in standard internet routing, where IP addresses can be exploited to track or re-identify individuals even when direct account identifiers are omitted. Meta explained that OHTTP complements existing privacy-enhancing technologies by instituting non-targetability as a structural design constraint across its privacy-sensitive infrastructure.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Decoupling Network Metadata and Identity",
+          "paragraphs": [
+            {
+              "text": "Standard internet traffic exposes IP addresses, request headers, and timing metadata to network operators and destination servers. This auxiliary information can enable user profiling and re-identification even across encrypted connections. Meta's OHTTP deployment addresses these privacy vulnerabilities by stripping network identity from content requests at the architectural level.",
+              "links": []
+            },
+            {
+              "text": "Under the OHTTP framework, third-party intermediate relays handle traffic without gaining access to message content. The relay observes basic outer headers and source IP addresses needed for routing, but cannot read the encrypted payload inside. When Meta's destination infrastructure receives the packet, the original user IP address is entirely hidden, making the request appear as if it originated directly from the relay server.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Standardized Cryptography Under RFC 9458",
+          "paragraphs": [
+            {
+              "text": "Meta's technical framework relies on the standardized protocol defined by the Internet Engineering Task Force in RFC 9458. The specification enforces message-level privacy protections by requiring client applications to encode requests into binary HTTP structures before encrypting them to Meta using Hybrid Public Key Encryption (HPKE).",
+              "links": [
+                {
+                  "text": "RFC 9458",
+                  "url": "https://datatracker.ietf.org/doc/rfc9458/"
+                }
+              ]
+            },
+            {
+              "text": "Because requests are encrypted directly for Meta's public key prior to transmission, the outer request wrapper can safely pass through an independent third-party relay. The relay forwards the encrypted binary structure over a point-to-point connection to Meta's gateway without decrypting or inspecting the contents.",
+              "links": []
+            },
+            {
+              "text": "Upon arrival at Meta's OHTTP gateway, internal infrastructure decrypts the HPKE payload and processes the request. The gateway then encrypts the response back to the client using HPKE, returning the payload through the intermediate relay, which forwards it to the user device for local decryption.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Engineering Innovations for Scale and Performance",
+          "paragraphs": [
+            {
+              "text": "Implementing OHTTP at global scale presents severe bandwidth and latency challenges, especially for interactive features and real-time processing. To address these demands, Meta developed architectural extensions, including Chunked OHTTP, to maintain performance across large-scale client requests.",
+              "links": []
+            },
+            {
+              "text": "Chunked OHTTP brings chunked message encoding and response streaming to the standard protocol. By dividing large HTTP payloads into smaller incremental chunks, systems can stream data continuously without waiting for entire messages to assemble. This capability lowers latency and improves resource utilization for content-heavy AI tasks such as message processing.",
+              "links": []
+            },
+            {
+              "text": "To reinforce security, Meta routes relay traffic through a single public endpoint. By centralizing incoming requests through a unified ingress point rather than separate feature endpoints, the infrastructure prevents third-party relay operators from determining which specific application feature or service a user is requesting.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Supporting Non-Targetability with ACS and Private Processing",
+          "paragraphs": [
+            {
+              "text": "A foundational objective of Meta's OHTTP integration is ensuring non-targetability, which prevents malicious actors or platform operators from targeting a specific user's requests without compromising the entire system. In features such as Private Processing, the system prevents Meta and WhatsApp from knowing which individual initiated a request during transit, prohibiting requests from being directed to specific hardware nodes.",
+              "links": [
+                {
+                  "text": "Private Processing",
+                  "url": "https://engineering.fb.com/2025/04/29/security/whatsapp-private-processing-ai-tools/"
+                }
+              ]
+            },
+            {
+              "text": "To verify authorization without revealing account details, Meta combines OHTTP with its Anonymous Credential Service (ACS). Users first establish an authenticated connection to acquire short-lived anonymous credentials from ACS. These cryptographic tokens allow users to validate their access rights on subsequent OHTTP requests without disclosing their actual identity.",
+              "links": [
+                {
+                  "text": "Anonymous Credential Service (ACS)",
+                  "url": "https://engineering.fb.com/2022/03/30/security/de-identified-authentication-at-scale/"
+                }
+              ]
+            },
+            {
+              "text": "To prevent tracking through customized configurations, clients fetch cryptographic keys and settings from a single endpoint hosted by a third-party provider. Meta includes a digital signature on the key material, allowing user devices to verify that the configurations were distributed by Meta and have not been altered.",
+              "links": []
+            },
+            {
+              "text": "For tasks like summarizing unread messages in WhatsApp, the client includes the ACS token in an inner HTTP request, encrypts it with HPKE, and dispatches it through the third-party relay. Meta's OHTTP gateway receives the packet, decrypts the payload, validates the ACS credential, and routes it to the designated feature handler without exposing the user's IP address or account details.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Meta",
+        "WhatsApp",
+        "Messenger",
+        "Oblivious HTTP",
+        "OHTTP",
+        "Cybersecurity",
+        "Privacy",
+        "Cryptography"
+      ],
+      "entities": [
+        "Meta",
+        "WhatsApp",
+        "Messenger",
+        "Oblivious HTTP",
+        "Anonymous Credential Service",
+        "Private Processing"
+      ],
+      "category": "Social Media",
+      "dateLabel": "December 11, 2026",
+      "modifiedLabel": "December 11, 2026",
+      "readMinutes": 4,
+      "wordCount": 826
+    }
+  },
+  "datePublished": "2026-12-11T07:35:55.916168+03:00",
+  "dateModified": "2026-12-11T07:35:55.916168+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/hero.webp",
+    "card": "/forum/assets/posts/2026/12/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/card.webp",
+    "social": "/forum/assets/posts/2026/12/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/social.jpg",
+    "alt": {
+      "ar": "ميتا تعتمد بروتوكول OHTTP لتعزيز الخصوصية في واتساب وماسنجر",
+      "en": "Meta Integrates Oblivious HTTP for WhatsApp and Messenger Privacy"
+    },
+    "credit": "Meta Engineering",
+    "sourceUrl": "https://engineering.fb.com/wp-content/uploads/2026/12/OHTTP-at-Meta.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": []
+  },
+  "sources": [
+    {
+      "name": "Meta Engineering",
+      "url": "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/",
+      "type": "official",
+      "title": "Oblivious HTTP (OHTTP): Raising the Bar for Privacy at Meta"
+    }
+  ],
+  "sourceUrl": "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta",
+  "sourceTitle": "Oblivious HTTP (OHTTP): Raising the Bar for Privacy at Meta",
+  "trendScore": 124.89,
+  "verification": {
+    "confidence": 0.98,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-11T04:35:56+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 2
+  },
+  "contentFile": "forum/content/2026/12/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta.json"
+}
