@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "f4a6c4cb88ef771000e8",
+  "slug": "monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in/",
+    "en": "/forum/en/ai/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in/"
+  },
+  "locales": {
+    "ar": {
+      "title": "أمازون تطلق مراقبة ذكاء اصطناعي حية لتحسين نماذج سagemaker",
+      "description": "تتيح أمازون ويب سيرفيسز مراقبة حية لنماذج الذكاء الاصطناعي التوليدي في سagemaker AI، تقيّم جودة الإجابات كل 5 دقائق دون الحاجة لبيانات مرجعية، لتحسين الأداء وتقليل التكاليف.",
+      "deck": "أعلنت أمازون ويب سيرفيسز عن ميزة جديدة لمراقبة النماذج الحية تقيّم جودة إجابات نماذج الذكاء الاصطناعي التوليدي بشكل مستمر، مما يساعد المطورين على اكتشاف الانحسار في الأداء وتحسين النماذج بأقل تكلفة.",
+      "summaryBullets": [
+        "تقيّم الميزة الجديدة إجابات النماذج الحية كل 5 دقائق دون الحاجة لبيانات مرجعية (Ground-truth labels).",
+        "تتيح مقارنة أداء النماذج الإنتاجية مع نماذج بديلة أرخص عبر اختبار الظل (Shadow testing).",
+        "تستخدم معايير تقييم مخصصة تشمل الدقة، الفائدة، والنبرة المهنية.",
+        "تساعد على اكتشاف الانحسار في الأداء (Regression) وتحسين النماذج عبر الضبط الدقيق (Fine-tuning)."
+      ],
+      "sections": [
+        {
+          "heading": "مراقبة حية لجودة الإجابات",
+          "paragraphs": [
+            {
+              "text": "أطلقت أمازون ويب سيرفيسز ميزة جديدة في سagemaker AI تتيح مراقبة حية لنماذج الذكاء الاصطناعي التوليدي. تقيّم الميزة الجديدة إجابات النماذج الحية كل 5 دقائق دون الحاجة لبيانات مرجعية، مما يساعد المطورين على اكتشاف الانحسار في الأداء وتحسين النماذج بأقل تكلفة. تعمل الميزة على أخذ عينات من الطلبات والاستجابات التي يخدمها النموذج، وتقييم كل استجابة باستخدام مقيّم (Evaluator) ومقارنتها بشروط نجاح محددة. تُكتب النتائج التفصيلية، بما في ذلك استدلالات المقيّم ومعدلات النجاح، إلى Amazon CloudWatch حيث يمكن ضبط الإنذارات عليها. ويمكن الرجوع إلى AWS Machine Learning Blog للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "آلية العمل والمعايير",
+          "paragraphs": [
+            {
+              "text": "تعتمد الميزة على معايير تقييم محددة يمكن للمستخدمين تعريفها، مثل الدقة (Faithfulness)، والفائدة (Helpfulness)، والنبرة المهنية (Professional style and tone). يمكن استخدام مقيّم مدمج يعتمد على نموذج لغة كبير (LLM) كقاضٍ، أو مقيّم مخصص يكتبه المستخدم كدالة AWS Lambda. تراقب الميزة النماذج على نقاط نهاية سagemaker AI وعلى Amazon Bedrock، مع إمكانية تقييم كل نسخة (Variant) بشكل منفصل، بما في ذلك نسخة الظل التي تستقبل نسخة من حركة المرور الإنتاجية. ويمكن الرجوع إلى Artificial Intelligence للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "Artificial Intelligence",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "اكتشاف الانحسار في الأداء",
+          "paragraphs": [
+            {
+              "text": "في مثال عملي، استخدمت أمازون ميزة المراقبة الحية لاكتشاف انحسار في أداء مساعد دعم إلكتروني. عندما تسبب خطأ في استرجاع المعلومات (Retrieval bug) في فقدان أربعة من ستة أقسام من سياسة المتجر، انخفضت نسبة نجاح الفوائد (Helpfulness pass rate) من 80% إلى 36% في نافذة زمنية واحدة مدتها 5 دقائق، بينما بقيت نسبة النبرة (Tone) عند 100%. طلبت من الوكيل (Agent) مقارنة الطلبات المحصورة عبر النوافذ الزمنية، فأكد أن كل طلب في نافذة الخطأ حمل قسمين فقط من الأقسام الستة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "اختبار الظل والنماذج الأرخص",
+          "paragraphs": [
+            {
+              "text": "للتحقق من إمكانية استبدال النموذج الإنتاجي بنموذج أرخص، تم تشغيل نموذج Qwen3-8B كنسخة ظل (Shadow) على نفس الطلبات. أظهرت النتائج أن النموذج الأرخص كان أقل دقة في الالتزام بالسياسة، حيث أجاب بـ \"نعم\" على إرجاع تلفزيون عمره 20 يوماً وإلغاء طلب عمره 3 ساعات، وهما حالتان تستثنيهما السياسة. يتيح اختبار الظل مقارنة أداء النماذج على طلبات حقيقية دون أن يرى العملاء إجابات النموذج البديل.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تحسين النموذج عبر الضبط الدقيق",
+          "paragraphs": [
+            {
+              "text": "بعد تحديد الفشل، قام الوكيل بتصدير التتبعات الفاشلة للنسخة الظل كمجموعة بيانات، واستخدامها لبناء بيانات تدريبية لضبط النموذج 8B بدقة. قُيّمت كل نسخة على 234 سؤالاً احتياطياً لم تكن في مجموعة التدريب. في التكرار الأول، أصلح الضبط الدقيق الفشل لكنه تجاوز التصحيح. بعد التكرار الثاني، طابق النموذج المضبوط النموذج الإنتاجي في جميع فحوصات الجودة الثلاث على الأسئلة الاحتياطية، وأظهر مقيّم مخصص أن النموذج الجديد أجاب بشكل صحيح أكثر من النموذج الإنتاجي. تبقى بعض مقارنات التواريخ لتصحيحها قبل الترقية النهائية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "البنية التحتية والتكامل",
+          "paragraphs": [
+            {
+              "text": "تضيف المراقبة الحية مورداً جديداً في سagemaker AI هو إعداد المراقبة (Monitoring configuration). تعمل مع التقاط التتبعات (Trace capture) على نقطة النهاية ومع معايير التقييم المخزنة في مركز AI Registry الخاص بالحساب. يتطلب التقاط التتبعات تغييراً واحداً على نقطة النهاية، حيث تُسجل كل طلب واستجابة كمدى OpenTelemetry في مجموعة سجلات التتبعات. يُنصح بتعيين فترة احتفاظ، وتشفير السجلات بمفتاح AWS KMS، وتقييد الوصول إليها.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "أمازون ويب سيرفيسز",
+        "سagemaker",
+        "مراقبة النماذج",
+        "الذكاء الاصطناعي التوليدي",
+        "تحسين الأداء"
+      ],
+      "entities": [
+        "أمازون ويب سيرفيسز",
+        "سagemaker AI",
+        "Amazon Bedrock",
+        "Amazon CloudWatch",
+        "Qwen3-32B",
+        "Qwen3-8B"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "16 ديسمبر 2026",
+      "modifiedLabel": "16 ديسمبر 2026",
+      "readMinutes": 3,
+      "wordCount": 563
+    },
+    "en": {
+      "title": "Amazon Introduces Generative AI Model Monitoring in SageMaker",
+      "description": "Amazon SageMaker AI online model monitoring evaluates live model responses against quality criteria every few minutes without ground-truth labels.",
+      "deck": "Amazon has launched generative AI online model monitoring in Amazon SageMaker AI, enabling teams to score live model answers against specific quality criteria every few minutes without requiring ground-truth labels.",
+      "summaryBullets": [
+        "Amazon SageMaker AI online model monitoring evaluates live requests and responses on schedules as frequent as every five minutes.",
+        "The system works with models hosted on SageMaker AI endpoints and on Amazon Bedrock, supporting built-in LLM judges, custom prompts, or AWS Lambda scorers.",
+        "An agent-guided experience through the SageMaker AI optimizer allows teams to detect regressions, shadow-test cheaper models, and fine-tune solutions.",
+        "Per-trace results, reasoning, and pass rates are written to Amazon CloudWatch for easy operational alarming."
+      ],
+      "sections": [
+        {
+          "heading": "Monitoring Live Production Traffic",
+          "paragraphs": [
+            {
+              "text": "Generative AI assistants can experience a drop in response quality after reaching production while standard operational dashboards continue to return normal latency and status codes. To address this blind spot, Amazon has detailed the operation of Generative AI online model monitoring in Amazon SageMaker AI, a capability designed to score live model answers against a quality bar every few minutes without needing ground-truth labels.",
+              "links": [
+                {
+                  "text": "Generative AI online model monitoring in Amazon SageMaker AI",
+                  "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html"
+                }
+              ]
+            },
+            {
+              "text": "The tool samples requests and responses, treating each pair as a trace, and evaluates them using a built-in large language model judge, a custom prompt, or an AWS Lambda function. Teams can review comprehensive documentation regarding Evaluation criteria to configure their pass conditions effectively.",
+              "links": [
+                {
+                  "text": "Evaluation criteria",
+                  "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html#genai-model-monitoring-how"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Agent-Guided Optimization and Shadow Testing",
+          "paragraphs": [
+            {
+              "text": "Using the SageMaker AI optimizer, developers can walk through an agent-guided experience designed to take a business task and tune a production model to specific goals for quality, cost, and latency. The agent uses the same established quality bar to baseline models, monitor production performance, and judge candidate models. For example, teams can shadow-test a smaller, cheaper model variant running simultaneously with production traffic to see if it meets the necessary standards.",
+              "links": []
+            },
+            {
+              "text": "During evaluations, the system tracks specific dimensions like faithfulness, helpfulness, and professional style. If a candidate model falls short, the workflow allows engineers to export failed traces, build training datasets, and fine-tune the model iteratively until it matches production standards.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Integration with CloudWatch and Telemetry",
+          "paragraphs": [
+            {
+              "text": "Online model monitoring adds a new monitoring configuration resource to SageMaker AI. It works alongside trace capture enabled on the endpoint, recording full prompts and responses as OpenTelemetry spans. To ensure security, these logs can be encrypted with an AWS Key Management Service key and subjected to strict access limits.",
+              "links": []
+            },
+            {
+              "text": "Per-trace results, evaluator reasoning, and pass rates are published directly to Amazon CloudWatch. Furthermore, teams can leverage CloudWatch dataset integration to forward telemetry and build advanced operational alarms without having to query raw log data manually.",
+              "links": [
+                {
+                  "text": "CloudWatch dataset integration",
+                  "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-send-telemetry.html#omni-send-telemetry-forwarding-to-the-dataset"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Setup Prerequisites and Operational Metrics",
+          "paragraphs": [
+            {
+              "text": "Before deployment, administrators must verify all monitoring prerequisites to ensure proper execution permissions and log collection are active. The monitoring configuration runs on a scheduled window, sending sampled data to the chosen evaluator on Amazon Bedrock or a custom AWS Lambda scorer.",
+              "links": [
+                {
+                  "text": "monitoring prerequisites",
+                  "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/genai-model-monitoring.html#genai-model-monitoring-prerequisites"
+                }
+              ]
+            },
+            {
+              "text": "While online model monitoring handles qualitative judgment, traditional metrics such as latency, invocation volume, errors, and token usage continue to be tracked through standard CloudWatch metrics and operational monitoring charts.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Amazon SageMaker AI",
+        "Generative AI",
+        "Model Monitoring",
+        "AWS",
+        "Machine Learning",
+        "CloudWatch",
+        "Amazon Bedrock"
+      ],
+      "entities": [
+        "Amazon Web Services",
+        "Amazon SageMaker AI",
+        "Amazon Bedrock",
+        "Amazon CloudWatch",
+        "AWS Lambda"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 16, 2026",
+      "modifiedLabel": "December 16, 2026",
+      "readMinutes": 3,
+      "wordCount": 504
+    }
+  },
+  "datePublished": "2026-12-16T14:59:36.956577+03:00",
+  "dateModified": "2026-12-16T14:59:36.956577+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in/hero.webp",
+    "card": "/forum/assets/posts/2026/12/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in/card.webp",
+    "social": "/forum/assets/posts/2026/12/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in/social.jpg",
+    "alt": {
+      "ar": "أمازون تطلق مراقبة ذكاء اصطناعي حية لتحسين نماذج سagemaker",
+      "en": "Amazon Introduces Generative AI Model Monitoring in SageMaker"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in/inline-01.webp",
+        "width": 1400,
+        "height": 718,
+        "alt": {
+          "ar": "أمازون تطلق مراقبة ذكاء اصطناعي حية لتحسين نماذج سagemaker",
+          "en": "Architecture diagram. A SageMaker AI endpoint with Qwen3-32B production and Qwen3-8B shadow variants writes traces to a CloudWatch Logs group. Per-variant monitors read them, score them with an Amazon Bedrock judge, and"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in/inline-02.webp",
+        "width": 1400,
+        "height": 689,
+        "alt": {
+          "ar": "أمازون تطلق مراقبة ذكاء اصطناعي حية لتحسين نماذج سagemaker",
+          "en": "SageMaker AI optimizer card asking to register three monitoring criteria at version 1.0.0, one per built-in judge: Faithfulness (0–4), Helpfulness (0–6), and Professional Style and Tone (0–4), each with what it checks. S"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-2.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in/inline-03.webp",
+        "width": 1290,
+        "height": 1050,
+        "alt": {
+          "ar": "أمازون تطلق مراقبة ذكاء اصطناعي حية لتحسين نماذج سagemaker",
+          "en": "SageMaker AI optimizer card: production Qwen3-32B pass rate by window. Faithfulness 41, 41, and 40 of 45. Helpfulness 36, 16, and 35 of 45, flagged as a dip at 23:50. Tone 45 of 45 in every window."
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-3.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in/inline-04.webp",
+        "width": 1347,
+        "height": 1050,
+        "alt": {
+          "ar": "أمازون تطلق مراقبة ذكاء اصطناعي حية لتحسين نماذج سagemaker",
+          "en": "SageMaker AI optimizer card: policy sections in production requests by window. In 23:45–23:50 and 23:55–00:00, 45 of 45 requests carried all six sections. In 23:50–23:55, 45 of 45 carried Return and Refund but 0 of 45 ca"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-4.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+      "type": "official",
+      "title": "Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer",
+  "sourceTitle": "Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer",
+  "trendScore": 119.54,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-16T11:59:37+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in.json"
+}
