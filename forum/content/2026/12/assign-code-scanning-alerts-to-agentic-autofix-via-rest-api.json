@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "c30a16a203d864e66c05",
+  "slug": "assign-code-scanning-alerts-to-agentic-autofix-via-rest-api",
+  "categorySlug": "automation",
+  "urls": {
+    "ar": "/forum/ar/automation/assign-code-scanning-alerts-to-agentic-autofix-via-rest-api/",
+    "en": "/forum/en/automation/assign-code-scanning-alerts-to-agentic-autofix-via-rest-api/"
+  },
+  "locales": {
+    "ar": {
+      "title": "غيت هاب تتيح إسناد تنبيهات فحص الكود للإصلاح التلقائي عبر API",
+      "description": "أعلنت غيت هاب عن إمكانية إسناد حتى 25 تنبيهاً من تنبيهات فحص الكود لجلسة إصلاح تلقائي ذكي واحدة باستخدام واجهة البرمجة REST API لعملاء Enterprise Cloud.",
+      "deck": "بات بمقدور فرق التطوير وأمن المعلومات أتمتة عمليات إصلاح الثغرات البرمجية وإسنادها إلى أدوات الذكاء الاصطناعي عبر واجهة البرمجة، دون الحاجة للقيام بذلك يدوياً من واجهة المستودع.",
+      "summaryBullets": [
+        "إمكانية إسناد حتى 25 تنبيهاً لعمليات فحص الكود من المستودع نفسه إلى جلسة إصلاح تلقائي ذكية واحدة (agentic autofix).",
+        "التكامل يتم إرسال طلب برمجياً عبر مسار POST المخصص في واجهة REST API.",
+        "يتطلب الإجراء صلاحيات كتابة وإدارة تنبيهات فحص الكود مع تفعيل ميزة الإصلاح التلقائي في المستودع.",
+        "استجابة الرمز 202 Accepted تُفيد بإدراج طلب الإصلاح بنجاح في قائمة الانتظار.",
+        "الميزة متاحة لعملاء GitHub Code Security وGitHub Advanced Security على منصة GitHub Enterprise Cloud."
+      ],
+      "sections": [
+        {
+          "heading": "أتمتة التعامل مع تنبيهات فحص الكود عبر واجهة البرمجة",
+          "paragraphs": [
+            {
+              "text": "أعلنت منصة غيت هاب عن إطلاق تحديث جديد يتيح للمطورين وفرق أمن البرمجيات استخدام واجهة البرمجة REST API لإسناد تنبيهات فحص الكود (code scanning alerts) مباشرة إلى جلسات الإصلاح التلقائي القائمة على الوكلاء الذكاء الاصطناعي (agentic autofix). وتسمح هذه الميزة بتجميع حتى 25 تنبيهاً أمنياً صادراً من المستودع البرمجي نفسه وإسنادها دفعة واحدة إلى جلسة إصلاح واحدة، مما يمنح الفرق قدرة أعلى على التحكم في سير العمل الأمني.",
+              "links": []
+            },
+            {
+              "text": "ويأتي هذا التحديث لتوفير بديل برمجي كامل للخطوات اليدوية التي كان المطورون يتبعونها سابقاً، حيث كان يلزم الدخول إلى قائمة التنبيهات داخل المستودع واختيار التنبيهات المطلوبة ثم إسنادها إلى Copilot يدوياً. ومن خلال الدعم الجديد عبر واجهة التطبيقات، يمكن للمؤسسات دمج هذه الخطوة ضمن خطوط إنتاج وتكامل البرمجيات (CI/CD) وأتمتة معالجة الملاحظات الأمنية بمرونة عالية، وفق ما ورد في مدونة GitHub Changelog الرسمية.",
+              "links": [
+                {
+                  "text": "GitHub Changelog",
+                  "url": "https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "طريقة الإرسال واستجابة النظام عبر مسار REST API",
+          "paragraphs": [
+            {
+              "text": "لتنفيذ عملية الإسناد البرمجي، يتعين على الأنظمة والمطورين إرسال طلب من نوع POST إلى المسار المخصص على الخادم: /repos/{owner}/{repo}/code-scanning/agentic-autofixes. ويجب أن يتضمن متن الطلب (Request Body) مصفوفة تحت اسم alert_numbers تحوي أرقام التنبيهات المراد معالجتها وإسنادها لجلسة الإصلاح التلقائي، بشرط ألا يتجاوز عددها 25 تنبيهاً ينتمون جميعاً لنفس المستودع.",
+              "links": []
+            },
+            {
+              "text": "وعند استقبال الطلب ومعالجته بنجاح من قبل المنصة، يعيد النظام رمز الاستجابة 202 Accepted. ويدل هذا الرمز على أن طلب إنشاء جلسة الإصلاح التلقائي القائمة على الذكاء الاصطناعي قد تم قبوله وإدراجه بنجاح في قائمة الانتظار (queued) لبدء تحليل الكود وتوليد الإصلاحات المناسبة للثغرات المحددة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "متطلبات الصلاحيات والتهيئة الأمنية للمستودع",
+          "paragraphs": [
+            {
+              "text": "يشترط للتمكن من تنفيذ هذا الطلب البرمجي توفر مجموعة من الصلاحيات والتهيئات الأساسية على مستوى المستودع المستهدف. أولاً، يجب أن يمتلك الحساب أو مفتاح API المستخدم صلاحية الكتابة (write access) على المستودع. ثانياً، يلزم توفر الأذونات الخاصة بإدارة تنبيهات فحص الكود (permission to manage code scanning alerts).",
+              "links": []
+            },
+            {
+              "text": "بالإضافة إلى الأذونات، يجب أن تكون ميزة الإصلاح التلقائي القائم على الوكلاء (agentic autofix) مفعلة ومجندة مسبقاً داخل إعدادات المستودع المعني. وبدون تحقق هذه الشروط المجتمعة، لن تمكن واجهة البرمجة المستخدم من إنشاء الجلسة أو إسناد التنبيهات، وللمزيد من التفاصيل الفنية يمكن الاطلاع على our code scanning docs المتاحة للمؤسسات.",
+              "links": [
+                {
+                  "text": "our code scanning docs",
+                  "url": "https://docs.github.com/enterprise-cloud@latest/rest/code-scanning/code-scanning#send-code-scanning-alerts-to-agentic-autofix"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "مدى التوفر وبيئة الاستضافة المدعومة",
+          "paragraphs": [
+            {
+              "text": "حددت غيت هاب نطاق إتاحة ميزة الإصلاح التلقائي الذكي عبر REST API لشرائح محددة من العملاء والمنصات. تتوفر الميزة لعملاء حزم GitHub Code Security وGitHub Advanced Security الذين يستخدمون بيئة السحابة المؤسسية GitHub Enterprise Cloud، بما في ذلك خيارات إقامة البيانات المحلية (data residency).",
+              "links": []
+            },
+            {
+              "text": "في المقابل، أكدت الشركة أن هذه الميزة غير متاحة للمؤسسات التي تستخدم النسخ المُستضافة محلياً على خوادم خاصة عبر GitHub Enterprise Server. ويعكس هذا التوجه تركيز غيت هاب على تقديم الميزات المتقدمة القائمة على الذكاء الاصطناعي أولاً عبر بنيتها السحابية المؤسسية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تكامل أتمتة الأمن البرمجي في المنظومة",
+          "paragraphs": [
+            {
+              "text": "يأتي هذا التحديث ضمن سلسلة من التطويرات المتواصلة التي تدخلها غيت هاب على أدوات الأمن والتطوير، والتي تندرج ضمن تصنيف Application Security في منصة غيت هاب. وتسعى المنصة من خلال هذه الأدوات إلى تقليل العبء التشغيلي على فرق الأمن والمطورين عبر تمكين البرمجة والأتمتة في مختلف مراحل اكتشاف الثغرات وإصلاحها.",
+              "links": [
+                {
+                  "text": "Application Security",
+                  "url": "https://blog.github.com/changelog/?label=application-security"
+                }
+              ]
+            },
+            {
+              "text": "وتتكامل هذه الخطوة مع إمكانيات أخرى أطلقتها المنصة لتعزيز الأتمتة، مثل إتاحة Manage custom pattern dry runs via REST API لإدارة عمليات المحاكاة والتأكد من صحة أنماط الفحص، مما يتيح للفرق بناء منظومة أمنية متكاملة تعتمد على واجهات البرمجة لتسريع الاستجابة للمخاطر البرمجية.",
+              "links": [
+                {
+                  "text": "Manage custom pattern dry runs via REST API",
+                  "url": "https://blog.github.com/changelog/2026-12-08-manage-custom-pattern-dry-runs-via-rest-api/"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الأتمتة",
+        "غيت_هاب",
+        "REST_API",
+        "فحص_الكود",
+        "أمن_التطبيقات",
+        "الذكاء_الاصطناعي",
+        "GitHub_Enterprise"
+      ],
+      "entities": [
+        "GitHub",
+        "GitHub REST API",
+        "Copilot",
+        "GitHub Enterprise Cloud",
+        "GitHub Advanced Security",
+        "GitHub Code Security"
+      ],
+      "category": "الأتمتة",
+      "dateLabel": "17 ديسمبر 2026",
+      "modifiedLabel": "17 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 633
+    },
+    "en": {
+      "title": "GitHub Adds REST API for Agentic Autofix Alerts",
+      "description": "GitHub now lets eligible repository users assign up to 25 code scanning alerts to one agentic autofix session through a REST API.",
+      "deck": "GitHub has added a REST API endpoint for assigning code scanning alerts to an agentic autofix session. The endpoint accepts alerts from one repository, with a limit of 25 per session.",
+      "summaryBullets": [
+        "The API can assign up to 25 alerts from the same repository to one agentic autofix session.",
+        "Requests use a POST endpoint and an alert_numbers array.",
+        "A 202 Accepted response indicates that the session has been queued.",
+        "Repository write access, permission to manage code scanning alerts and agentic autofix being enabled are required.",
+        "The feature is available to eligible GitHub Code Security and GitHub Advanced Security customers on GitHub Enterprise Cloud, not Enterprise Server."
+      ],
+      "sections": [
+        {
+          "heading": "An API route for assigning alerts",
+          "paragraphs": [
+            {
+              "text": "GitHub says users can now send code scanning alerts to agentic autofix through the GitHub REST API. The company describes the change as a way to automate the same workflow available in the alert list: selecting alerts and assigning them to Copilot. The announcement does not describe a different autofix capability; it adds an API-based way to make that assignment.",
+              "links": [
+                {
+                  "text": "GitHub says",
+                  "url": "https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/"
+                }
+              ]
+            },
+            {
+              "text": "The endpoint accepts alerts from a single repository and can send as many as 25 to one agentic autofix session. That limit and repository scope define the batch described in the announcement. Users with more alerts to assign would need to account for the per-request maximum; GitHub's notice does not specify whether, or how, multiple requests should be organized into sessions.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "How the request works",
+          "paragraphs": [
+            {
+              "text": "To start an assignment, a client sends a POST request to /repos/{owner}/{repo}/code-scanning/agentic-autofixes. The request includes an alert_numbers array containing the alerts to assign. GitHub's announcement gives the endpoint and the array field, but does not provide further details about request examples, error responses or additional payload fields.",
+              "links": [
+                {
+                  "text": "alert_numbers array",
+                  "url": "https://docs.github.com/enterprise-cloud@latest/rest/code-scanning/code-scanning#send-code-scanning-alerts-to-agentic-autofix"
+                }
+              ]
+            },
+            {
+              "text": "A response with status 202 Accepted means the autofix session has been queued. That confirms acceptance into a queue, not that the session has completed or that the alerts have been fixed. The changelog does not state how long processing takes or explain what results the session will return, so users should distinguish the queue confirmation from a completed fix.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Access and repository requirements",
+          "paragraphs": [
+            {
+              "text": "The caller needs write access to the repository and permission to manage code scanning alerts. Agentic autofix must also be enabled for that repository. These are separate prerequisites in GitHub's announcement: having access to submit a request does not, by itself, establish that the feature is enabled for the target repository.",
+              "links": []
+            },
+            {
+              "text": "The changelog does not describe a way for this API request to enable agentic autofix or grant the required permissions. Teams considering the endpoint therefore need to meet those conditions before using it. The API's documented purpose here is to assign selected alerts to a session, while the repository's existing access and feature settings determine whether the request can be made.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Availability is limited to Enterprise Cloud",
+          "paragraphs": [
+            {
+              "text": "GitHub says agentic autofix is available to GitHub Code Security and GitHub Advanced Security customers on GitHub Enterprise Cloud, including GitHub Enterprise Cloud with data residency. The announcement explicitly excludes GitHub Enterprise Server. The API route is therefore not presented as a generally available option across every GitHub deployment.",
+              "links": []
+            },
+            {
+              "text": "For organizations within the stated availability, the API provides a way to incorporate alert assignment into an automated workflow rather than relying only on selecting alerts in the alert list. The company does not name particular automation tools or describe an implementation pattern. Its announcement is limited to the endpoint, the batch size, the required access and the queued-session response.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "A bounded change to alert handling",
+          "paragraphs": [
+            {
+              "text": "The key operational change is that assignment can now be initiated programmatically, with up to 25 alerts grouped from the same repository for one session. That may be useful for teams that want to automate the assignment step, but the available details do not establish how autofix prioritizes alerts, what code changes it proposes or how those changes are reviewed. Those matters should not be inferred from the API announcement.",
+              "links": []
+            },
+            {
+              "text": "GitHub's documentation describes the endpoint as sending code scanning alerts to agentic autofix. The 202 response provides a clear signal that the request has entered the queue, while the stated repository and eligibility limits set the boundaries for use. Further implementation details should be taken from GitHub's documentation rather than inferred from the changelog notice.",
+              "links": [
+                {
+                  "text": "GitHub's documentation",
+                  "url": "https://docs.github.com/enterprise-cloud@latest/rest/code-scanning/code-scanning#send-code-scanning-alerts-to-agentic-autofix"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "Code scanning",
+        "Agentic autofix",
+        "REST API",
+        "GitHub Enterprise Cloud",
+        "Application security"
+      ],
+      "entities": [
+        "GitHub",
+        "GitHub REST API",
+        "GitHub Code Security",
+        "GitHub Advanced Security",
+        "GitHub Enterprise Cloud",
+        "GitHub Enterprise Server",
+        "Copilot"
+      ],
+      "category": "Automation",
+      "dateLabel": "December 17, 2026",
+      "modifiedLabel": "December 17, 2026",
+      "readMinutes": 4,
+      "wordCount": 705
+    }
+  },
+  "datePublished": "2026-12-17T00:06:12.194942+03:00",
+  "dateModified": "2026-12-17T00:06:12.194942+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/assign-code-scanning-alerts-to-agentic-autofix-via-rest-api/hero.webp",
+    "card": "/forum/assets/posts/2026/12/assign-code-scanning-alerts-to-agentic-autofix-via-rest-api/card.webp",
+    "social": "/forum/assets/posts/2026/12/assign-code-scanning-alerts-to-agentic-autofix-via-rest-api/social.jpg",
+    "alt": {
+      "ar": "غيت هاب تتيح إسناد تنبيهات فحص الكود للإصلاح التلقائي عبر API",
+      "en": "GitHub Adds REST API for Agentic Autofix Alerts"
+    },
+    "credit": "GitHub Changelog",
+    "sourceUrl": "https://blog.github.com/media/changelog/assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/assignment-api.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": []
+  },
+  "sources": [
+    {
+      "name": "GitHub Changelog",
+      "url": "https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/",
+      "type": "official",
+      "title": "Assign code scanning alerts to agentic autofix via REST API"
+    }
+  ],
+  "sourceUrl": "https://blog.github.com/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api",
+  "sourceTitle": "Assign code scanning alerts to agentic autofix via REST API",
+  "trendScore": 131.5,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-16T21:06:12+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 2
+  },
+  "contentFile": "forum/content/2026/12/assign-code-scanning-alerts-to-agentic-autofix-via-rest-api.json"
+}
