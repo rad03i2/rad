@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "6b545578c4c9417e02ca",
+  "slug": "github-cli-expiring-tokens-by-default-for-new-sign-ins",
+  "categorySlug": "web",
+  "urls": {
+    "ar": "/forum/ar/web/github-cli-expiring-tokens-by-default-for-new-sign-ins/",
+    "en": "/forum/en/web/github-cli-expiring-tokens-by-default-for-new-sign-ins/"
+  },
+  "locales": {
+    "ar": {
+      "title": "GitHub CLI تفعّل الرموز منتهية الصلاحية افتراضياً",
+      "description": "أعلنت GitHub عن تفعيل الرموز قصيرة الأجل منتهية الصلاحية افتراضياً لتسجيل الدخول الجديد عبر واجهة سطر الأوامر GitHub CLI بدءاً من الإصدار 2.108.",
+      "deck": "تنتقل أداة GitHub CLI رسمياً نحو تعزيز الأمان من خلال اعتماد رموز وصول OAuth منتهية الصلاحية تلقائياً لعمليات تسجيل الدخول الجديدة عبر المتصفح.",
+      "summaryBullets": [
+        "تفعيل الرموز قصيرة الأجل تلقائياً بدءاً من الإصدار 2.108 عند تسجيل الدخول عبر تدفق جهاز OAuth.",
+        "تقوم أداة GitHub CLI بتحديث الرموز تلقائياً لضمان استمرار جلسة المستخدم مع الحد من مخاطر التسريب.",
+        "إمكانية استخدام الوسيط الجديد لتسجيل الدخول بدون صلاحية أو تعطيل الميزة عبر إعدادات التكوين.",
+        "دعم كامل للرموز على منصات github.com وghe.com وإصدارات Enterprise Server الحديثة."
+      ],
+      "sections": [
+        {
+          "heading": "تحديث أمني افتراضي في الإصدار 2.108",
+          "paragraphs": [
+            {
+              "text": "بدءاً من الإصدار 2.108، أعلنت منصة التطوير الشهيرة عن تغيير مهم في طريقة التعامل مع جلسات المصادقة عبر سطر الأوامر. فعند قيام المستخدمين بتسجيل الدخول باستخدام الأمر المخصص في المتصفح عبر تدفق جهاز OAuth، ستقوم أداة سطر الأوامر تلقائياً بطلب رموز وصول OAuth قصيرة الأجل كخيار افتراضي بدلاً من الرموز التقليدية طويلة الأجل. ويأتي هذا التوجه استكمالاً للخطوات التي أتاحت للمطورين اختيارياً تفعيل هذه الرموز منذ شهر أكتوبر الماضي. ويمكن الرجوع إلى GitHub Changelog للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "GitHub Changelog",
+                  "url": "https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/"
+                }
+              ]
+            },
+            {
+              "text": "تهدف هذه الخطوة إلى تقليص النافذة الزمنية التي يمكن خلالها استغلال أي رمز وصول مسرب، بينما تتولى أداة سطر الأوامر تحديث هذه الرموز في الخلفية عند الحاجة لضمان بقاء المستخدم مسجلاً للدخول بسلاسة ودون انقطاع في سير العمل اليومي. ويمكن الرجوع إلى Back to changelog للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "Back to changelog",
+                  "url": "https://blog.github.com/changelog/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "توصيات ترقية بيانات الاعتماد الحالية",
+          "paragraphs": [
+            {
+              "text": "أوضحت المنصة أن بيانات الاعتماد الحالية للمستخدمين لن تتغير تلقائياً، ولذلك توصي بشدة بتنفيذ عملية تسجيل خروج كاملة ثم إعادة تسجيل الدخول مرة واحدة للاستفادة من النظام الأمني الجديد والانتقال إلى الرموز منتهية الصلاحية. كما أشارت إلى أن استخدام وسيط التحديد السابق لم يعد مطلوباً في العمليات العادية.",
+              "links": []
+            },
+            {
+              "text": "أما بالنسبة للمطورين الذين يعتمدون على بروتوكول Git عبر بروتوكول HTTPS، فيُنصح بتهيئة أداة سطر الأوامر لتلعب دور مساعد بيانات الاعتماد لكي تتمكن من إدارة وتحديث الرموز الخاصة بـ Git بكفاءة عالية، مع تفضيل الإصدارات الحديثة من النظام لتجنب تخزين الرموز المؤقتة في مساعدات التخزين المحلية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "التعامل مع النصوص البرمجية والملحقات",
+          "paragraphs": [
+            {
+              "text": "فيما يخص النصوص البرمجية أو الإضافات التي تستهلك رمز الوصول الخاص بسطر الأوامر، تؤكد التوجيهات الفنية على ضرورة جلب الرمز عند الحاجة الماسة إليه عبر الأمر المخصص بدلاً من حفظه أو التخزين المؤقت له. يعود السبب في ذلك إلى أن أداة سطر الأوامر تستطيع إدارة وتحديث الرموز التي تقع تحت سيطرتها، لكنها تعجز عن تحديث أي نسخة قد قام السكريبت الخارجي بحفظها مسبقاً.",
+              "links": []
+            },
+            {
+              "text": "تسري هذه السياسة الجديدة حصرياً على عمليات تسجيل الدخول عبر OAuth الجديدة، بينما تظل الرموز التي يوفرها المستخدمون يدوياً بمعزل عن هذا التغيير الافتراضي.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "خيارات الاستثناء وإتاحة الخدمة",
+          "paragraphs": [
+            {
+              "text": "بالنسبة لبيئات العمل التي تتطلب رموزاً لا تنتهي صلاحيتها لأسباب تقنية بحتة، توفر المنصة خياراً صريحاً لتجاوز السلوك الافتراضي عبر إضافات سطر الأوامر أو عبر ضبط متغير التكوين الخاص بالاعتماد ليصبح في وضع التعطيل. في المقابل، أصبح الوسيط القديم لتسجيل الدخول بالرموز منتهية الصلاحية في حالة إهمال رسمي.",
+              "links": []
+            },
+            {
+              "text": "تتوفر هذه الميزة الأمنية الجديدة بشكل أساسي على النطاق العام للمنصة، فضلاً عن بيئات المؤسسات والخوادم الداعمة للإصدارات المتوافقة وما فوقها. وفي حال استخدام إصدارات أقدم من خوادم المؤسسات، فإن أداة سطر الأوامر ستعود تلقائياً لاستخدام الرموز غير منتهية الصلاحية كآلية بديلة.",
+              "links": []
+            },
+            {
+              "text": "للتعامل مع أية مشكلات تقنية قد تطرأ أو لتقديم الملاحظات والآراء حول هذا التحديث، خصصت المنصة مساحة نقاش ومتابعة ضمن المستودع التقني الرسمي للمشروع.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "GitHub CLI",
+        "OAuth",
+        "أمن المعلومات",
+        "تطوير البرمجيات",
+        "أداة سطر الأوامر"
+      ],
+      "entities": [
+        "GitHub",
+        "GitHub CLI",
+        "OAuth",
+        "Git"
+      ],
+      "category": "الويب",
+      "dateLabel": "17 ديسمبر 2026",
+      "modifiedLabel": "17 ديسمبر 2026",
+      "readMinutes": 3,
+      "wordCount": 524
+    },
+    "en": {
+      "title": "GitHub CLI Now Uses Expiring Tokens by Default for New Sign-Ins",
+      "description": "Starting with GitHub CLI 2.108, browser-based OAuth device flow sign-ins will request short-lived OAuth access tokens by default to enhance security.",
+      "deck": "Beginning with version 2.108, the GitHub CLI will request short-lived OAuth access tokens by default when users sign in through the OAuth device flow in their browser.",
+      "summaryBullets": [
+        "GitHub CLI 2.108 introduces expiring OAuth access tokens by default for new browser sign-ins.",
+        "The tool automatically refreshes tokens when needed to maintain active sessions safely.",
+        "Existing credentials are unaffected; users are recommended to log out and log back in.",
+        "Non-expiring tokens remain available via configuration flags if strictly required."
+      ],
+      "sections": [
+        {
+          "heading": "Default Shift to Short-Lived Tokens",
+          "paragraphs": [
+            {
+              "text": "Starting with GitHub CLI 2.108, whenever developers sign in using gh auth login through the OAuth device flow in their browser, the GitHub CLI will request short-lived OAuth access tokens by default. This transition follows an earlier introduction allowing developers to opt in to expiring tokens, as detailed in the GitHub Changelog.",
+              "links": [
+                {
+                  "text": "GitHub Changelog",
+                  "url": "https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/"
+                }
+              ]
+            },
+            {
+              "text": "The primary goal of this update is to limit the potential duration that a leaked access token can remain active. Because the GitHub CLI automatically refreshes these tokens when necessary, developers can stay signed in seamlessly without sacrificing security best practices.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Transitioning Existing Credentials",
+          "paragraphs": [
+            {
+              "text": "Existing user credentials will not change automatically upon updating. To switch over to the new expiring tokens, users are strongly recommended to sign out using gh auth logout and then sign back in using gh auth login. The previously required --expiring flag is no longer necessary for this process.",
+              "links": []
+            },
+            {
+              "text": "For developers who require a non-expiring token for specific legacy workflows, alternative methods remain available. You can use gh auth login --no-expiring or configure expiring_credentials to disabled inside your GitHub CLI configuration files. Note that the --expiring flag of gh auth login is now deprecated.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Git and Script Integration",
+          "paragraphs": [
+            {
+              "text": "Developers using Git over HTTPS should execute gh auth setup-git to properly configure the GitHub CLI as a credential helper. This configuration allows the CLI to refresh tokens seamlessly for Git operations. Using Git 2.46 or later is recommended so that the GitHub CLI can instruct credential caching helpers not to store expiring tokens. Further instructions can be found in the documentation on using expiring tokens with Git.",
+              "links": [
+                {
+                  "text": "using expiring tokens with Git",
+                  "url": "https://docs.github.com/github-cli/github-cli/authenticating-with-github-cli#using-expiring-tokens-with-git"
+                }
+              ]
+            },
+            {
+              "text": "Furthermore, if a script or extension relies on your CLI access token, it should retrieve the value dynamically with gh auth token when needed rather than caching it. While the GitHub CLI manages and refreshes its own tokens, it cannot automatically update copies that scripts have already saved elsewhere.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Platform Compatibility and Feedback",
+          "paragraphs": [
+            {
+              "text": "The new default setting for expiring tokens is fully supported across github.com, ghe.com, and GitHub Enterprise Server version 3.23 and later. When connecting to earlier versions of GitHub Enterprise Server, the GitHub CLI gracefully falls back to issuing a non-expiring token.",
+              "links": []
+            },
+            {
+              "text": "It is important to note that this new default applies exclusively to new OAuth sign-ins, meaning tokens supplied manually by users are unaffected. Developers experiencing issues or wishing to provide feedback can reference the pinned expiring tokens issue in the cli/cli repository for troubleshooting assistance.",
+              "links": [
+                {
+                  "text": "pinned expiring tokens issue in the cli/cli repository",
+                  "url": "https://gh.io/cli-expiring-tokens"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "GitHub CLI",
+        "OAuth",
+        "Security",
+        "Developer Tools",
+        "Authentication"
+      ],
+      "entities": [
+        "GitHub",
+        "Git"
+      ],
+      "category": "Web",
+      "dateLabel": "December 17, 2026",
+      "modifiedLabel": "December 17, 2026",
+      "readMinutes": 3,
+      "wordCount": 483
+    }
+  },
+  "datePublished": "2026-12-17T01:29:53.752733+03:00",
+  "dateModified": "2026-12-17T01:29:53.752733+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/github-cli-expiring-tokens-by-default-for-new-sign-ins/hero.webp",
+    "card": "/forum/assets/posts/2026/12/github-cli-expiring-tokens-by-default-for-new-sign-ins/card.webp",
+    "social": "/forum/assets/posts/2026/12/github-cli-expiring-tokens-by-default-for-new-sign-ins/social.jpg",
+    "alt": {
+      "ar": "GitHub CLI تفعّل الرموز منتهية الصلاحية افتراضياً",
+      "en": "GitHub CLI Now Uses Expiring Tokens by Default for New Sign-Ins"
+    },
+    "credit": "GitHub Changelog",
+    "sourceUrl": "https://blog.github.com/media/changelog/github-cli-expiring-tokens-by-default-for-new-logins-ga/social.jpg",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": []
+  },
+  "sources": [
+    {
+      "name": "GitHub Changelog",
+      "url": "https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/",
+      "type": "official",
+      "title": "GitHub CLI: Expiring tokens by default for new sign-ins"
+    }
+  ],
+  "sourceUrl": "https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga",
+  "sourceTitle": "GitHub CLI: Expiring tokens by default for new sign-ins",
+  "trendScore": 130.8,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-16T22:29:54+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 2
+  },
+  "contentFile": "forum/content/2026/12/github-cli-expiring-tokens-by-default-for-new-sign-ins.json"
+}
