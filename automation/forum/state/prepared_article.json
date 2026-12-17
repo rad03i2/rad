@@ -1,5 +1,396 @@
 {
-  "status": "empty",
-  "cleared_at": "2026-12-17T23:18:39+00:00",
-  "last_published_story_id": "669172bab176eec0eae9"
+  "status": "ready",
+  "content_format_version": 3,
+  "prepared_at": "2026-12-17T23:32:29+00:00",
+  "target_publish_at": "2026-12-18T02:38:37.586453+03:00",
+  "story": {
+    "title": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer",
+    "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer",
+    "domain": "aws.amazon.com",
+    "summary": "Amazon SageMaker AI optimizer is a new agentic experience in Amazon SageMaker AI. You describe your task and quality bar, and an AI agent proposes a plan, tests off-the-shelf models, and runs experiments from prompt optimization to fine-tuning. This post walks through its fine-tuning, leaderboard, and model hosting features on an intent classification use case.",
+    "published_at": "2026-12-17T16:02:12+00:00",
+    "discovered_at": "2026-12-17T19:51:12+00:00",
+    "source": {
+      "name": "AWS Machine Learning Blog",
+      "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "type": "official",
+      "trust": 1.0,
+      "priority": 27,
+      "defaultCategory": "ai"
+    },
+    "category": "ai",
+    "category_label": "الذكاء الاصطناعي",
+    "score": 72,
+    "verification": {
+      "confidence": 1.0,
+      "reason": "official_source",
+      "official": true,
+      "single_source_trusted": true,
+      "publish_eligible": true,
+      "corroborating_sources": []
+    },
+    "status": "incoming",
+    "id": "0c990036e4da0f262e58",
+    "trend": {
+      "score": 126.09,
+      "age_hours": 7.49,
+      "corroboration_count": 0,
+      "entity_momentum": 18,
+      "category_boost": 10
+    }
+  },
+  "source_pack": [
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+      "name": "AWS Machine Learning Blog",
+      "domain": null,
+      "kind": "official",
+      "type": "official",
+      "feed_title": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer",
+      "title": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer | Artificial Intelligence",
+      "ok": true
+    }
+  ],
+  "editions": {
+    "ar": {
+      "title": "أمازون تطلق ميزة SageMaker AI optimizer لتخصيص ونشر النماذج",
+      "description": "أعلنت أمازون عن ميزة جديدة تعتمد على الوكلاء الذكيين في SageMaker AI لتسهيل تخصيص النماذج، وتقييمها، وتحسينها حتى النشر النهائي.",
+      "deck": "أداة جديدة من أمازون تتيح للمهندسين وصف المهام ومستويات الجودة، ليتولى الوكيل الذكي اقتراح الخطط، واختبار النماذج الجاهزة، وإدارة التجارب بالكامل.",
+      "summary_bullets": [
+        "ميزة توجيهية عبر وكيل ذكي داخل أمازون ساغيميكر لتسهيل تخصيص النماذج.",
+        "إمكانية اختبار نماذج جاهزة من أمازون بيدروك وساغيميكر جامبستارت.",
+        "مسار متكامل يشمل اقتراح خطط العمل، تحسين النصوص التوجيهية، والضبط الدقيق.",
+        "لوحة صدارة لتتبع أداء النماذج ونشر الأفضل منها على نقاط نهاية مدارة."
+      ],
+      "sections": [
+        {
+          "heading": "مفهوم جديد لتخصيص النماذج عبر الوكلاء الذكيين",
+          "paragraphs": [
+            {
+              "text": "تعتبر عملية تخصيص نماذج اللغة الكبيرة والأساسية للمجالات والمهام المحددة خطوة أساسية لرفع الأداء وتحسين كفاءة التكاليف. ومع ذلك، فإن اختيار التقنيات الملائمة للضبط الدقيق، وتصميم مقاييس التقييم، وتحديد متطلبات الاستضافة يتطلب خبرة متخصصة ومعرفة عميقة بمجال التعلم الآلي. ولهذا الغرض، أطلقت منصة أمازون ميزة متطورة تُعرف باسم Amazon SageMaker AI optimizer لتوجيه المهندسين وعلماء البيانات عبر تجربة تفاعلية تعتمد على الوكلاء الذكيين. ويمكن الرجوع إلى AWS Machine Learning Blog للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "Amazon SageMaker AI optimizer",
+                  "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html"
+                },
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/"
+                }
+              ]
+            },
+            {
+              "text": "تعتمد الفكرة الأساسية على قيام المستخدم بوصف المهمة المطلوبة ومستوى الجودة المستهدف، ليقوم الوكيل الذكي بعد ذلك بابتكار خطة عمل متكاملة. تشمل هذه الخطة اختبار النماذج الجاهزة المتوفرة، وإجراء تجارب متعددة تبدأ من تحسين النصوص التوجيهية وحتى الوصول إلى مراحل الضبط الدقيق. يمنح النظام للمستخدم سيطرة كاملة، حيث يتطلب الأمر الموافقة على كل خطوة قد تؤدي إلى إنشاء موارد جديدة أو تحمل تكاليف مادية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "خيارات واسعة للوصول إلى الأداة وتكامل مرن",
+          "paragraphs": [
+            {
+              "text": "تتوفر هذه التجربة الجديدة عبر عدة قنوات تناسب تفضيلات المطورين؛ حيث يمكن الوصول إليها داخل بيئة العمل المتكاملة من خلال اختيار خيار التحسين من قسم التطبيقات في أمازون ساغيميكر، أو عبر حزمة تطوير البرمجيات بلغة بايثون المخصصة للخدمة. كما تتوفر أيضاً من خلال مهارات الوكلاء ضمن وكلاء التبرمج مثل كلود أو كودكس، مما يتيح للمطورين دمج القدرات الذكية بسلاسة ضمن مسارات عملهم المعتادة وتسهيل التفاعل مع البيانات والتقنيات.",
+              "links": []
+            },
+            {
+              "text": "تتضمن قدرات النظام جوانب متقدمة لتنظيم المشاريع وإنشاء مستودعات جيت خاصة بكل حالة استخدام، مما يساعد في حفظ الملفات النصية والسكريبتات والملاحظات الناتجة عن التجارب. وعند مواجهة أي عقبات خلال أي مرحلة من المراحل، يتيح النظام للوحدة الذكية وللمستخدم الرجوع خطوة للوراء وتعديل القرارات السابقة قبل استكمال المسار نحو النشر النهائي للنموذج.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "خطوات العمل: من تحديد الأهداف إلى إنشاء خط الأساس",
+          "paragraphs": [
+            {
+              "text": "يبدأ سير العمل بمحادثة تفاعلية يوضح فيها المستخدم متطلباته، ليقوم الوكيل بطرح أسئلة توضيحية ومن ثم توليد خطة عمل مفصلة خطوة بخطوة وإنشاء مشروع خاص يجمع البيانات والتجارب. يقترح الوكيل مقاييس للتقييم والعتبات اللازمة بناءً على طبيعة الاستخدام، ويمكن للمستخدم تعديلها قبل الاعتماد. بعد ذلك، يقوم الوكيل بتحليل مجموعة البيانات المدخلة أو توليد بيانات اصطناعية عند الحاجة لتغطية المتطلبات.",
+              "links": []
+            },
+            {
+              "text": "ولإنشاء خط أساس موثوق للأداء، يقترح الوكيل نماذج جاهزة للاستخدام تتوفر عبر منصة أمازون بيدروك أو عبر كتالوج ساغيميكر جامبستارت. يتم تقييم كل نموذج مقارنة ببيانات التحقق ومقارنة النتائج بمقاييس النجاح المحددة مسبقاً. وإذا استوفى أحد النماذج المعايير المطلوبة، يمكن تجاوز مرحلة الضبط الدقيق والانتقال مباشرة إلى نشر النموذج ومراقبته في بيئة الإنتاج.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تحسين النصوص التوجيهية والضبط الدقيق للنماذج",
+          "paragraphs": [
+            {
+              "text": "في حال لم يتمكن أي نموذج من تجاوز المعايير المطلوبة خلال مرحلة خط الأساس، ينتقل الوكيل إلى اقتراح تنفيذ مهام تحسين النصوص التوجيهية. يعتمد هذا النهج على توليد إصدارات جديدة ومطورة من التوجيه الأصلي، مستنداً إلى نتائج النماذج السابقة وتحديداً الحالات التي أخفق فيها النموذج في تحقيق النتائج المرجوة. يتم بعد ذلك تقييم هذه النماذج المحسنة بالطريقة نفسها وعرض نتائجها على لوحة الصدارة الخاصة بالمشروع.",
+              "links": []
+            },
+            {
+              "text": "وإذا تبين أن تحسين النصوص وحدها لا يحقق التحسن الكافي في الأداء، يقوص الوكيل عميقاً ليقترح تقنيات متقدمة للضبط الدقيق ويقوم بتشغيل التجارب التي يختارها المستخدم. تخضع النماذج الناتجة للضبط الدقيق لمعايير التقييم ذاتها ويتم إضافتها تلقائياً إلى لوحة الصدارة الشاملة، مما يتيح للمهندسين تتبع أداء النماذج المختلفة ومقارنتها بموضوعية تامة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تطبيقات عملية ونشر النماذج عبر لوحة الصدارة",
+          "paragraphs": [
+            {
+              "text": "لتوضيح كيفية عمل هذه التقنية، يمكن النظر في حالات استخدام عملية مثل تصنيف نية العملاء في مراكز الاتصال، حيث تُستخدم مجموعات بيانات عامة مثل مجموعة بيانات البنوك لتصنيف الاستفسارات الواردة إلى فئات دقيقة متعددة. تساعد هذه النماذج فرق الدعم الفني في توجيه شكاوى وأسئلة العملاء نحو الفريق المختص بكفاءة وسرعة عالية، مما يرفع من جودة الخدمة المقدمة ويقلل من زمن الاستجابة بشكل ملحوظ.",
+              "links": []
+            },
+            {
+              "text": "في ختام دورة العمل، يعتمد الوكيل على لوحة الصدارة لتحديد النماذج ذات التصنيف الأعلى والتحقق من استيفائها لكافة معايير النجاح المحددة في بداية المشروع. بناءً على ذلك، يتمكن المهندسون من اختيار النموذج الأفضل ونشره مباشرة إلى نقطة نهاية مدارة، مع تفعيل أدوات المراقبة المدمجة لضمان استقرار الأداء وجودة مخرجات نماذج الذكاء الاصطناعي التوليدي في البيئات الحية.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "أمازون",
+        "تعلم الآلة",
+        "نماذج اللغة الكبيرة",
+        "الحوسبة السحابية"
+      ],
+      "entities": [
+        "Amazon",
+        "Amazon SageMaker AI",
+        "Amazon Bedrock",
+        "Amazon SageMaker JumpStart"
+      ],
+      "article_type": "news",
+      "confidence_note": "تمت صياغة الخبر بناءً على المدونة التقنية الرسمية لأمازون مع الالتزام التام بالروابط والمصادر المتاحة."
+    },
+    "en": {
+      "title": "Amazon Introduces SageMaker AI Optimizer for Models",
+      "description": "Amazon SageMaker AI introduces an agentic optimizer experience to help machine learning engineers test, fine-tune, and deploy foundation models.",
+      "deck": "Amazon SageMaker AI has rolled out a new agentic experience called the Amazon SageMaker AI optimizer, designed to help machine learning engineers and data scientists streamline model customization, evaluation, and hosting.",
+      "summary_bullets": [
+        "Amazon SageMaker AI optimizer is a new agentic experience that proposes plans, tests off-the-shelf models, and runs optimization experiments based on user-described tasks.",
+        "The tool supports testing foundation models available through Amazon Bedrock and Amazon SageMaker JumpStart.",
+        "Engineers can use the experience via Amazon SageMaker Studio, the SageMaker Python SDK, or coding agents using SageMaker Agent Skills.",
+        "The agent workflow covers dataset preparation, custom evaluation metrics, prompt optimization, fine-tuning, leaderboards, and model hosting."
+      ],
+      "sections": [
+        {
+          "heading": "An Agentic Approach to Machine Learning Customization",
+          "paragraphs": [
+            {
+              "text": "Customizing large language models and foundation models for specific domains or distinct tasks can significantly increase performance and cost-efficiency. However, the process of choosing correct fine-tuning techniques, designing evaluation metrics, creating clean golden datasets, and determining proper hosting requirements traditionally demands specialized knowledge and experience. To address these hurdles, Amazon SageMaker AI now offers the [Amazon SageMaker AI optimizer](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html), providing an agent-guided experience for machine learning engineers and data scientists.",
+              "links": [
+                {
+                  "text": "Amazon SageMaker AI optimizer",
+                  "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-ai-optimizer.html"
+                }
+              ]
+            },
+            {
+              "text": "Through this new experience, users can describe their target task and quality bar, allowing an AI agent to propose a step-by-step plan. The agent tests off-the-shelf models from [Amazon Bedrock](https://aws.amazon.com/bedrock/) and [Amazon SageMaker JumpStart](https://aws.amazon.com/sagemaker/ai/jumpstart/), while trying various experiments ranging from prompt optimization to full fine-tuning. Crucially, human operators maintain control by approving each step that creates cloud resources or incurs financial costs.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Workflow and Capabilities within SageMaker Studio",
+          "paragraphs": [
+            {
+              "text": "The agentic experience is accessible across several development interfaces. Practitioners can engage the tool directly within [Amazon SageMaker Studio](https://aws.amazon.com/sagemaker/ai/studio/) by choosing Optimize from Applications, utilize the [SageMaker Python SDK](https://sagemaker.readthedocs.io/en/stable/), or integrate the workflow via [Skills for agents](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-skills-for-agents.html) in coding environments like Claude or Codex.",
+              "links": [
+                {
+                  "text": "Amazon SageMaker Studio",
+                  "url": "https://aws.amazon.com/sagemaker/ai/studio/"
+                },
+                {
+                  "text": "SageMaker Python SDK",
+                  "url": "https://sagemaker.readthedocs.io/en/stable/"
+                },
+                {
+                  "text": "Skills for agents",
+                  "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-skills-for-agents.html"
+                }
+              ]
+            },
+            {
+              "text": "When beginning a project, users converse with the AI agent by detailing their target use case. After clarifying questions, the agent creates a dedicated project environment grouping datasets and experiments. This project features a leaderboard to track evaluated models along with an underlying Git repository storing generated Markdown plans, notebooks, and execution scripts.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Establishing Baselines and Prompt Optimization",
+          "paragraphs": [
+            {
+              "text": "Once an evaluation plan is established, the agent suggests suitable evaluation metrics and thresholds for review. Developers can provide custom scoring functions, LLM judges, or benchmark evaluators. Following metric agreement, the agent analyzes existing datasets or can generate synthetic data if none are provided.",
+              "links": []
+            },
+            {
+              "text": "To establish an initial baseline, the agent tests pre-trained models sourced from [Amazon Bedrock](https://aws.amazon.com/bedrock/) against the validation criteria. If an off-the-shelf model immediately satisfies the predefined success thresholds, users can bypass fine-tuning altogether and proceed directly to endpoint deployment and monitoring. Should the baseline models fall short, the agent advises executing prompt optimization jobs or moving on to specialized fine-tuning techniques.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Demonstrating Intent Classification Use Cases",
+          "paragraphs": [
+            {
+              "text": "To illustrate the capabilities of the platform, the workflow can be applied to customer intent classification tasks, such as routing contact center questions and complaints. Public benchmarks like the [Banking77](https://huggingface.co/datasets/PolyAI/banking77) dataset can serve as training or testing data, featuring customer queries categorized into numerous fine-grained intent labels.",
+              "links": []
+            },
+            {
+              "text": "During such tasks, the agent tracks model scores on a central leaderboard. When fine-tuning and evaluation cycles conclude, the agent identifies the top-performing models that meet or exceed the initial success criteria, allowing engineers to deploy the preferred model to a managed endpoint with monitoring capabilities enabled.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Availability and Access Requirements",
+          "paragraphs": [
+            {
+              "text": "Utilizing the Amazon SageMaker AI optimizer requires an active AWS account equipped with an Amazon SageMaker AI domain. At launch, the optimizer experience is available in specific AWS Regions, including US East (N. Virginia) and US West (Oregon). Teams looking to build end-to-end workflows or review specific user role permission requirements can consult the official documentation on the [AWS Machine Learning Blog](https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/).",
+              "links": [
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Amazon SageMaker AI",
+        "Machine Learning",
+        "Artificial Intelligence",
+        "Fine-tuning",
+        "Cloud Computing",
+        "AWS"
+      ],
+      "entities": [
+        "Amazon Web Services",
+        "Amazon SageMaker AI",
+        "Amazon Bedrock",
+        "Amazon SageMaker JumpStart"
+      ],
+      "article_type": "news",
+      "confidence_note": "The article is strictly based on the provided source material from the AWS Machine Learning Blog without introducing external assumptions."
+    }
+  },
+  "selected_attempts": [
+    {
+      "attempt": 1,
+      "status": "quality_rejected",
+      "errors": [
+        "ar:article_too_short"
+      ],
+      "word_count_ar": 408,
+      "word_count_en": 757
+    },
+    {
+      "attempt": 2,
+      "status": "passed",
+      "errors": [],
+      "word_count_ar": 706,
+      "word_count_en": 621
+    }
+  ],
+  "candidate_reports": [
+    {
+      "rank": 1,
+      "story_id": "0c990036e4da0f262e58",
+      "title": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer",
+      "status": "passed",
+      "errors": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "quality_rejected",
+          "errors": [
+            "ar:article_too_short"
+          ],
+          "word_count_ar": 408,
+          "word_count_en": 757
+        },
+        {
+          "attempt": 2,
+          "status": "passed",
+          "errors": [],
+          "word_count_ar": 706,
+          "word_count_en": 621
+        }
+      ]
+    }
+  ],
+  "slug": "from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai/hero.webp",
+    "card": "/forum/assets/posts/2026/12/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai/card.webp",
+    "social": "/forum/assets/posts/2026/12/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai/social.jpg",
+    "alt": {
+      "ar": "أمازون تطلق ميزة SageMaker AI optimizer لتخصيص ونشر النماذج",
+      "en": "Amazon Introduces SageMaker AI Optimizer for Models"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22437-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai/inline-01.webp",
+        "width": 1221,
+        "height": 1050,
+        "alt": {
+          "ar": "أمازون تطلق ميزة SageMaker AI optimizer لتخصيص ونشر النماذج",
+          "en": "Diagram of the seven-step SageMaker AI optimizer workflow, from describing the use case to deploying the best model"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22437-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai/inline-02.webp",
+        "width": 1400,
+        "height": 366,
+        "alt": {
+          "ar": "أمازون تطلق ميزة SageMaker AI optimizer لتخصيص ونشر النماذج",
+          "en": "The SageMaker AI optimizer dataset import screen with an Amazon S3 location entered"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22437-2.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai/inline-03.webp",
+        "width": 1027,
+        "height": 393,
+        "alt": {
+          "ar": "أمازون تطلق ميزة SageMaker AI optimizer لتخصيص ونشر النماذج",
+          "en": "Leaderboard showing baseline evaluation scores for four SageMaker JumpStart models"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22437-3.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai/inline-04.webp",
+        "width": 1077,
+        "height": 380,
+        "alt": {
+          "ar": "أمازون تطلق ميزة SageMaker AI optimizer لتخصيص ونشر النماذج",
+          "en": "Prompt optimization results showing practice-set and test-set accuracy before and after"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22437-5.png"
+      }
+    ]
+  }
 }
