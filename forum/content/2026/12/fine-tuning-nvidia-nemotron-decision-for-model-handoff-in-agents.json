@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "2a314de7e8671607f3d5",
+  "slug": "fine-tuning-nvidia-nemotron-decision-for-model-handoff-in-agents",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/fine-tuning-nvidia-nemotron-decision-for-model-handoff-in-agents/",
+    "en": "/forum/en/ai/fine-tuning-nvidia-nemotron-decision-for-model-handoff-in-agents/"
+  },
+  "locales": {
+    "ar": {
+      "title": "NVIDIA تخفض تكاليف الوكلاء البرمجيين 44% عبر Nemotron 3.5",
+      "description": "كشفت NVIDIA عن تقنية Fine-Tuning لنموذج Nemotron 3.5 Decision لتحديد توقيت التسليم الأمثل بين النماذج، مما خفض الإنفاق على API بنسبة 44.2% مع الحفاظ على دقة حل المهام البرمجية.",
+      "deck": "اعتمدت NVIDIA على نموذج Nemotron 3.5 Decision لتحسين كفاءة الوكلاء البرمجيين، مما أدى إلى خفض كبير في التكاليف دون المساس بجودة الأداء.",
+      "summaryBullets": [
+        "تحسين أداء Nemotron 3.5 Decision لتقليل تكاليف API بنسبة 44.2% في Terminal-Bench 2.1.",
+        "استخدام نموذج كبير كمعلم لتحديد نقاط التسليم المثالية بين النماذج.",
+        "تدريب النموذج على 52,260 مثالاً باستخدام تقنية LoRA لتحسين دقة اتخاذ القرار.",
+        "تأخير التسليم إلى النماذج الأقل كفاءة لضمان حل عدم اليقين التقني أولاً."
+      ],
+      "sections": [
+        {
+          "heading": "تقليل التكاليف مع الحفاظ على الدقة",
+          "paragraphs": [
+            {
+              "text": "أعلنت NVIDIA عن نتائج دقيقة لتدريب نموذج Nemotron 3.5 Decision على التنبؤ بموعد تسليم المهام البرمجية من نموذج قوي إلى نموذج أكثر كفاءة. أظهرت الاختبارات على منصة Terminal-Bench 2.1 انخفاضاً في إنفاق API بنسبة 44.2% مع معدل حل مشابه، بينما سجلت منصة DeepSWE 1.1 انخفاضاً بنسبة 39.0% مع تراجع طفيف في معدل الحل. في أعلى عتبة اختبار، تولى النموذج الكفء 72.9% من الطلبات البرمجية بتكلفة لا تتجاوز 15.4% من الإنفاق الإجمالي. ويمكن الرجوع إلى Hugging Face Blog للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "NVIDIA",
+                  "url": "https://huggingface.co/nvidia"
+                },
+                {
+                  "text": "Hugging Face Blog",
+                  "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "آلية عمل نظام Switchyard",
+          "paragraphs": [
+            {
+              "text": "يعتمد النظام على نموذج لغة كبير كمعلم لمراجعة المسارات المنجزة وتحديد أول نقطة تسليم مناسبة. يتم تدريب Nemotron 3.5 Decision على التنبؤ بقرار المعلم باستخدام تاريخ المهمة فقط. عند تجاوز درجة الجاهزية للعتبة المحددة، يرسل Switchyard الطلب التالي والسجل الكامل للنموذج الكفء. في مهمة إصلاح Git، حدد النموذج القوي المشكلة، ثم سلّم المهمة للنموذج الكفء لحل تعارض الدمج، مما خفض التكلفة من 0.22 دولار إلى 0.08 دولار لكل تشغيل.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "بناء مجموعة بيانات التدريب",
+          "paragraphs": [
+            {
+              "text": "جمعت NVIDIA 1,727 مساراً برمجياً من 1,338 مهمة SWE-rebench، شملت عمليات ناجحة وفاشلة. حدد المعلم أدنى جولة يمكن فيها للنموذج الأصغر تولي المهمة. تم إنشاء كل مثال تدريب كأن الوكيل واصل العمل مع النموذج القوي، مما ساعد النموذج على التعرف على فرص التسليم المناسبة حتى لو فاته التوقيت الأولي. تم تقسيم مجموعة البيانات النهائية التي تضم 52,260 مثالاً بالتساوي بين قرارات الجاهزية وعدم الجاهزية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "التحسين باستخدام LoRA",
+          "paragraphs": [
+            {
+              "text": "استخدمت NVIDIA تقنية Low-Rank Adaptation (LoRA) على طبقات الانتباه والتغذية الأمامية، مع تجميد الأوزان المسبقة. تم التدريب باستخدام rank 16 و alpha 32 ومعدل تعلم 1 × 10⁻⁵. حسّن التدريب دقة القرار بمقدار 10.9 نقطة مئوية مقارنة بالنموذج الأساسي. انخفضت نسبة توقع النموذج لقرار الجاهزية عندما كان القرار الصحيح عدم الجاهزية من 21.9% إلى 14.4%، مما يعكس تحسناً كبيراً في الموثوقية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "نتائج الاختبارات على Terminal-Bench",
+          "paragraphs": [
+            {
+              "text": "على Terminal-Bench 2.1، رفع التدريب معدل حل Switchyard من 74.16% إلى 78.65%. حل النظام 4 مهام إضافية لكل مسار بتكلفة إضافية قدرها 5.51 دولار. عبر مسارين، حل النموذج المحسن 70 من 89 مهمة، مقارنة بـ 69 للنموذج القوي وحده. انخفض إنفاق API لكل مسار بنسبة 44.2%، من 51.58 دولار إلى 28.79 دولار. تأخر التسليم المتوسط إلى الجولات 10 و 11، مما منح النموذج القوي وقتاً أطول للتحقيق في المهمة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "أداء النظام على DeepSWE",
+          "paragraphs": [
+            {
+              "text": "اختبرت NVIDIA خمس عتبات جاهزية على 113 مهمة من DeepSWE 1.1. عند عتبة 0.9، حل النظام 4 مهام إضافية لكل مسار بتكلفة إضافية 9.28 دولار. حل 66.08% من المهام مقارنة بـ 69.03% للنموذج القوي وحده، مع خفض إنفاق API بنسبة 39.0%. عند عتبة 0.6، تولى النموذج الكفء 83.7% من الطلبات، لكن معدل الحل تطابق مع النموذج الكفء وحده رغم تضاعف التكلفة. أوضحت النتائج أن العتبات المنخفضة قد تؤدي إلى التسليم قبل حل عدم اليقين الكافي.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "NVIDIA",
+        "Nemotron 3.5",
+        "الذكاء الاصطناعي",
+        "الوكلاء البرمجيون",
+        "تحسين النماذج",
+        "تقليل التكاليف",
+        "LoRA"
+      ],
+      "entities": [
+        "NVIDIA",
+        "Nemotron 3.5 Decision",
+        "Switchyard",
+        "Terminal-Bench 2.1",
+        "DeepSWE 1.1",
+        "SWE-rebench"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "18 ديسمبر 2026",
+      "modifiedLabel": "18 ديسمبر 2026",
+      "readMinutes": 3,
+      "wordCount": 514
+    },
+    "en": {
+      "title": "Fine-Tuning Nemotron 3.5 Decision for Model Handoff",
+      "description": "NVIDIA fine-tuned Nemotron 3.5 Decision to optimize model handoffs in coding agents, cutting actor API costs while maintaining solve rates.",
+      "deck": "A fine-tuned version of NVIDIA Nemotron 3.5 Decision helps coding agents determine the ideal time to hand off execution to a more efficient model, significantly reducing API spending.",
+      "summaryBullets": [
+        "NVIDIA fine-tuned Nemotron 3.5 Decision to predict optimal coding agent handoffs.",
+        "Switchyard handoffs cut actor API spend by 44.2% on Terminal-Bench 2.1 and 39.0% on DeepSWE 1.1.",
+        "A larger language model acted as a teacher to review completed trajectories and identify suitable handoff points.",
+        "Fine-tuning improved agreement with teacher labels by 10.9 percentage points on the validation set."
+      ],
+      "sections": [
+        {
+          "heading": "Introduction to Nemotron 3.5 Decision Fine-Tuning",
+          "paragraphs": [
+            {
+              "text": "According to the details published on the Hugging Face Blog, NVIDIA researchers fine-tuned Nemotron 3.5 Decision to predict when a coding agent can successfully hand off execution from a capable model to a different, more efficient model. Further details are available from Hugging Face Blog in the original source material.",
+              "links": [
+                {
+                  "text": "Hugging Face Blog",
+                  "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff"
+                },
+                {
+                  "text": "Hugging Face Blog",
+                  "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff"
+                }
+              ]
+            },
+            {
+              "text": "When utilizing Switchyard routing guided by this fine-tuned decision model, actor API spend dropped significantly across standardized benchmarks while maintaining a comparable solve rate.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Benchmark Results and Cost Reductions",
+          "paragraphs": [
+            {
+              "text": "On Terminal-Bench 2.1, Switchyard handoffs guided by the fine-tuned decision model reduced actor API spend by 44.2% with a similar solve rate. On DeepSWE 1.1, API spending decreased by 39.0% with a solve rate only 2.95 percentage points lower than using the capable model alone.",
+              "links": []
+            },
+            {
+              "text": "At the highest threshold tested on DeepSWE 1.1, the efficient model handled 72.9% of coding requests while accounting for just 15.4% of the total actor API spend. For instance, in a specific git task, switching to the efficient model after resolving main uncertainties successfully restored edits and cut average API cost per run from $0.22 to $0.08, representing a 65% reduction.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Teacher-Guided Dataset Construction",
+          "paragraphs": [
+            {
+              "text": "The training methodology leveraged a larger language model acting as a teacher to review each completed execution trajectory and pinpoint the exact turn where a smaller model could safely take over. The researchers trained Nemotron 3.5 Decision to predict these teacher labels using only the task history available at each specific turn.",
+              "links": []
+            },
+            {
+              "text": "The data collection process gathered 1,727 coding trajectories across 1,338 SWE-rebench tasks from multiple LLMs and agent harnesses. After filtering and processing, the final training dataset comprised 52,260 examples split evenly between READY and NOT_READY classifications.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Training Configuration and Validation Performance",
+          "paragraphs": [
+            {
+              "text": "The team applied low-rank adaptation (LoRA) to the attention and feed-forward layers of Nemotron 3.5 Decision while keeping pretrained weights and the decision head frozen. Training utilized rank 16, alpha 32, zero dropout, a learning rate of 1 × 10⁻⁵, and a global batch size of 32.",
+              "links": []
+            },
+            {
+              "text": "On a validation set of 13,367 decisions, fine-tuning improved overall agreement with the teacher model by 10.9 percentage points. Furthermore, when the teacher designated a turn as NOT_READY, the fine-tuned model incorrectly predicted READY only 14.4% of the time, an improvement over the base model's 21.9% rate.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Switchyard Handoff Policy and Thresholds",
+          "paragraphs": [
+            {
+              "text": "During execution, a capable model initiates the task. After each tool turn, Switchyard supplies Nemotron with the original task, previous tool calls, results, and prior decisions. The readiness score generated by Nemotron acts as a tunable threshold rather than a calibrated probability of correctness.",
+              "links": []
+            },
+            {
+              "text": "When the READY probability exceeds the designated threshold, Switchyard transfers all remaining requests and conversation history to the efficient model in a one-way handoff. Adjusting this threshold allows developers to balance execution speed, accuracy, and overall API expenditure depending on their specific workload requirements.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "NVIDIA",
+        "Nemotron",
+        "Artificial Intelligence",
+        "Coding Agents",
+        "Hugging Face",
+        "Machine Learning",
+        "API Optimization"
+      ],
+      "entities": [
+        "NVIDIA",
+        "Nemotron 3.5 Decision",
+        "Hugging Face",
+        "Switchyard"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 18, 2026",
+      "modifiedLabel": "December 18, 2026",
+      "readMinutes": 3,
+      "wordCount": 560
+    }
+  },
+  "datePublished": "2026-12-18T12:21:29.283032+03:00",
+  "dateModified": "2026-12-18T12:21:29.283032+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/fine-tuning-nvidia-nemotron-decision-for-model-handoff-in-agents/hero.webp",
+    "card": "/forum/assets/posts/2026/12/fine-tuning-nvidia-nemotron-decision-for-model-handoff-in-agents/card.webp",
+    "social": "/forum/assets/posts/2026/12/fine-tuning-nvidia-nemotron-decision-for-model-handoff-in-agents/social.jpg",
+    "alt": {
+      "ar": "NVIDIA تخفض تكاليف الوكلاء البرمجيين 44% عبر Nemotron 3.5",
+      "en": "Fine-Tuning Nemotron 3.5 Decision for Model Handoff"
+    },
+    "credit": "Hugging Face Blog",
+    "sourceUrl": "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/noq1nh9ezP-i4qwnpkt2u.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": []
+  },
+  "sources": [
+    {
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "type": "official",
+      "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents"
+    }
+  ],
+  "sourceUrl": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+  "sourceTitle": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+  "trendScore": 125.92,
+  "verification": {
+    "confidence": 0.98,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-18T09:21:29+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/fine-tuning-nvidia-nemotron-decision-for-model-handoff-in-agents.json"
+}
