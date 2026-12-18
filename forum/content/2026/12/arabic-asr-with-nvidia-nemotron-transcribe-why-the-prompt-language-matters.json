@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "bfb1dfb3f52ab1a91d7f",
+  "slug": "arabic-asr-with-nvidia-nemotron-transcribe-why-the-prompt-language-matters",
+  "categorySlug": "computers",
+  "urls": {
+    "ar": "/forum/ar/computers/arabic-asr-with-nvidia-nemotron-transcribe-why-the-prompt-language-matters/",
+    "en": "/forum/en/computers/arabic-asr-with-nvidia-nemotron-transcribe-why-the-prompt-language-matters/"
+  },
+  "locales": {
+    "ar": {
+      "title": "نفيديا: لغة التعليمات العربية تحسّن دقة نموذج Nemotron 3.5 للنطق",
+      "description": "كشفت تجارب تقنية أن استخدام تعليمات مكتوبة بالعربية يحسّن دقة نموذج Nemotron 3.5 Transcribe في النسخ الآلي، حيث انخفض معدل خطأ الكلمات بنسبة 19.9% مقارنة بالتعليمات الإنجليزية.",
+      "deck": "أظهرت دراسة تقنية جديدة أن اختيار لغة التعليمات (Prompt) يؤثر بشكل مباشر على جودة النسخ الآلي للغة العربية، مما يعيد تعريف معايير تطوير نماذج الذكاء الاصطناعي الصوتية.",
+      "summaryBullets": [
+        "انخفض معدل خطأ الكلمات (WER) بنسبة 19.9% عند استخدام تعليمات عربية بدلاً من الإنجليزية في نموذج Nemotron 3.5.",
+        "أظهرت النتائج أن اللغة المستخدمة في التعليمات والعبارة نفسها كلاهما يساهم في تحسين الدقة.",
+        "تجنب النموذج إنتاج نصوص بأبجديات خاطئة (مثل التاميلية) عند استخدام التعليمات العربية.",
+        "أثبتت التجارب أن تأثير لغة التعليمات يتفاعل مع صياغة المحتوى المطلوب، وليس عاملاً مستقلاً تماماً."
+      ],
+      "sections": [
+        {
+          "heading": "أهمية لغة التعليمات في النسخ الآلي",
+          "paragraphs": [
+            {
+              "text": "طرحت شركة نفيديا سؤالاً تقنياً محورياً حول نماذج النسخ الآلي (ASR): هل يهم لغة كتابة التعليمات إذا كانت النتيجة المطلوبة هي النص العربي؟ كشفت تجارب أجريت على نموذج NVIDIA Nemotron 3.5 Transcribe أن اللغة المستخدمة في كتابة التعليمات (Prompt) تلعب دوراً حاسماً في جودة المخرجات. عند اختبار النموذج على مجموعة بيانات SADA المكونة من 6,189 مقطعاً صوتياً، انخفض معدل خطأ الكلمات (WER) بنسبة 19.9% عندما كُتبت التعليمات باللغة العربية مقارنةً بتلك المكتوبة بالإنجليزية. هذه النتيجة تشير إلى أن النماذج الحديثة لا تتعامل مع الصوت كإشارة بحتة، بل تتأثر بشكل كبير بالسياق اللغوي الذي يقدمه المستخدم في التعليمات.",
+              "links": [
+                {
+                  "text": "NVIDIA Nemotron 3.5 Transcribe",
+                  "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+                },
+                {
+                  "text": "Nemotron 3.5 Transcribe",
+                  "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "آلية عمل النموذج والتفاعل مع الصوت",
+          "paragraphs": [
+            {
+              "text": "يُصنف نموذج Nemotron 3.5 Transcribe كنموذج صوتي يتبع التعليمات بدقة. وفقاً للتقرير التقني، يعتمد النموذج على معالج صوتي (Speech Encoder) يحوّل الموجات الصوتية إلى تمثيلات رياضية (Embeddings)، ثم يستخدم نموذج لغة كبير لتوليد النص بناءً على هذه التمثيلات والتعليمات النصية المقدمة. يمكن للمستخدم طلب نص حرفي، أو نص منظم، أو حتى ترجمة، مما يجعل التعليمات جزءاً لا يتجزأ من إعدادات النسخ. في حالة اللغة العربية، يصبح هذا التفاعل واضحاً بسبب التنوع بين الفصحى والعامية، واختيارات الإملاء، ومعالجة التداخلات اللغوية (Code-switching). أي خطأ في نظام الكتابة يظهر فوراً، بينما تتطلب الفروق الدقيقة أدوات تقييم محددة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "نتائج المقارنة المباشرة على مجموعة SADA",
+          "paragraphs": [
+            {
+              "text": "أجريت مقارنة مطابقة شملت جميع المقاطع الصوتية في مجموعة اختبار SADA، حيث بقيت الإعدادات الصوتية والنموذج ثابتة، وتغيرت فقط لغة التعليمات. أظهرت النتائج تحسناً بمقدار 11.28 نقطة مئوية في معدل خطأ الكلمات عند استخدام التعليمات العربية. كان السبب الرئيسي لهذا التحسن هو تقليل النصوص غير العربية؛ فقد انخفض عدد المقاطع التي أنتجت نصوصاً بأبجديات خاطئة (مثل التاميلية أو اللاتينية) من 2,317 إلى 422 مقطعاً فقط. في مثال واحد، أنتجت التعليمات الإنجليزية نصاً بالكتابة التاميلية، بينما أنتجت التعليمات العربية نصاً مطابقاً للنص المرجعي بعد المعالجة. هذا يؤكد أن النموذج يميل نحو استخدام الأبجدية العربية بشكل صحيح عندما تكون التعليمات نفسها مكتوبة بها.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "هل المشكلة في اللغة أم في الصياغة؟",
+          "paragraphs": [
+            {
+              "text": "للتأكد من أن التحسن ناتج عن اللغة وليس عن الكلمات المستخدمة، أجرى الباحثون تجربة إضافية ترجموا فيها التعليمات الإنجليزية إلى العربية والعكس. أظهرت النتائج وجود تفاعل (Interaction) بين لغة التعليمات ومحتواها؛ فمع محتوى تعليمي معين، أدى التبديل إلى العربية لخفض الخطأ بمقدار 10.47 نقطة، بينما كان الخفض 5.90 نقطة مع محتوى آخر. هذا يعني أن فائدة التعليمات العربية ليست رقماً ثابتاً ينطبق على جميع الحالات، بل تعتمد على الصياغة الدقيقة. كما أظهرت التجارب أن الصياغة الإنجليزية الثانية كانت أدق من الأولى بمقدار 5.38 نقطة، بينما كان الفرق في الصياغة العربية أقل بكثير (0.81 نقطة).",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "التحليل المعماري للنموذج",
+          "paragraphs": [
+            {
+              "text": "ساعد فهم بنية النموذج في تحديد مكان حدوث الفرق. يمر الصوت عبر معالج خبير متوازي (Parallel Expert Encoder) حيث تتعامل فرع واحد مع الخصائص الصوتية وفرع آخر مع تحديد المتحدثين. يتم دمج هذه الإطارات وإدخالها في نموذج اللغة Nemotron 3.5 Lightning. عند فحص 8 مقاطع صوتية، وجد الباحثون أن مخرجات المعالج الصوتي كانت متطابقة تماماً (Bitwise identical) سواء كانت التعليمات بالإنجليزية أو العربية. لكن، بعد أن يعالج نموذج اللغة التسلسل، اختلفت الحالات الخفية (Hidden States) في مواضع الصوت. هذا يوضح أن الانحراف في المخرجات يحدث بعد مرحلة ترميز الصوت، عندما يقرأ نموذج اللغة التعليمات النصية مع التمثيلات الصوتية في تسلسل واحد، مما يؤكد أن السياق النصي يؤثر على تفسير البيانات الصوتية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "أثر النتائج على تطوير النماذج العربية",
+          "paragraphs": [
+            {
+              "text": "توفر هذه النتائج رؤى قيمة لمطوري نماذج النسخ الآلي للغة العربية. تشير البيانات إلى أن تحسين جودة النسخ لا يعتمد فقط على تدريب النموذج على بيانات صوتية عربية، بل أيضاً على كيفية صياغة التعليمات المقدمة له. استخدام تعليمات مكتوبة بالعربية، خاصة تلك التي تطلب النص الحرفي وتحدد استخدام الحروف العربية، يمكن أن يقلل بشكل كبير من الأخطاء الهيكلية مثل استخدام أبجديات خاطئة. كما تؤكد الدراسة على أهمية اختبار كلا العاملين: لغة التعليمات وصياغتها، حيث أن تأثيرهما ليس مستقلاً بل متفاعل. هذا يفتح الباب أمام تحسينات برمجية في واجهات المستخدم لتوجيه النماذج نحو أداء أفضل في التطبيقات العربية.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "نفيديا",
+        "الذكاء الاصطناعي",
+        "النسخ الآلي",
+        "اللغة العربية",
+        "Nemotron",
+        "تقنية الصوت",
+        "معالجة اللغة الطبيعية"
+      ],
+      "entities": [
+        "نفيديا",
+        "NVIDIA Nemotron 3.5 Transcribe",
+        "SADA",
+        "Hugging Face",
+        "Nemotron 3.5 Lightning"
+      ],
+      "category": "الحواسيب",
+      "dateLabel": "18 ديسمبر 2026",
+      "modifiedLabel": "18 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 714
+    },
+    "en": {
+      "title": "Arabic Prompt Language Boosts Nemotron 3.5 Transcribe Performance",
+      "description": "NVIDIA tests show how using Arabic instructions instead of English significantly lowers word error rates in the Nemotron 3.5 Transcribe speech model.",
+      "deck": "Recent evaluations reveal that using Arabic instructions with NVIDIA's speech models significantly reduces word error rates and prevents incorrect script generation during transcription tasks.",
+      "summaryBullets": [
+        "NVIDIA tested the impact of instruction language on Arabic speech recognition using the Nemotron 3.5 Transcribe model.",
+        "Using Arabic prompts on the SADA test set reduced the word error rate by 19.9% overall.",
+        "English prompts occasionally caused the model to incorrectly output text in alternative scripts like Tamil.",
+        "Both the chosen instruction language and the specific wording contributed to the measured performance improvements."
+      ],
+      "sections": [
+        {
+          "heading": "Evaluating Prompt Language in Arabic ASR",
+          "paragraphs": [
+            {
+              "text": "When processing Arabic speech recognition, the choice of instruction language plays a crucial role in output accuracy. According to evaluations conducted on the SADA test set, utilizing an Arabic instruction instead of an English one resulted in a word error rate (WER) that was 19.9% lower. Follow-up experiments conducted by researchers determined that both the specific instruction language and the exact wording contributed directly to these performance gains.",
+              "links": []
+            },
+            {
+              "text": "Further comparisons across multiple datasets featured on the Open Universal Arabic ASR Leaderboard consistently demonstrated lower error rates when prompts were delivered in Arabic. These evaluations highlight the behavior of instruction-following speech architectures when handling complex multilingual or dialect-heavy audio inputs.",
+              "links": [
+                {
+                  "text": "Open Universal Arabic ASR Leaderboard",
+                  "url": "https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Architecture and Instruction Processing",
+          "paragraphs": [
+            {
+              "text": "The underlying architecture of the speech model combines a dedicated speech encoder that transforms audio into embeddings with a language model designed to generate text transcripts from those embeddings and user instructions. Detailed structural insights are outlined within the official technical report released by the development team.",
+              "links": [
+                {
+                  "text": "technical report",
+                  "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Transcribe-Technical-Report.pdf"
+                }
+              ]
+            },
+            {
+              "text": "Within this workflow, user instructions act as an integral part of the overall transcription configuration, directing the system to produce verbatim text, cleaned written forms, or specific output styles. Because spoken Arabic varies significantly between Modern Standard Arabic and various regional dialects, providing clear instructions helps the model maintain proper script formatting.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Investigating Script Errors and Out-of-Language Outputs",
+          "paragraphs": [
+            {
+              "text": "During testing with the SADA dataset, researchers observed distinct anomalies when English prompts were used to request Arabic transcriptions. On certain recordings, English instructions caused the system to erroneously generate text in completely different writing systems, such as Tamil script. Conversely, switching the prompt to Arabic produced transcripts that correctly matched the reference texts after normalization.",
+              "links": []
+            },
+            {
+              "text": "A matched comparison keeping the audio, model weights, and decoding settings constant revealed an impressive WER improvement of 11.28 percentage points when utilizing Arabic instructions. Initial counts showed that predominantly non-Arabic outputs dropped significantly from 2,317 clips down to 422 clips under the Arabic prompt configuration.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Isolating Instruction Language from Wording",
+          "paragraphs": [
+            {
+              "text": "To determine whether the performance gains stemmed purely from the instruction language or the specific wording used, researchers performed a two-by-two cross-comparison by translating English instructions into Arabic and vice versa. The results confirmed an interaction effect, proving that the overall impact of the prompt language depends heavily on the precise phrasing chosen.",
+              "links": []
+            },
+            {
+              "text": "Additional insights into the model's performance capabilities and benchmark results can be further explored via the main repository and documentation hubs hosted online.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "NVIDIA",
+        "Nemotron 3.5 Transcribe",
+        "Arabic ASR",
+        "Speech Recognition",
+        "Artificial Intelligence",
+        "Natural Language Processing",
+        "Machine Learning"
+      ],
+      "entities": [
+        "NVIDIA",
+        "Nemotron 3.5 Transcribe"
+      ],
+      "category": "Computing",
+      "dateLabel": "December 18, 2026",
+      "modifiedLabel": "December 18, 2026",
+      "readMinutes": 3,
+      "wordCount": 494
+    }
+  },
+  "datePublished": "2026-12-18T11:36:46.771326+03:00",
+  "dateModified": "2026-12-18T11:36:46.771326+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/arabic-asr-with-nvidia-nemotron-transcribe-why-the-prompt-language-matters/hero.webp",
+    "card": "/forum/assets/posts/2026/12/arabic-asr-with-nvidia-nemotron-transcribe-why-the-prompt-language-matters/card.webp",
+    "social": "/forum/assets/posts/2026/12/arabic-asr-with-nvidia-nemotron-transcribe-why-the-prompt-language-matters/social.jpg",
+    "alt": {
+      "ar": "نفيديا: لغة التعليمات العربية تحسّن دقة نموذج Nemotron 3.5 للنطق",
+      "en": "Arabic Prompt Language Boosts Nemotron 3.5 Transcribe Performance"
+    },
+    "credit": "Hugging Face Blog",
+    "sourceUrl": "https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/b7s-be0ljn8ThuMAeMc-f.jpeg",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": []
+  },
+  "sources": [
+    {
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+      "type": "official",
+      "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters"
+    }
+  ],
+  "sourceUrl": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+  "sourceTitle": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+  "trendScore": 122.6,
+  "verification": {
+    "confidence": 0.98,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-18T08:36:47+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/arabic-asr-with-nvidia-nemotron-transcribe-why-the-prompt-language-matters.json"
+}
