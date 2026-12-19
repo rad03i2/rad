@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "5c8eda3f0ea97798a808",
+  "slug": "where-to-split-large-models-across-gpu-nodes-part-training",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/where-to-split-large-models-across-gpu-nodes-part-training/",
+    "en": "/forum/en/ai/where-to-split-large-models-across-gpu-nodes-part-training/"
+  },
+  "locales": {
+    "ar": {
+      "title": "أمازون تكشف خرائط توزيع النماذج الضخمة على خوادم GPU لتسريع التدريب",
+      "description": "تشرح أمازون كيف يؤدي التوزيع الخاطئ للنماذج على خوادم GPU إلى خسارة 47% من الأداء، وتقدم خارطة طريق عملية لتحسين البنية التحتية للشبكات.",
+      "deck": "كشفت أمازون ويب سيرفيسز عن أن سوء اختيار توزيع النماذج الضخمة على خوادم GPU قد يكلف المصنّعين نصف إنتاجيتهم، مقدّمةً منهجية جديدة لتحسين البنية التحتية للشبكات.",
+      "summaryBullets": [
+        "أظهرت اختبارات أمازون أن التوزيع الخاطئ للنماذج على خوادم GPU قد يؤدي إلى خسارة تصل إلى 47% من الإنتاجية، بينما قد تصل الخسارة إلى 64% عند فشل الاتصال الشبكي.",
+        "تقترح أمازون منهجية من خمس خطوات لتحسين توزيع النماذج، تشمل التحقق من النقل، قراءة البنية الشبكية، واختيار التوزيع المناسب.",
+        "توصي المنصة بإبقاء توازي التينسور داخل الخادم الواحد، والسماح بتوازي البيانات والخطوط المتوازية (Pipeline) بالعبور بين الخوادم.",
+        "تعتمد المنهجية على خدمات أمازون مثل EKS وHyperPod، مع استخدام EFA لضمان اتصال شبكي فائق السرعة بين الخوادم."
+      ],
+      "sections": [
+        {
+          "heading": "التكلفة الخفية للتوزيع الخاطئ",
+          "paragraphs": [
+            {
+              "text": "أظهرت اختبارات داخلية أجرتها أمازون ويب سيرفيسز أن سوء اختيار توزيع النماذج الضخمة على خوادم GPU قد يؤدي إلى خسارة تصل إلى 47% من الإنتاجية، بينما قد تصل الخسارة إلى 64% عند فشل الاتصال الشبكي. وتوضح الشركة أن هذه الخسائر تحدث عندما ينتظر كل معالج رسومي (GPU) الشبكة، مما يبطئ عملية التدريب بشكل كبير. ويمكن الرجوع إلى AWS Machine Learning Blog للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/"
+                }
+              ]
+            },
+            {
+              "text": "تؤكد أمازون أن تكلفة الشبكة تعتمد على قرارين رئيسيين: كيفية تقسيم النموذج عبر المعالجات الرسومية (التوزيع)، والخوادم التي يعمل عليها المهمة (الموضع). وفي اختباراتهم، كان للتوزيع تأثير كبير على الأداء، بينما كان تأثير الموضع أقل وضوحاً في مرحلة التدريب. ويمكن الرجوع إلى Artificial Intelligence للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "Artificial Intelligence",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "منهجية من خمس خطوات",
+          "paragraphs": [
+            {
+              "text": "تقدم أمازون منهجية من خمس خطوات لتحسين توزيع النماذج على خوادم GPU. وتشمل هذه الخطوات: التحقق من النقل، قراءة البنية الشبكية، اختيار التوزيع، ترتيب الرتب، والجدولة للموضع. وتؤكد الشركة أن خطوتين من هذه الخطوات، وهما التحقق من النقل واختيار التوزيع، تحملان معظم المكاسب في الأداء.",
+              "links": []
+            },
+            {
+              "text": "توصي أمازون باستخدام Amazon EKS أو SageMaker HyperPod لإدارة الخوادم والجدولة. كما تقترح استخدام خوادم p5en.48xlarge مع EFA للحوسبة الرسومية والشبكات، وAmazon FSx for Lustre للتخزين المشترك المدعوم بـAmazon S3.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "التحقق من النقل الشبكي",
+          "paragraphs": [
+            {
+              "text": "تؤكد أمازون أن التحقق من النقل الشبكي هو الخطوة الأولى والأكثر أهمية، لأن الفشل في هذا المجال قد يكون صامتاً. وإذا تعذر على NCCL تحميل إضافة EFA، فإنه يعود إلى اتصال TCP، مما يؤدي إلى انخفاض كبير في الأداء دون أي خطأ ظاهر.",
+              "links": []
+            },
+            {
+              "text": "توصي أمازون بمراقبة عدادات EFA المادية، مثل rdma_read_bytes وrdma_write_bytes، للتأكد من أن الاتصال يعمل بشكل صحيح. كما تقترح استخدام أدوات مثل gpu-efa-test وgpu-cluster-healthcheck للتحقق من صحة الاتصال الشبكي.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "قراءة البنية الشبكية",
+          "paragraphs": [
+            {
+              "text": "تشرح أمازون أن الشبكة تحت الخوادم تتكون من 'هرمية من الطبقات' من عقد الشبكة. وتعود واجهة DescribeInstanceTopology API بعقد الشبكة فوق كل خادم GPU، من الأعلى إلى الأسفل. وتؤكد الشركة أن فهم هذه البنية يساعد في تحديد الخوادم الأقرب إلى بعضها البعض.",
+              "links": []
+            },
+            {
+              "text": "توصي أمازون باستخدام تسميات عقد Amazon EKS أو واجهة DescribeInstanceTopology API لقراءة البنية الشبكية. وتؤكد أن هذه الخطوة تساعد في تحديد الخوادم التي تشترك في نفس عقدة الشبكة، مما يسمح بتوزيع أكثر كفاءة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "اختيار التوزيع المناسب",
+          "paragraphs": [
+            {
+              "text": "توصي أمازون بإبقاء توازي التينسور (TP) داخل الخادم الواحد، لأنه يتطلب اتصالات متكررة في كل طبقة. والسماح بتوازي البيانات (DP) وتوازي الخطوط المتوازية (PP) بالعبور بين الخوادم، لأن هذه الاتصالات أقل تكراراً ويمكن تداخلها مع الحسابات.",
+              "links": []
+            },
+            {
+              "text": "تشرح أمازون أن توازي التينسور يقسم مصفوفات أوزان كل طبقة عبر المعالجات الرسومية، مما يتطلب أربع عمليات all-reduce لكل micro-batch. بينما يعطي توازي البيانات كل مجموعة من المعالجات الرسومية بيانات مختلفة، وتجمع التدرجات مرة واحدة لكل خطوة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الجدولة للموضع",
+          "paragraphs": [
+            {
+              "text": "تؤكد أمازون أن الجدولة للموضع هي الخطوة الأخيرة في المنهجية، وتهدف إلى إبقاء خوادم كل مهمة قريبة من بعضها البعض في الشبكة. وتوضح أن هذه الخطوة كانت لها تأثير ضئيل على التدريب، لكنها ستصبح أكثر أهمية في مرحلة الاستدلال.",
+              "links": []
+            },
+            {
+              "text": "توصي أمازون باستخدام المجدول (Scheduler) لإبقاء خوادم كل مهمة قريبة من بعضها البعض. وتؤكد أن هذه الخطوة تساعد في تقليل زمن انتقال البيانات بين الخوادم، مما يؤدي إلى تحسين الأداء العام.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "تدريب النماذج",
+        "GPU",
+        "شبكات عالية الأداء",
+        "أمازون ويب سيرفيسز",
+        "بنية تحتية سحابية",
+        "تحسين الأداء"
+      ],
+      "entities": [
+        "أمازون ويب سيرفيسز",
+        "Amazon EKS",
+        "SageMaker HyperPod",
+        "EFA",
+        "NCCL",
+        "p5en.48xlarge",
+        "NVIDIA H200"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "20 ديسمبر 2026",
+      "modifiedLabel": "20 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 608
+    },
+    "en": {
+      "title": "Optimizing Multi-Node GPU Training Performance on AWS",
+      "description": "Learn how to optimize multi-node deep learning training on AWS by properly handling network topologies, model layouts, and transport layers.",
+      "deck": "A poorly configured multi-node training job can lose nearly half its throughput to network bottlenecks. AWS outlines a placement-aware workflow to address these challenges.",
+      "summaryBullets": [
+        "Multi-node training throughput can drop significantly if models are split incorrectly across GPU nodes.",
+        "A silent fallback from Elastic Fabric Adapter to TCP sockets can reduce training speeds by up to 64 percent.",
+        "AWS outlines a five-step placement-aware workflow for Amazon EKS and SageMaker HyperPod.",
+        "Tensor parallelism should be kept inside individual nodes, while data and pipeline parallelism can cross nodes."
+      ],
+      "sections": [
+        {
+          "heading": "Understanding Multi-Node Training Bottlenecks",
+          "paragraphs": [
+            {
+              "text": "When a machine learning training job spans multiple GPU nodes, a portion of every execution step must wait on the network, causing every GPU to wait alongside it. Internal tests conducted by AWS on two p5en.48xlarge nodes revealed that suboptimal model layout choices cost a model 47 percent of its overall throughput. Furthermore, a silent fallback from the Elastic Fabric Adapter to standard TCP sockets resulted in a severe 64 percent throughput loss. As computing clusters continue to expand, understanding how nodes sit relative to one another within the network topology becomes crucial for maintaining high efficiency.",
+              "links": [
+                {
+                  "text": "Elastic Fabric Adapter",
+                  "url": "https://aws.amazon.com/hpc/efa/"
+                }
+              ]
+            },
+            {
+              "text": "The performance cost of the network relies heavily on two primary control decisions: the model layout, which dictates how the model is split across GPUs, and job placement, which determines the specific physical nodes executing the workflow. On the tested nodes, the chosen layout dictated almost all performance outcomes, while placement played a secondary role during training workloads. To mitigate these issues, engineers can build a placement-aware workflow when executing multi-node training tasks on environments managed by Amazon Elastic Kubernetes Service or Amazon SageMaker HyperPod, with Slurm on HyperPod or AWS ParallelCluster serving as viable alternatives.",
+              "links": [
+                {
+                  "text": "Amazon Elastic Kubernetes Service",
+                  "url": "https://aws.amazon.com/eks/"
+                },
+                {
+                  "text": "Amazon SageMaker HyperPod",
+                  "url": "https://aws.amazon.com/sagemaker/ai/hyperpod/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "A Five-Step Workflow for Multi-Node Efficiency",
+          "paragraphs": [
+            {
+              "text": "To address network overhead, the AWS Machine Learning Blog outlines a structured five-step workflow designed to optimize multi-node training jobs. The initial two steps—verifying the network transport layer and carefully choosing the model layout—deliver the majority of performance gains. The remaining three steps focus on deliberate placement strategies, which carry greater significance during inference workloads as detailed in Part 2 of the series. Developers can implement these methodologies across modern cluster environments using tools like Amazon FSx for Lustre for shared storage and Amazon Simple Storage Service for dataset and checkpoint archiving.",
+              "links": [
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/"
+                },
+                {
+                  "text": "Part 2",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/"
+                }
+              ]
+            },
+            {
+              "text": "The five-step methodology begins with verifying the underlying transport mechanism by gating every job on NCCL utilizing EFA and actively monitoring EFA hardware counters. Next, engineers must read the network topology to discover which specific nodes share a network connection, utilizing Amazon EKS node labels or the Amazon EC2 DescribeInstanceTopology API. The third step involves choosing the correct layout by keeping tensor parallelism contained within the individual node boundaries while allowing data and pipeline parallelism to cross nodes. Finally, practitioners must order the ranks to sort the node list according to topology and schedule jobs so that the scheduler keeps cooperating nodes in close physical proximity.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Hardware Architecture and Network Considerations",
+          "paragraphs": [
+            {
+              "text": "An individual p5en.48xlarge node features eight NVIDIA H200 GPUs. Inside the node itself, NVLink and NVSwitch interconnect every GPU at speeds reaching 900 GB/s per GPU. However, traffic traveling between separate nodes must cross the Elastic Fabric Adapter, which offers 16 network interfaces and 3,200 Gbps per node. This translates to roughly 400 Gbps in each direction per GPU, representing about a ninth of the internal bandwidth capacity. Because EFA traffic does not traverse Availability Zones, deployments must reside within a single Availability Zone to function properly.",
+              "links": []
+            },
+            {
+              "text": "Large-scale training jobs typically combine four distinct parallelization methods: tensor parallelism, data parallelism, pipeline parallelism, and expert parallelism. Tensor parallelism splits each layer's weight matrices across multiple GPUs, requiring frequent collective operations known as all-reduces that demand high inter-GPU bandwidth. The NVIDIA Collective Communications Library manages these collectives, while the aws-ofi-nccl plugin carries the traffic between nodes via EFA. Monitoring tools such as Amazon CloudWatch and AWS Identity and Access Management permissions are utilized to track performance metrics and manage resource access securely across the cluster infrastructure.",
+              "links": [
+                {
+                  "text": "Amazon CloudWatch",
+                  "url": "https://aws.amazon.com/cloudwatch/"
+                },
+                {
+                  "text": "AWS Identity and Access Management",
+                  "url": "https://aws.amazon.com/iam/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Preventing Silent Transport Fallbacks",
+          "paragraphs": [
+            {
+              "text": "A critical risk during multi-node setup is a silent fallback from high-performance transport to standard protocols. If NCCL fails to load the EFA plugin correctly, it defaults to standard TCP sockets while allowing the training job to complete without throwing explicit errors. In internal testing, a standard all-reduce operation over EFA achieved 392 GB/s of bus bandwidth, whereas the TCP fallback dropped drastically to single-digit speeds in Kubernetes pods. Consequently, whole jobs running on sockets experienced severe performance degradation, emphasizing the necessity of explicitly validating network libraries inside containerized environments before launching extensive training runs.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "AWS",
+        "GPUs",
+        "Machine Learning",
+        "Amazon EKS",
+        "SageMaker HyperPod",
+        "Elastic Fabric Adapter",
+        "NCCL"
+      ],
+      "entities": [
+        "AWS",
+        "Amazon Elastic Kubernetes Service",
+        "Amazon SageMaker HyperPod",
+        "NVIDIA"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 20, 2026",
+      "modifiedLabel": "December 20, 2026",
+      "readMinutes": 4,
+      "wordCount": 764
+    }
+  },
+  "datePublished": "2026-12-20T02:33:16.950538+03:00",
+  "dateModified": "2026-12-20T02:33:16.950538+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/where-to-split-large-models-across-gpu-nodes-part-training/hero.webp",
+    "card": "/forum/assets/posts/2026/12/where-to-split-large-models-across-gpu-nodes-part-training/card.webp",
+    "social": "/forum/assets/posts/2026/12/where-to-split-large-models-across-gpu-nodes-part-training/social.jpg",
+    "alt": {
+      "ar": "أمازون تكشف خرائط توزيع النماذج الضخمة على خوادم GPU لتسريع التدريب",
+      "en": "Optimizing Multi-Node GPU Training Performance on AWS"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part1-featured-image.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/where-to-split-large-models-across-gpu-nodes-part-training/inline-01.webp",
+        "width": 1400,
+        "height": 1003,
+        "alt": {
+          "ar": "أمازون تكشف خرائط توزيع النماذج الضخمة على خوادم GPU لتسريع التدريب",
+          "en": "Architecture diagram of an Amazon EKS control plane placing GPU worker nodes by their network-node labels, with collectives crossing EFA, workers sharing Amazon FSx for Lustre backed by Amazon S3, and EFA counters flowin"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part1-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/where-to-split-large-models-across-gpu-nodes-part-training/inline-02.webp",
+        "width": 1400,
+        "height": 943,
+        "alt": {
+          "ar": "أمازون تكشف خرائط توزيع النماذج الضخمة على خوادم GPU لتسريع التدريب",
+          "en": "Diagram of the training configurations on two p5en.48xlarge nodes and which traffic crosses EFA between them"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part1-2.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/where-to-split-large-models-across-gpu-nodes-part-training/inline-03.webp",
+        "width": 1186,
+        "height": 1050,
+        "alt": {
+          "ar": "أمازون تكشف خرائط توزيع النماذج الضخمة على خوادم GPU لتسريع التدريب",
+          "en": "Heatmap of pairwise 8-byte EFA latency across eight p5en.48xlarge nodes, grouped by layer-3 network node, with the within-node floor on the diagonal"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part1-3.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/where-to-split-large-models-across-gpu-nodes-part-training/inline-04.webp",
+        "width": 1400,
+        "height": 507,
+        "alt": {
+          "ar": "أمازون تكشف خرائط توزيع النماذج الضخمة على خوادم GPU لتسريع التدريب",
+          "en": "Two charts: training throughput by configuration on the left, and the throughput lost by splitting a TP 8 group across two nodes by sequence length on the right"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part1-4.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
+      "type": "official",
+      "title": "Where to split large models across GPU nodes, Part 1: Training"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training",
+  "sourceTitle": "Where to split large models across GPU nodes, Part 1: Training",
+  "trendScore": 104.45,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-19T23:33:17+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/where-to-split-large-models-across-gpu-nodes-part-training.json"
+}
