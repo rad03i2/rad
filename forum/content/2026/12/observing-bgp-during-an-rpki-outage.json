@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "fbdbf84a44f17930d9a2",
+  "slug": "observing-bgp-during-an-rpki-outage",
+  "categorySlug": "web",
+  "urls": {
+    "ar": "/forum/ar/web/observing-bgp-during-an-rpki-outage/",
+    "en": "/forum/en/web/observing-bgp-during-an-rpki-outage/"
+  },
+  "locales": {
+    "ar": {
+      "title": "تداعيات عطل شهادة RIPE NCC على بروتوكول البوابة الخارجية BGP",
+      "description": "استعراض تحليلي من مدونة Cloudflare لتداعيات عطل شهادة الثقة لجذر RIPE NCC وتأثيره المباشر على التحقق من أصل التوجيه ومسارات BGP.",
+      "deck": "أدى خلل في تجديد شهادة جذر البنية التحتية للمفتاح العام لـ RIPE NCC في نوفمبر الماضي إلى انقطاع أثر على عمليات التحقق في شبكات عديدة.",
+      "summaryBullets": [
+        "تسبب تجديد شهادة جذر RIPE NCC في 18 نوفمبر 2026 بعطل تقني أثر على بعض الشبكات.",
+        "ظهرت الشهادة المجددة قبل بدء صلاحيتها بنحو 15 دقيقة، مما أدى إلى مشكلات في معالجة الأطراف المعتمدة.",
+        "أظهرت تحليلات بيانات BGP عبر RIS زيادة ملحوظة في ظهور البادئات المصنفة سابقاً كغير صالحة.",
+        "تباينت استجابة البرمجيات للمشكلة بناءً على تطبيق معايير الأمان المحدثة مثل RFC 10097."
+      ],
+      "sections": [
+        {
+          "heading": "خلفية حادثة عطل شهادة RIPE NCC وتأثيرها على الإنترنت",
+          "paragraphs": [
+            {
+              "text": "في الثامن عشر من نوفمبر لعام 2026، وقعت مشكلة تقنية تتعلق بتجديد شهادة جذر البنية التحتية للمفتاح العام للمستودعات الرقمية والمعروفة اختصاراً بـ Resource Public Key Infrastructure (RPKI) الصادرة عن مركز التنسيق الشبكي الأوروبي. ويُعد هذا المركز الهيئة المسؤولة عن إدارة سجلات الإنترنت الإقليمية في أوروبا ومنطقة الشرق الأوسط وأجزاء من وسط آسيا. وقد تناولت مدשونة Cloudflare تفاصيل هذه الواقعة في مقال شارك في إعداده مهندسون ومختصون، لتسليط الضوء على كيفية تأثير هذا الخلل في شهادة الثقة على أمن التوجيه واستقرار شبكة الإنترنت بشكل عام.",
+              "links": [
+                {
+                  "text": "Resource Public Key Infrastructure (RPKI)",
+                  "url": "https://www.ripe.net/manage-ips-and-asns/resource-management/rpki/what-is-rpki/"
+                }
+              ]
+            },
+            {
+              "text": "على الرغم من أن الاعتقاد السائد يربط هذه المنظومة حصراً بمجالات routing security، إلا أن الحادثة الأخيرة أثبتت بما لا يدع مجالاً للشك مدى الأهمية البالغة التي اكتسبتها في الحفاظ على استقرار توجيه الحزم عبر الإنترنت. وقد بحث خبراء الصناعة في أسباب الخلل وكيفية تطوير مرونة أنظمة التحقق، من خلال اعتماد تطبيقات تحقق متعددة ومتنوعة لتفادي تكرار مثل هذه الإشكاليات مستقبلاً.",
+              "links": [
+                {
+                  "text": "routing security",
+                  "url": "https://www.ripe.net/manage-ips-and-asns/resource-management/rpki/bgp-origin-validation/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "آلية انتشار معلومات البنية التحتية وتوقيت الشهادة",
+          "paragraphs": [
+            {
+              "text": "لفهم السلوك الذي ظهر في بيانات بروتوكول البوابة الخارجية، من الضروري تتبع التسلسل الزمني لعملية تجديد الشهادة؛ فقد وُقّعت الشهادة الجديدة بفترة صلاحية تبدأ عند الساعة الرابعة إلا ربعاً بتوقيت التوقيت العالمي المنسق من اليوم المذكور، لكنها دخلت فعلياً في دورة النشر قبل ذلك بنحو خمس عشرة دقيقة. هذا التفاوت الزمني يعني بوضوح أن الشهادة أصبحت مرئية ومتاحة للأطراف المعتمدة قبل أن تصبح نافذة الصلاحية بشكل رسمي، مما خلق تحديات تقنية معقدة أمام أنظمة التحقق الآلية في مختلف الشبكات المتصلة.",
+              "links": []
+            },
+            {
+              "text": "تتضمن عملية النشر عدة مراحل أساسية قبل أن تصبح كائنات التحقق مرئية ومستخدمة من قبل أجهزة التوجيه المختلفة. تبدأ الأطراف المعتمدة عملية التدقيق عبر تنزيل شهادة الجذر الخاصة بكل مرجع تصديق من عنوان محدد ومعروف مدون في ملف محدد. وعادة ما يُعتمد على بروتوكول HTTPS في هذه العمليات مع إمكانية استخدام آليات أخرى مثل rsync كخيار احتياطي وموثوق لتنزيل البيانات عند الحاجة.",
+              "links": [
+                {
+                  "text": "rsync",
+                  "url": "https://linux.die.net/man/1/rsync"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "استجابة الأطراف المعتمدة ومعايير المعالجة الاحتياطية",
+          "paragraphs": [
+            {
+              "text": "عندما تقوم الأطراف المعتمدة بتنزيل شهادة غير صالحة بعد، تبرز تساؤلات حول سلوك النظام في التعامل مع هذه الحالة. وفقاً للقواعد المعروفة باسم فشل الجلب والمعرفة ضمن معايير RFC 9286، يفترض بالطرف المعتمد الاستمرار في استخدام أحدث بيان تم التحقق منه بنجاح مسبقاً في حال واجهته بيانات غير كاملة أو تالفة. ومع ذلك، مثّلت شهادة الجذر استثناءً نظراً لوقوعها في قمة التسلسل الهرمي، مما يعني أن أي عطل يصيبها يؤدي إلى اختفاء كل العناصر التابعة لها من نتائج التحقق.",
+              "links": [
+                {
+                  "text": "RFC 9286",
+                  "url": "https://www.rfc-editor.org/info/rfc9286/"
+                }
+              ]
+            },
+            {
+              "text": "لقد كانت المخاطر المرتبطة بشهادة الجذر غير الصالحة معروفة للمجتمع التقني منذ فترة طويلة، وتطور الاعتماد من استخدام بروتوكولات قديمة إلى إدخال بروتوكول HTTPS في عام 2019 بموجب معايير RFC 8630، على الرغم من بقاء ثغرات تتعلق بإمكانية فرض الرجوع للإصدارات الأقدم. واستجابة لهذه التحديات، نُشر معيار RFC 10097 في ذات يوم الحادثة لتعريف قواعد كسر التعادل التي تحد من مخاطر هجمات إعادة التشغيل أو تأثير الشهادات غير الصالحة بعد.",
+              "links": [
+                {
+                  "text": "RFC 8630",
+                  "url": "https://www.rfc-editor.org/info/rfc8630/"
+                },
+                {
+                  "text": "RFC 10097",
+                  "url": "https://www.rfc-editor.org/info/rfc10097/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "تحليل تداعيات العطل على مسارات وبيانات BGP",
+          "paragraphs": [
+            {
+              "text": "لتقييم مدى تأثر الإنترنت بالكامل جراء هذه الحادثة، قام المحللون بدراسة بيانات جامعات مسارات التوجيه عبر خدمات مثل RIS. وقد أظهرت التحليلات أن العديد من الشبكات اعتمدت على برمجيات لم تقم بتحديث آلياتها وفق المعايير الجديدة حتى وقت وقوع الحادث، مما أدى إلى تعطل عمليات التحقق وتأثر آلاف المسارات والبادئات بشكل مباشر ومفاجئ.",
+              "links": []
+            },
+            {
+              "text": "أسفرت هذه الظروف عن تحول العديد من المسارات المصنفة سابقاً ضمن حالات الرفض أو عدم الصلاحية إلى حالة عدم العثور، وبروز إعلانات جديدة لم تكن لتروّج لولا تعطل الآليات المعتادة. وتم توثيق هذه الأنماط بعناية عبر مراقبة سجلات الخوادم وتحليل رسائل التوجيه وحالات الجلسات المستقرة طوال اليوم لضمان دقة الاستنتاجات التقنية المقدمة للمهتمين بأمن الشبكات والاتصالات.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الدروس المستفادَة وتوصيات تخفيف المخاطر المستقبلية",
+          "paragraphs": [
+            {
+              "text": "ألقت حادثة نوفمبر الضوء على أهمية تبني مزيد من التدابير الاحترازية من قبل مشغلي الشبكات ومطوري برمجيات التحقق. ومن أبرز التوصيات التي قدمها الخبراء عبر مقالات منشورة في منصات متخصصة مثل article on RIPE Labs ضرورة تنويع أدوات التحقق واستخدام تطبيقات متعددة لتقليل نقاط الإخفاق الفردية في البنية التحتية الحرجة، فضلاً عن تسريع وتيرة دمج المعايير الحديثة للتعامل مع تحديات الشهادات.",
+              "links": [
+                {
+                  "text": "article on RIPE Labs",
+                  "url": "https://labs.ripe.net/author/job/engineering-for-continuity-in-rpki-certification/"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الويب",
+        "بروتوكول BGP",
+        "RPKI",
+        "Cloudflare",
+        "RIPE NCC",
+        "أمن الشبكات",
+        "توجيه الإنترنت"
+      ],
+      "entities": [
+        "Cloudflare",
+        "RIPE NCC",
+        "RIPE Labs",
+        "Routinator",
+        "RIS"
+      ],
+      "category": "الويب",
+      "dateLabel": "19 ديسمبر 2026",
+      "modifiedLabel": "19 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 728
+    },
+    "en": {
+      "title": "Cloudflare finds BGP impact from RIPE RPKI outage",
+      "description": "Cloudflare’s analysis traces how a premature RIPE NCC trust-anchor certificate disrupted RPKI validation and exposed thousands of additional invalid BGP prefixes.",
+      "deck": "A RIPE NCC certificate renewal in November disrupted RPKI validation for networks using some validator software. Cloudflare’s analysis found thousands of additional invalid route announcements visible to RIPE’s BGP collectors during the incident.",
+      "summaryBullets": [
+        "A renewed RIPE NCC trust-anchor certificate entered publication before its validity period began.",
+        "Routinator users without the relevant safeguards could lose RIPE RPKI validation data.",
+        "RIPE RIS collectors saw thousands of additional announcements for prefixes classified as RPKI Invalid before the outage.",
+        "The authors point to protocol changes and more resilient validator deployments as ways to mitigate similar incidents."
+      ],
+      "sections": [
+        {
+          "heading": "A certificate renewal disrupted validation",
+          "paragraphs": [
+            {
+              "text": "A renewal of the RIPE Network Coordination Centre’s Resource Public Key Infrastructure (RPKI) trust-anchor certificate disrupted validation for some networks on November 18, 2026, according to an analysis from Cloudflare and the RIPE NCC. The authors examined how the incident affected Border Gateway Protocol (BGP), the system networks use to exchange routing information. Their findings show that the outage was not only a routing-security concern: it also affected which routes could be validated and seen by networks.",
+              "links": [
+                {
+                  "text": "Resource Public Key Infrastructure (RPKI)",
+                  "url": "https://www.ripe.net/manage-ips-and-asns/resource-management/rpki/what-is-rpki/"
+                }
+              ]
+            },
+            {
+              "text": "The certificate entered the publication process at 14:10:02 UTC, while its validity period began at 14:25:43 UTC. That meant relying parties could encounter it before it was valid. RIPE NCC is the regional Internet registry serving Europe, the Middle East and parts of Central Asia. The analysis, co-authored by Cloudflare Senior Principal Network Engineer Bryton Herdes and RIPE NCC’s Ties de Kock, was first published on RIPE Labs.",
+              "links": [
+                {
+                  "text": "Ties de Kock",
+                  "url": "https://labs.ripe.net/author/ties/"
+                },
+                {
+                  "text": "published",
+                  "url": "https://labs.ripe.net/author/next-hopself/observing-bgp-during-the-november-rpki-incident/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Why the trust-anchor failure mattered",
+          "paragraphs": [
+            {
+              "text": "Relying parties, or RPs, download a trust-anchor certificate before validating the RPKI objects beneath it. The RIPE NCC certificate is available through a URL specified in a Trust Anchor Locator file, using HTTPS with rsync as a backup. Because the trust anchor sits at the root of the validation tree, a problem with that certificate can affect everything below it.",
+              "links": [
+                {
+                  "text": "rsync",
+                  "url": "https://linux.die.net/man/1/rsync"
+                }
+              ]
+            },
+            {
+              "text": "For other RPKI objects, an RP encountering an invalid or incomplete manifest should continue using the most recently validated manifest and its listed objects. This failed-fetch behavior is set out in RFC 9286. The analysis says no equivalent behavior had been defined for the trust-anchor certificate, so an invalid certificate could cause the objects beneath that anchor to disappear from a validator’s results.",
+              "links": [
+                {
+                  "text": "RFC 9286",
+                  "url": "https://www.rfc-editor.org/info/rfc9286/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Validator safeguards shaped the impact",
+          "paragraphs": [
+            {
+              "text": "The risk of an invalid trust-anchor certificate was known to relying-party developers, the authors say. HTTPS was added to the relevant access method in 2019, but the article notes that an attacker could still force a downgrade to rsync. Mitigations were disclosed to RP developers in February 2022, and RFC 10097, published on the day of the incident, defines tie-breaking rules intended to address risks from replayed old certificates and certificates that are not yet valid.",
+              "links": [
+                {
+                  "text": "RFC 10097",
+                  "url": "https://www.rfc-editor.org/info/rfc10097/"
+                }
+              ]
+            },
+            {
+              "text": "The response depended on whether a validator had implemented those safeguards. Cloudflare and RIPE NCC focused on Routinator, which the authors describe as having the largest market share and which had not implemented RFC 10097 at the time. When it could not retrieve a valid RIPE trust-anchor certificate, validation failed for many networks using it. The article notes that rpki-client, the second most widely implemented software in their account, had been patched since version 9.1, released in June 2024.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Thousands of additional invalid routes appeared",
+          "paragraphs": [
+            {
+              "text": "To assess the BGP effects, the authors analyzed data from RIPE’s Routing Information Service (RIS) collectors. They reconstructed active peers from BGP messages, including notification and state-change messages, and limited the analysis to sessions that remained stable throughout the day. They used a snapshot of the pre-incident Validated ROA Payloads (VRPs) to classify prefixes throughout the period. The authors chose RIS feeds because the message types needed to identify active sessions are not present in RouteViews update files.",
+              "links": []
+            },
+            {
+              "text": "For prefixes covered by ROAs under the RIPE certificate authority, the expected effect was that routes previously marked RPKI Invalid or RPKI Valid would move to NotFound when the relevant validation data disappeared. The analysis found thousands of additional invalid announcements—defined as prefix and origin pairs—becoming visible to RIS collectors. It also measured the number of paths to those announcements seen by the collectors.",
+              "links": []
+            },
+            {
+              "text": "Many of the newly visible prefixes had the correct BGP origin AS but an incorrect maximum length in their ROAs, according to the analysis. The authors say some announcements may have been attempts at traffic engineering between networks, while others may have been accidental. Ordinarily, the relevant ROA would make these announcements invalid; during the incident, they could propagate further in the absence of the corresponding VRPs. The analysis does not attribute every announcement to a specific cause.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Mitigation includes protocol and operational changes",
+          "paragraphs": [
+            {
+              "text": "The authors describe the incident as evidence that RPKI’s role extends beyond securing route origins: validation failures can affect routing stability as well. They point to protocol changes, including rules for handling trust-anchor certificates, and operational measures such as deploying diverse validator implementations as ways to reduce the risk of a similar failure. The article presents these as mitigations, not as a guarantee that future incidents will be prevented.",
+              "links": []
+            },
+            {
+              "text": "The analysis also compared the incident period with validator measurements from other projects, including RPKI flutter, and says the affected periods aligned with the window indicated by trust-anchor certificate access logs. Those logs showed how relying parties retrieved the renewed certificate and when they returned to download it again, providing an indication of when they may have recovered the RIPE NCC’s validated route-origin data.",
+              "links": [
+                {
+                  "text": "RPKI flutter",
+                  "url": "https://ripe89.ripe.net/presentations/76-rpki-flutter-ripe89-emileaben.pdf"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "BGP",
+        "RPKI",
+        "RIPE NCC",
+        "Internet routing",
+        "Routing security",
+        "Cloudflare"
+      ],
+      "entities": [
+        "Cloudflare",
+        "RIPE NCC",
+        "Routinator",
+        "rpki-client",
+        "Border Gateway Protocol",
+        "Resource Public Key Infrastructure"
+      ],
+      "category": "Web",
+      "dateLabel": "December 19, 2026",
+      "modifiedLabel": "December 19, 2026",
+      "readMinutes": 5,
+      "wordCount": 895
+    }
+  },
+  "datePublished": "2026-12-19T10:54:19.409358+03:00",
+  "dateModified": "2026-12-19T10:54:19.409358+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/observing-bgp-during-an-rpki-outage/hero.webp",
+    "card": "/forum/assets/posts/2026/12/observing-bgp-during-an-rpki-outage/card.webp",
+    "social": "/forum/assets/posts/2026/12/observing-bgp-during-an-rpki-outage/social.jpg",
+    "alt": {
+      "ar": "تداعيات عطل شهادة RIPE NCC على بروتوكول البوابة الخارجية BGP",
+      "en": "Cloudflare finds BGP impact from RIPE RPKI outage"
+    },
+    "credit": "Cloudflare Blog",
+    "sourceUrl": "https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MA5051ZK2Z7HG3N0AJFVK868.png&w=4800&h=2700&f=webp&fit=cover&position=center",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/observing-bgp-during-an-rpki-outage/inline-01.webp",
+        "width": 1200,
+        "height": 630,
+        "alt": {
+          "ar": "تداعيات عطل شهادة RIPE NCC على بروتوكول البوابة الخارجية BGP",
+          "en": "Observing BGP during an RPKI outage"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Cloudflare Blog",
+          "en": "Image related to the report from Cloudflare Blog"
+        },
+        "credit": "Cloudflare Blog",
+        "sourceUrl": "https://blog.cloudflare.com/bgp-during-rpki-outage",
+        "originalUrl": "https://blog.cloudflare.com/_emdash/api/media/file/01MA504YM7XAEJE7CPTZARF1QZ.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/observing-bgp-during-an-rpki-outage/inline-02.webp",
+        "width": 1400,
+        "height": 701,
+        "alt": {
+          "ar": "تداعيات عطل شهادة RIPE NCC على بروتوكول البوابة الخارجية BGP",
+          "en": "publication-stack-network-diagram-2023-source.width-1536"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Cloudflare Blog",
+          "en": "Image related to the report from Cloudflare Blog"
+        },
+        "credit": "Cloudflare Blog",
+        "sourceUrl": "https://blog.cloudflare.com/bgp-during-rpki-outage",
+        "originalUrl": "https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MA5056SSQ13MV4CR344HMGJD.png&w=1430&h=716&f=webp&fit=cover&position=center"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/observing-bgp-during-an-rpki-outage/inline-03.webp",
+        "width": 1204,
+        "height": 1005,
+        "alt": {
+          "ar": "تداعيات عطل شهادة RIPE NCC على بروتوكول البوابة الخارجية BGP",
+          "en": "Cloudflare finds BGP impact from RIPE RPKI outage"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Cloudflare Blog",
+          "en": "Image related to the report from Cloudflare Blog"
+        },
+        "credit": "Cloudflare Blog",
+        "sourceUrl": "https://blog.cloudflare.com/bgp-during-rpki-outage",
+        "originalUrl": "https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MA5059QVRD3ABP238H2R56XJ.png&w=1430&h=1194&f=webp&fit=cover&position=center"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/observing-bgp-during-an-rpki-outage/inline-04.webp",
+        "width": 1219,
+        "height": 1050,
+        "alt": {
+          "ar": "تداعيات عطل شهادة RIPE NCC على بروتوكول البوابة الخارجية BGP",
+          "en": "Cloudflare finds BGP impact from RIPE RPKI outage"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Cloudflare Blog",
+          "en": "Image related to the report from Cloudflare Blog"
+        },
+        "credit": "Cloudflare Blog",
+        "sourceUrl": "https://blog.cloudflare.com/bgp-during-rpki-outage",
+        "originalUrl": "https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MA5053SPK8PJ3Z9FMCHQDRMW.png&w=1430&h=1232&f=webp&fit=cover&position=center"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/bgp-during-rpki-outage",
+      "type": "official",
+      "title": "Observing BGP during an RPKI outage"
+    }
+  ],
+  "sourceUrl": "https://blog.cloudflare.com/bgp-during-rpki-outage",
+  "sourceTitle": "Observing BGP during an RPKI outage",
+  "trendScore": 108.14,
+  "verification": {
+    "confidence": 0.98,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-19T07:54:19+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 2
+  },
+  "contentFile": "forum/content/2026/12/observing-bgp-during-an-rpki-outage.json"
+}
