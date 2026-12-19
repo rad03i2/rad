@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "66fb6d5229406270ac69",
+  "slug": "set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+    "en": "/forum/en/ai/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/"
+  },
+  "locales": {
+    "ar": {
+      "title": "أمازون تتيح تحديد أهداف رقمية دقيقة في توصيات استنتاج SageMaker AI",
+      "description": "أطلقت أمازون ويب سيرفيسز ميزة جديدة في SageMaker AI تتيح للمطورين تحديد أهداف رقمية دقيقة للكفاءة والتكلفة، مما يوفر توصيات جاهزة للنشر تحقق من معايير الأداء المطلوبة.",
+      "deck": "تتجاوز الميزة الجديدة التحسين باتجاه عام نحو خفض التكلفة أو زيادة السرعة، لتقدم بدائل محددة تحقق متطلبات الأداء الدقيقة لتطبيقات الذكاء الاصطناعي التوليدي.",
+      "summaryBullets": [
+        "إمكانية تحديد قيم رقمية محددة للزمن المستجيب (Latency) أو معدل الإرسال (Throughput) أو التكلفة بدلاً من الاتجاهات العامة.",
+        "تصنيف التوصيات تلقائياً إلى 'مُحققة' (MET) أو 'غير مُحققة' (NOT_MET) بناءً على القياسات الفعلية على أجهزة GPU حقيقية.",
+        "ترتيب الحلول التي تحقق الهدف حسب التكلفة الصاعدة، مما يساعد في اختيار الخيار الأكثر كفاءة اقتصادية.",
+        "دعم نماذج كبيرة (حتى 120 مليار معامل) مع مراعاة مواصفات الحمل المتوازي وطول المدخلات والمخرجات."
+      ],
+      "sections": [
+        {
+          "heading": "تجاوز قيود التحسين الاتجاهي",
+          "paragraphs": [
+            {
+              "text": "واجه مطورو أنظمة الذكاء الاصطناعي التوليدي في بيئات الإنتاج تحدياً دائماً يتمثل في الموازنة بين الأداء والتكلفة. حتى الآن، كانت ميزة توصيات الاستنتاج في Amazon SageMaker AI تركز على التحسين باتجاه معين، مثل تحقيق أدنى تكلفة ممكنة أو أقل زمن استجابة، دون ضمان أن النتيجة النهائية تلبي حداً أدنى من الأداء المطلوب للتطبيق. هذا النهج قد يؤدي أحياناً إلى اختيار حلول لا تحقق معايير الخدمة (SLO) المحددة، أو حلول أسرع بكثير من اللازم مما يرفع التكلفة بشكل غير مبرر.",
+              "links": [
+                {
+                  "text": "Amazon SageMaker AI",
+                  "url": "https://aws.amazon.com/sagemaker/ai/"
+                }
+              ]
+            },
+            {
+              "text": "أعلنت أمازون ويب سيرفيسز عن إطلاق ميزة جديدة تتيح للمستخدمين تحديد أهداف أداء رقمية دقيقة. بدلاً من طلب 'أقل تكلفة'، يمكن للمطور الآن تحديد قيمة رقمية محددة، مثل ضمان أن زمن الاستجابة للـ 90% من الطلبات (p90) لا يتجاوز 8.5 ثانية. تقوم المنصة بعد ذلك ببحث شامل في التكوينات المتاحة وإرجاع توصيات جاهزة للنشر، مع تحديد ما إذا كانت كل توصية تحقق هذا الهدف الرقمي أم لا. ويمكن الرجوع إلى AWS Machine Learning Blog للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "آلية عمل التوصيات الرقمية",
+          "paragraphs": [
+            {
+              "text": "تعتمد الميزة الجديدة على إجراء اختبارات أداء (Benchmarks) على أجهزة GPU حقيقية لضمان دقة النتائج. عند إنشاء مهمة توصية، يحدد المستخدم النموذج، وتكوين الحمل (Workload Configuration) الذي يصف طبيعة حركة المرور، والهدف الرقمي المطلوب، ونوع الأجهزة (Instance Types) المسموح بها. تقوم المنصة بعد ذلك بتوليد مرشحين محتملين من التكوينات، حيث يمثل كل مرشح نوع جهاز معيّن مع توزيع محدد للمعالجات الرسومية (Tensor-parallel layout).",
+              "links": []
+            },
+            {
+              "text": "تقوم المنصة بتشغيل نمط حركة المرور الخاص بالمستخدم على نقاط نهاية (Endpoints) حقيقية تحت أحمال مختلفة. يتم تقييم زمن الاستجابة بناءً على نسخة واحدة من النموذج، بينما يُقاس معدل الإرسال والتكلفة بناءً على النشر الكامل (عدد النسخ المطلوبة لتحمل الحمل). إذا تجاوزت نسبة الطلبات الفاشلة 1%، لا يتم اعتبار التكوين 'مُحققاً' للهدف. يتم ترتيب النتائج النهائية بحيث تأتي التكوينات التي تحقق الهدف أولاً، مرتبة حسب التكلفة من الأقل إلى الأعلى. وإذا لم يحقق أي تكوين الهدف، تُعرض أقرب الخيارات مع توضيح الفجوة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تحويل أهداف الخدمة إلى معايير تقنية",
+          "paragraphs": [
+            {
+              "text": "تساعد الميزة الجديدة المطورين على ترجمة متطلبات الخدمة (SLOs) إلى أهداف قابلة للقياس. عادةً ما تتحول متطلبات الإنتاج إلى أحد أربعة أنواع من الأهداف: ميزانية زمن استجابة للرمز الأول أو للاستجابة الكاملة، حد أدنى لمعدل الإرسال، أو سقف للتكلفة. على سبيل المثال، إذا كان التطبيق يتطلب استجابة سريعة، يمكن تحديد هدف p90 بزمن معين. إذا كان الهدف هو التعامل مع عدد كبير من الطلبات المتزامنة، يمكن تحديد حد أدنى لمعدل الإرسال. وتُقيَّم أهداف التكلفة كسقف يجب ألا تتجاوزه التكلفة المقدرة لكل مليون رمز.",
+              "links": []
+            },
+            {
+              "text": "يوضح مثال عملي الفرق بين النهج القديم والجديد. في حالة نموذج بحجم 120 مليار معامل يتعامل مع 48 طلباً متزامناً، مع هدف SLO بزمن 8.5 ثانية، قد يؤدي التحسين نحو 'أقل تكلفة' إلى اختيار تكوين يفشل في تحقيق الهدف الزمني. بينما قد يؤدي التحسين نحو 'أقل زمن استجابة' إلى اختيار تكوين سريع جداً لكنه يكلف أربعة أضعاف التكلفة المطلوبة. أما استخدام الهدف الرقمي فيعطي المستخدم أرخص تكوين يحقق شرط الـ 8.5 ثانية بدقة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "متطلبات التنفيذ والأدوات",
+          "paragraphs": [
+            {
+              "text": "لتفعيل هذه الميزة، يحتاج المستخدمون إلى حساب AWS مع وصول إلى SageMaker AI في منطقة مدعومة. كما يتطلب الأمر دور تنفيذ (Execution Role) في IAM يمنح صلاحية القراءة للنموذج المخزن في Amazon S3 وصلاحية الكتابة لموقع الإخراج. يجب أيضاً منح الصلاحيات اللازمة لمهام التوصية وإدارة أحمال العمل، بما في ذلك صلاحية iam:PassRole للدور التنفيذي. يمكن تنفيذ المهام باستخدام AWS SDK for Python (Boto3) أو واجهة سطر الأوامر (AWS CLI).",
+              "links": []
+            },
+            {
+              "text": "من المهم ملاحظة أن اختبارات الأداء تُجرى على أجهزة حقيقية، مما يعني أن التكلفة تُحتسب بناءً على الاستخدام الفعلي لأجهزة SageMaker AI. لا توجد رسوم إضافية خاصة بميزة الأهداف الرقمية، ولكن تكلفة الأجهزة المستخدمة أثناء الاختبار تُدفع كالمعتاد. على سبيل المثال، قد تستغرق مهمة اختبار زمن استجابة واحدة حوالي 62 دقيقة على جهاز ml.g7e.12xlarge، بتكلفة تقارب 11 دولاراً حسب أسعار الطلب الفوري (On-Demand).",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "إدارة الحصص والحسابات",
+          "paragraphs": [
+            {
+              "text": "قبل البدء، يجب التأكد من توفر حصص (Quotas) كافية لاستخدام نقاط النهاية على أنواع الأجهزة المقارنة، وكذلك حصص مهام التدريب إذا تم استخدام خاصية تحسين النموذج (OptimizeModel) مع أهداف زمن الاستجابة. بعض أنواع أجهزة GPU، مثل ml.g7e.12xlarge، تبدأ بحصة افتراضية تساوي صفر، مما يتطلب من المستخدمين طلب زيادة الحصص مسبقاً من خلال أدوات إدارة الحصص في AWS.",
+              "links": []
+            },
+            {
+              "text": "تتعامل المنصة تلقائياً مع التفاصيل التقنية التي قد تؤثر على دقة النتائج، مثل إنشاء وإزالة نقاط النهاية للاختبار، والتحقق من اكتمال عدد كافٍ من الطلبات لحساب النسب المئوية بدقة، وحساب حجم النشر المناسب للحمل، وتسعير كل خيار من قائمة أسعار AWS. هذا الأتمتة يقلل من الأخطاء الشائعة في سكربتات الاختبار المخصصة التي قد لا تراعي جميع عوامل التحميل والتوزيع.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "مثال تطبيقي على نموذج MoE",
+          "paragraphs": [
+            {
+              "text": "في المثال التطبيقي المقدم، يتم نشر نموذج من نوع 'مزيج الخبراء' (Mixture-of-Experts) بحجم 120 مليار معامل، مخزن بدقة 8-بت (FP8). يتعامل النموذج مع حركة مرور محادثة تحتوي على 512 رمزاً مدخلاً و256 رمزاً مخرجاً لكل طلب. الشرط هو الحفاظ على زمن استجابة p90 أقل من 8.5 ثانية مع التعامل مع 48 طلباً متزامناً. يبدأ المستخدم بميزانية 2 معالج GPU ويختبر على جهاز ml.g7e.12xlarge.",
+              "links": []
+            },
+            {
+              "text": "يحدد تكوين الحمل (Workload Configuration) أن الحمل المتزامن هو 48 طلباً، مع قياس أحمال أدنى (16 طلباً) للسماح بمشاركة الحمل بين نسخ متعددة من النموذج. يتم إرسال عدد كافٍ من الطلبات (100 على الأقل) لضمان دقة قياس p90. تستخدم المنصة عميل الاختبار مفتوح المصدر aiperf لتنفيذ هذه القياسات. النتيجة النهائية هي قائمة مرتبة بالتكلفة للتكوينات التي تحقق شرط الـ 8.5 ثانية، مما يتيح للمطور اختيار أرخص حل مستقر وموثوق.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Amazon SageMaker",
+        "الذكاء الاصطناعي",
+        "AWS",
+        "أداء النماذج",
+        "تحسين التكلفة",
+        "استنتاج الذكاء الاصطناعي",
+        "GPU"
+      ],
+      "entities": [
+        "Amazon Web Services",
+        "Amazon SageMaker AI",
+        "AWS SDK for Python (Boto3)",
+        "AWS CLI",
+        "Amazon S3",
+        "IAM"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "19 ديسمبر 2026",
+      "modifiedLabel": "19 ديسمبر 2026",
+      "readMinutes": 6,
+      "wordCount": 954
+    },
+    "en": {
+      "title": "Amazon SageMaker AI Adds Numeric Targets for Inference",
+      "description": "Amazon SageMaker AI inference recommendations now support precise numeric performance targets for latency, throughput, and cost.",
+      "deck": "Amazon SageMaker AI inference recommendations have introduced support for numeric performance targets, enabling developers to specify exact application requirements rather than optimizing solely for general directions.",
+      "summaryBullets": [
+        "Amazon SageMaker AI inference recommendations now support exact numeric performance targets for latency, throughput, and cost.",
+        "Configurations are evaluated on real GPU instances and marked as MET or NOT_MET against specific application requirements.",
+        "Options that meet the defined target are automatically ranked by cost, while closest alternatives are shown if targets are missed.",
+        "The feature handles endpoint creation, removal, request verification, and AWS price calculations automatically during recommendation jobs."
+      ],
+      "sections": [
+        {
+          "heading": "Shift from Directional to Numeric Optimization",
+          "paragraphs": [
+            {
+              "text": "Production generative AI workloads typically require strict performance thresholds, such as a specific latency limit for a percentage of responses, a minimum throughput during peak usage, or a strict cost ceiling per million tokens. Previously, Amazon SageMaker AI inference recommendations could only optimize toward broad directions like lowest cost, lowest latency, or highest throughput.",
+              "links": [
+                {
+                  "text": "Amazon SageMaker AI inference recommendations",
+                  "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/generative-ai-inference-recommendations.html"
+                }
+              ]
+            },
+            {
+              "text": "With the latest update announced by AWS, developers can now set exact numeric performance targets. Instead of relying purely on directional optimization, applications can specify exact targets such as a 90th-percentile latency ceiling, enabling the system to evaluate configurations and return deployment-ready recommendations marked as MET or NOT_MET.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "How Recommendation Jobs Process Numeric Targets",
+          "paragraphs": [
+            {
+              "text": "A recommendation job takes a target model, traffic configuration, workload parameters, and up to three instance types. The system evaluates tensor-parallel layouts and can optimize models before benchmarking them against real endpoints at various loads.",
+              "links": []
+            },
+            {
+              "text": "Latency targets are evaluated on single model copies, while throughput and cost targets are assessed across entire deployments. Measurements with more than one percent failed requests fail to qualify as meeting the target. Successful options are ranked by increasing cost, while failing runs display the closest matching configurations and limiting factors.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Mapping Service Level Objectives to Targets",
+          "paragraphs": [
+            {
+              "text": "Service level objectives generally map to four core metrics: latency budgets for initial tokens or full responses, throughput floors, or cost ceilings. Developers can implement these jobs using the AWS SDK for Python (Boto3) or the AWS Command Line Interface to streamline performance evaluation.",
+              "links": [
+                {
+                  "text": "AWS SDK for Python (Boto3)",
+                  "url": "https://docs.aws.amazon.com/boto3/latest/guide/quickstart.html"
+                }
+              ]
+            },
+            {
+              "text": "Running these evaluation jobs requires specific prerequisites, including an appropriate AWS account, configured execution roles, and proper service quotas. Developers must ensure sufficient endpoint capacity on target instance types before executing large benchmarking tasks.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Prerequisites and Operational Requirements",
+          "paragraphs": [
+            {
+              "text": "To successfully execute recommendation jobs with numeric targets, users need access to a supported AWS region and an AWS Identity and Access Management execution role that provides read access to models stored in Amazon S3 alongside write permissions for output destinations.",
+              "links": []
+            },
+            {
+              "text": "Additionally, administrators should verify that quotas for endpoint usage on chosen instance types are adequately provisioned, as certain GPU instances default to zero capacity. Quota increases can be requested through service quotas when needed to accommodate intensive testing workloads.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Amazon SageMaker AI",
+        "AWS",
+        "Machine Learning",
+        "Artificial Intelligence",
+        "Cloud Computing",
+        "Inference Recommendations"
+      ],
+      "entities": [
+        "Amazon Web Services",
+        "Amazon SageMaker AI"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 19, 2026",
+      "modifiedLabel": "December 19, 2026",
+      "readMinutes": 3,
+      "wordCount": 463
+    }
+  },
+  "datePublished": "2026-12-19T05:09:36.101210+03:00",
+  "dateModified": "2026-12-19T05:09:36.101210+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/hero.webp",
+    "card": "/forum/assets/posts/2026/12/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/card.webp",
+    "social": "/forum/assets/posts/2026/12/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/social.jpg",
+    "alt": {
+      "ar": "أمازون تتيح تحديد أهداف رقمية دقيقة في توصيات استنتاج SageMaker AI",
+      "en": "Amazon SageMaker AI Adds Numeric Targets for Inference"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22415-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/inline-01.webp",
+        "width": 1368,
+        "height": 1000,
+        "alt": {
+          "ar": "أمازون تتيح تحديد أهداف رقمية دقيقة في توصيات استنتاج SageMaker AI",
+          "en": "Scatter plot of 25 deployment options for one model, price per hour on the x axis and p90 latency at 48 concurrent requests on the y axis, with a dashed SLO line at 8.5 seconds. Green circles are under the line (MET), gr"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22415-1-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/inline-02.webp",
+        "width": 1400,
+        "height": 571,
+        "alt": {
+          "ar": "أمازون تتيح تحديد أهداف رقمية دقيقة في توصيات استنتاج SageMaker AI",
+          "en": "Diagram of a recommendation job with a numeric target. You state one target, the load and up to three instance types. Each instance type branches into the deployment configurations that fit. Each configuration goes throu"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22415-2-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/inline-03.webp",
+        "width": 1377,
+        "height": 726,
+        "alt": {
+          "ar": "أمازون تتيح تحديد أهداف رقمية دقيقة في توصيات استنتاج SageMaker AI",
+          "en": "The four target types: TTFT and end-to-end latency as ceilings judged on one model copy, and throughput as a floor and cost as a ceiling, both judged on the whole deployment."
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22415-3-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/inline-04.webp",
+        "width": 1361,
+        "height": 571,
+        "alt": {
+          "ar": "أمازون تتيح تحديد أهداف رقمية دقيقة في توصيات استنتاج SageMaker AI",
+          "en": "The same 48 concurrent requests spread across 1, 2, or 3 model copies, showing that fewer copies cost less."
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22415-4-1.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+      "type": "official",
+      "title": "Set numeric targets in Amazon SageMaker AI inference recommendations"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations",
+  "sourceTitle": "Set numeric targets in Amazon SageMaker AI inference recommendations",
+  "trendScore": 115.12,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-19T02:09:36+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations.json"
+}
