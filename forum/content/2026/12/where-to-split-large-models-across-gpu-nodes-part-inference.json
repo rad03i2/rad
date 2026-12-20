@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "bcf6caadcaa18453e476",
+  "slug": "where-to-split-large-models-across-gpu-nodes-part-inference",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/where-to-split-large-models-across-gpu-nodes-part-inference/",
+    "en": "/forum/en/ai/where-to-split-large-models-across-gpu-nodes-part-inference/"
+  },
+  "locales": {
+    "ar": {
+      "title": "أفضل استراتيجيات توزيع النماذج الكبيرة عبر العقد",
+      "description": "دليلك التقني لتوزيع نماذج الذكاء الاصطناعي الكبيرة عبر عقد وحدات معالجة الرسومات لتحسين أداء الاستدلال وتقليل زمن الانتقال بفعالية.",
+      "deck": "تستعرض أمازون ويب سيرفيسز أفضل الممارسات والاستراتيجيات الهندسية لتوزيع نماذج اللغات الكبيرة واستدلالها بكفاءة عبر عقد وحدات معالجة الرسومات المتعددة.",
+      "summaryBullets": [
+        "نسخ النماذج التي تتسع بالكامل داخل عقدة واحدة لتحقيق أفضل أداء ممكن دون إبطاء الشبكة.",
+        "استخدام التوازي الأنبوبي بين العقد والتوازي الصشري داخلها عند الحاجة لتقسيم النماذج الضخمة.",
+        "الاعتماد على تقنيات الشبكات عالية الأداء مثل مهايئ النسيج المرن لتسريع تبادل البيانات.",
+        "فصل مرحلتي التعبئة وفك التشفير للحفاظ على استقرار زمن الاستجابة تحت ضغط الاستعلامات الكبيرة."
+      ],
+      "sections": [
+        {
+          "heading": "تحديات الاستدلال الموزع عبر العقد",
+          "paragraphs": [
+            {
+              "text": "عند تقديم نماذج اللغات الكبيرة عبر عقد وحدات معالجة الرسومات المتعددة، تظهر تحديات زمن الانتقال الشبكي مع كل رمز جديد يتم توليده. ويوضح منشور المدونة الصادر عن AWS Machine Learning Blog كيف تؤثر خيارات التخطيط على الأداء العام للاستدلال.",
+              "links": [
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/"
+                }
+              ]
+            },
+            {
+              "text": "تعتمد عملية الاستدلال على مرحلتين رئيسيتين هما التعبئة التي تعالج النص المدخل دفعة واحدة، وفك التشفير الذي يولد الإجابة رمزا برمز. تتطلب كل خطوة فك تشفير تشغيل النموذج بالكامل، مما يولد عمليات تزامن متكررة عبر الشبكة تؤثر على كفاءة النظام الكلية.",
+              "links": []
+            },
+            {
+              "text": "لتحقيق أقصى استفادة من البنية التحتية، يمكن للمطورين الاستفادة من الإرشادات المتاحة عبر vLLM’s guidance لضبط مستويات التوازي وتجنب الاختناقات الشبكية أثناء تشغيل النماذج الضخمة على مجموعات الخوادم.",
+              "links": [
+                {
+                  "text": "vLLM’s guidance",
+                  "url": "https://docs.vllm.ai/en/stable/serving/parallelism_scaling/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "نسخ النماذج التي تتسع داخل عقدة واحدة",
+          "paragraphs": [
+            {
+              "text": "تشير الاختبارات التقنية إلى أنه إذا كانت أوزان النموذج وذاكرة التخزين المؤقت للمفاتيح والقيم تتسع بالكامل داخل عقدة واحدة مزودة بوحدات معالجة رسومات قوية، فإن نسخ النموذج لكل عقدة بشكل مستقل يمنح أفضل أداء ممكن.",
+              "links": []
+            },
+            {
+              "text": "على سبيل المثال، فإن النماذج الكبيرة مثل نموذج مزيج الخبراء المكون من مئات المليارات من المعلمات يمكن تشغيلها بكفاءة عالية على عقدة واحدة قوية دون الحاجة لتقسيمها عبر الشبكة، مما يجنب النظام التأخير الناتج عن الاتصالات بين العقد المختلفة.",
+              "links": []
+            },
+            {
+              "text": "تؤكد النتائج أن تقسيم نموذج يتسع في الأساس داخل عقدة واحدة يؤدي إلى بطء في زمن توليد الرموز بسبب تكلفة الاتصال الشبكي، ولذلك يوصى دائماً بالاكتفاء بنسخ النموذج طالما أن الموارد المتاحة تسمح بذلك.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "التوازي الأنبوبي والصلصري للنماذج الضخمة",
+          "paragraphs": [
+            {
+              "text": "عندما يكون حجم النموذج أكبر من سعة الذاكرة في عقدة واحدة، يصبح من الضروري توزيع طبقاته باستخدام تقنيات التوازي المتقدمة. يتم تطبيق التوازي الأنبوبي عبر العقد المختلفة بينما يتم الاحتفاظ بالتوازي الصشري داخل كل عقدة منفردة.",
+              "links": []
+            },
+            {
+              "text": "تساعد هذه الاستراتيجية في تقليل حجم الرسائل المتبادلة عبر الشبكة، حيث تقتصر عمليات التزامن الكثيفة على الوحدات داخل نفس العقدة، بينما تنتقل البيانات بين العقد بشكل منظم وفقاً للبنية الأنبوبية للنموذج.",
+              "links": []
+            },
+            {
+              "text": "توفر منصات الإدارة الحديثة مثل Amazon Elastic Kubernetes Service بيئة مرنة لتشغيل هذه الأعباء وتنسيقها بين العقد المتعددة باستخدام أدوات متقدمة لتوزيع الموارد وحجزها بكفاءة عالية.",
+              "links": [
+                {
+                  "text": "Amazon Elastic Kubernetes Service",
+                  "url": "https://aws.amazon.com/eks/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "استخدام البنية التحتية لشبكات EFA المتقدمة",
+          "paragraphs": [
+            {
+              "text": "تعتمد كفاءة الاتصال بين عقد وحدات معالجة الرسومات بشكل أساسي على تقنيات الشبكات عالية السرعة والنطاق الترددي العريض. يتيح استخدام تقنية Elastic Fabric Adapter تسريع عمليات النقل المتبادل للبيانات والحد من زمن الانتقال الكلي.",
+              "links": [
+                {
+                  "text": "Elastic Fabric Adapter",
+                  "url": "https://aws.amazon.com/hpc/efa/"
+                }
+              ]
+            },
+            {
+              "text": "تستفيد النماذج الموزعة بشكل كبير من هذه البنية التحتية الشبكية، خصوصاً عند التعامل مع نماذج خليط الخبراء التي تتطلب تبديل الحالات المخفية للرموز بسرعة فائقة بين العقد التي تستضيف الخبراء المختلفين.",
+              "links": []
+            },
+            {
+              "text": "تساهم هذه التحسينات في تمكين المطورين من تشغيل نماذج ضخمة ومعقدة للغاية دون التضحية بأداء الاستدلال أو التعرض لمشاكل بطء الاستجابة تحت الضغط العالي من طلبات المستخدمين المتزامنة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "إدارة الحوسبة الموزعة عبر SageMaker HyperPod",
+          "paragraphs": [
+            {
+              "text": "تسهل منصة Amazon SageMaker HyperPod عملية نشر وإدارة مجموعات الحوسبة الضخمة المخصصة لتدريب واستدلال نماذج الذكاء الاصطناعي عبر عقد متعددة مع ضمان الاستقرار والاعتمادية العالية.",
+              "links": [
+                {
+                  "text": "Amazon SageMaker HyperPod",
+                  "url": "https://aws.amazon.com/sagemaker/ai/hyperpod/"
+                }
+              ]
+            },
+            {
+              "text": "تتيح هذه البيئة للمؤسسات إمكانية مراقبة أداء العقد وتوزيع المهام الذكية بكفاءة، مما يقلل من وقت التوقف ويحسن من استغلال موارد وحدات معالجة الرسومات المتاحة إلى أقصى حد ممكن.",
+              "links": []
+            },
+            {
+              "text": "تعتبر هذه الحلول المتكاملة ضرورية للفرق التقنية التي تسعى لتشغيل نماذج لغوية فائقة الحجم في بيئات إنتاجية تتطلب استجابة فورية واستقراراً مستمراً تحت مختلف ظروف التشغيل والضغط.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "نماذج اللغات الكبيرة",
+        "الحوسبة السحابية",
+        "وحدات معالجة الرسومات",
+        "أمازون ويب سيرفيسز",
+        "الاستدلال الموزع"
+      ],
+      "entities": [
+        "AWS",
+        "Amazon EKS",
+        "SageMaker HyperPod",
+        "Elastic Fabric Adapter"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "20 ديسمبر 2026",
+      "modifiedLabel": "20 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 587
+    },
+    "en": {
+      "title": "Scaling Large Model Inference Across GPU Nodes",
+      "description": "Explore strategies for serving large language models across GPU nodes on Amazon EKS and SageMaker HyperPod using EFA and vLLM.",
+      "deck": "Serving large models across multiple GPU nodes introduces network latency bottlenecks during token generation. A new AWS workflow guides multi-node inference configuration on Amazon EKS and SageMaker HyperPod.",
+      "summaryBullets": [
+        "Replicating models that fit on a single node prevents unnecessary cross-node network overhead.",
+        "Pipeline parallelism across nodes combined with tensor parallelism inside nodes optimizes larger models.",
+        "Expert parallelism utilizes DeepEP on EFA for efficient mixture-of-experts model distribution.",
+        "Disaggregating prefill and decode phases helps maintain steady latency under heavy traffic."
+      ],
+      "sections": [
+        {
+          "heading": "Introduction to Multi-Node Inference",
+          "paragraphs": [
+            {
+              "text": "When serving large language models (LLMs) across multiple GPU nodes, network overhead directly impacts user experience because every generated token relies on a sequence of small network messages. Following the practices outlined in Part 1, layout choices heavily dictate time per token during inference operations.",
+              "links": [
+                {
+                  "text": "Part 1",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/"
+                }
+              ]
+            },
+            {
+              "text": "This framework applies an inference workflow across GPU nodes connected by Elastic Fabric Adapter (EFA), assisting engineers in deciding whether to span models across nodes and how to maintain close serving replicas using Amazon Elastic Kubernetes Service (Amazon EKS) and Amazon SageMaker HyperPod.",
+              "links": [
+                {
+                  "text": "Elastic Fabric Adapter",
+                  "url": "https://aws.amazon.com/hpc/efa/"
+                },
+                {
+                  "text": "Amazon Elastic Kubernetes Service",
+                  "url": "https://aws.amazon.com/eks/"
+                },
+                {
+                  "text": "Amazon SageMaker HyperPod",
+                  "url": "https://aws.amazon.com/sagemaker/ai/hyperpod/"
+                }
+              ]
+            },
+            {
+              "text": "Deployments utilize vLLM running on high-performance p5en.48xlarge nodes equipped with eight NVIDIA H200 GPUs. Internal validation tests evaluated large architectures such as DeepSeek-V3 and Kimi K2 Instruct to establish best practices for multi-node configurations.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Replication Versus Splitting",
+          "paragraphs": [
+            {
+              "text": "The primary decision path for serving a model across multiple nodes begins with evaluation of weight and KV cache sizing. If the model fits within the memory footprint of a single node, running a single copy per node is recommended.",
+              "links": []
+            },
+            {
+              "text": "For example, DeepSeek-V3 features 671 billion parameters using FP8 weights that fit comfortably onto a single p5en.48xlarge node while leaving substantial room for the KV cache. Splitting the tensor parallel group across multiple nodes typically introduces latency penalties due to frequent all-reduce operations across the network.",
+              "links": []
+            },
+            {
+              "text": "Engineers should follow vLLM’s guidance when configuring parallel execution layouts to prevent unnecessary cross-node communication overhead during standard workloads.",
+              "links": [
+                {
+                  "text": "vLLM’s guidance",
+                  "url": "https://docs.vllm.ai/en/stable/serving/parallelism_scaling/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Pipeline Parallelism for Oversized Models",
+          "paragraphs": [
+            {
+              "text": "When models exceed the capacity of a single hardware node, pipeline parallelism across nodes combined with tensor parallelism inside each node provides a scalable alternative. Kimi K2 Instruct, for instance, contains one trillion parameters and requires careful resource distribution.",
+              "links": []
+            },
+            {
+              "text": "To deploy complex architectures on Kubernetes clusters, teams can follow official documentation detailing how to Deploy LLMs on Amazon EKS using vLLM Deep Learning Containers alongside specialized multi-node configuration examples.",
+              "links": [
+                {
+                  "text": "Deploy LLMs on Amazon EKS using vLLM Deep Learning Containers",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/deploy-llms-on-amazon-eks-using-vllm-deep-learning-containers/"
+                }
+              ]
+            },
+            {
+              "text": "Open-source reference implementations such as kimi-k2-multi-node provide practical templates for running large-scale workloads as StatefulSets with designated pod topologies across managed infrastructure.",
+              "links": [
+                {
+                  "text": "kimi-k2-multi-node",
+                  "url": "https://github.com/awslabs/awsome-distributed-ai/tree/main/examples/inference/vllm/kimi-k2-multi-node"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Expert Parallelism and Advanced Optimization",
+          "paragraphs": [
+            {
+              "text": "Mixture-of-experts (MoE) models introduce unique scaling challenges that can be addressed by spreading experts across multiple GPUs and nodes using expert parallelism. Frameworks like DeepEP facilitate efficient communication patterns for these complex layers.",
+              "links": [
+                {
+                  "text": "DeepEP",
+                  "url": "https://github.com/deepseek-ai/DeepEP"
+                }
+              ]
+            },
+            {
+              "text": "Additionally, teams operating under prefill-heavy traffic patterns can disaggregate the prefill and decode phases across separate nodes. This separation ensures that compute-bound prompt processing does not interfere with the strict latency requirements of token generation.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Infrastructure Prerequisites and Validation",
+          "paragraphs": [
+            {
+              "text": "Implementing these distributed inference patterns requires meeting specific foundational configuration standards. Administrators must ensure all underlying container environments satisfy the Part 1 prerequisites before launching multi-node serving jobs.",
+              "links": [
+                {
+                  "text": "the Part 1 prerequisites",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training#prerequisites"
+                }
+              ]
+            },
+            {
+              "text": "Ensuring proper container integration with the EFA software stack and provisioning sufficient node-level storage capacity guarantees reliable execution during large-scale model benchmarking and production serving.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "AWS",
+        "GPU",
+        "Machine Learning",
+        "Large Language Models",
+        "Kubernetes",
+        "Inference",
+        "Distributed Systems"
+      ],
+      "entities": [
+        "Amazon Web Services",
+        "Amazon EKS",
+        "SageMaker HyperPod",
+        "vLLM",
+        "NVIDIA"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 20, 2026",
+      "modifiedLabel": "December 20, 2026",
+      "readMinutes": 3,
+      "wordCount": 537
+    }
+  },
+  "datePublished": "2026-12-20T05:15:21.558619+03:00",
+  "dateModified": "2026-12-20T05:15:21.558619+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/where-to-split-large-models-across-gpu-nodes-part-inference/hero.webp",
+    "card": "/forum/assets/posts/2026/12/where-to-split-large-models-across-gpu-nodes-part-inference/card.webp",
+    "social": "/forum/assets/posts/2026/12/where-to-split-large-models-across-gpu-nodes-part-inference/social.jpg",
+    "alt": {
+      "ar": "أفضل استراتيجيات توزيع النماذج الكبيرة عبر العقد",
+      "en": "Scaling Large Model Inference Across GPU Nodes"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part2-featured-image.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/where-to-split-large-models-across-gpu-nodes-part-inference/inline-01.webp",
+        "width": 1086,
+        "height": 1050,
+        "alt": {
+          "ar": "أفضل استراتيجيات توزيع النماذج الكبيرة عبر العقد",
+          "en": "Diagram of serving layouts on two p5en.48xlarge nodes showing how often tensor, pipeline, expert, and data parallelism each send traffic over EFA per generated token"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part2-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/where-to-split-large-models-across-gpu-nodes-part-inference/inline-02.webp",
+        "width": 1400,
+        "height": 485,
+        "alt": {
+          "ar": "أفضل استراتيجيات توزيع النماذج الكبيرة عبر العقد",
+          "en": "Two charts of Kimi K2 FP8 on one and two p5en.48xlarge nodes: output throughput on the left and median time per output token on the right"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part2-2.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/where-to-split-large-models-across-gpu-nodes-part-inference/inline-03.webp",
+        "width": 1400,
+        "height": 507,
+        "alt": {
+          "ar": "أفضل استراتيجيات توزيع النماذج الكبيرة عبر العقد",
+          "en": "Bar charts of DeepEP V2 dispatch and combine times on one and two p5en.48xlarge nodes, at decode-sized and prefill-sized batches, for near and far node pairs"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part2-3.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/where-to-split-large-models-across-gpu-nodes-part-inference/inline-04.webp",
+        "width": 1400,
+        "height": 410,
+        "alt": {
+          "ar": "أفضل استراتيجيات توزيع النماذج الكبيرة عبر العقد",
+          "en": "Diagram of prefill/decode disaggregation: the decode node pulling each prompt’s KV cache from the prefill node over EFA with NIXL"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part2-4.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+      "type": "official",
+      "title": "Where to split large models across GPU nodes, Part 2: Inference"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference",
+  "sourceTitle": "Where to split large models across GPU nodes, Part 2: Inference",
+  "trendScore": 103.4,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-20T02:15:22+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 2
+  },
+  "contentFile": "forum/content/2026/12/where-to-split-large-models-across-gpu-nodes-part-inference.json"
+}
