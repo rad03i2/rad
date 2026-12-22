@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "f104d5e32f2602b08381",
+  "slug": "build-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/build-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/",
+    "en": "/forum/en/ai/build-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/"
+  },
+  "locales": {
+    "ar": {
+      "title": "AWS تطلق وكيل Text-to-SQL ذاتي التصحيح على Amazon Bedrock",
+      "description": "توفر AWS حلاً قابلاً للنشر الفوري لوكيل ذكاء اصطناعي يحوّل الأسئلة النصية إلى استعلامات SQL، مع تصحيح ذاتي للأخطاء وتخزين مؤقت دلالي لتسريع الأداء وتقليل التكاليف.",
+      "deck": "تقدم AWS حلاً عملياً لسد الفجوة بين النماذج التجريبية والتطبيقات الإنتاجية في تحويل النص إلى استعلامات SQL، من خلال وكيل ذكي يعتمد على التخزين المؤقت الدلالي والتصحيح التلقائي.",
+      "summaryBullets": [
+        "وكيل ذاتي التصحيح يعيد بناء الاستعلامات الفاشلة حتى ثلاث مرات بناءً على نوع الخطأ.",
+        "تخزين مؤقت ثنائي المراحل باستخدام Amazon MemoryDB يقلل زمن الاستجابة للأسئلة المتكررة إلى 170 مللي ثانية.",
+        "دعم متعدد لمحركات قواعد البيانات مثل Redshift وRDS وSnowflake عبر نمط موصلات قابل للتبديل.",
+        "نشر البنية التحتية بالكامل عبر قالب CloudFormation واحد في أقل من 30 دقيقة."
+      ],
+      "sections": [
+        {
+          "heading": "سد الفجوة بين النماذج التجريبية والإنتاجية",
+          "paragraphs": [
+            {
+              "text": "تواجه أنظمة تحويل النص إلى استعلامات SQL (Text-to-SQL) تحديات كبيرة عند انتقالها من مرحلة النموذج التجريبي إلى البيئة الإنتاجية. تشير مدونة تعلم الآلة في AWS إلى أن العديد من الحلول المتاحة تفتقر إلى التنفيذ الشامل الذي يتعامل مع التحقق من صحة الاستعلامات، واستعادة الأخطاء، وتخزين الأسئلة المتكررة. لسد هذه الفجوة، قدمت AWS حلاً قابلاً للنشر الفوري يعتمد على إطار عمل Strands Agents SDK ومنصة Amazon Bedrock، مما يتيح للمطورين بناء وكلاء ذكاء اصطناعي قادرين على فهم الأسئلة الطبيعية وتحويلها إلى استعلامات دقيقة.",
+              "links": [
+                {
+                  "text": "مدونة تعلم الآلة في AWS",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "آلية التصحيح الذاتي للأخطاء",
+          "paragraphs": [
+            {
+              "text": "يمتاز الوكيل الجديد بقدرة على التصحيح الذاتي عند فشل الاستعلامات المولدة. بدلاً من إعادة إرسال نفس الاستعلام الفاشل، يقوم الوكيل بتصنيف نوع الخطأ، سواء كان خطأً في الصياغة، أو عدم تطابق في المخطط، أو فلتراً غير صالح، أو انتهاءً للوقت. ثم يعيد تغذية سياق الخطأ إلى النموذج مع تلميح تصحيح مستهدف، مما يسمح للنموذج بكتابة استعلام جديد. تستمر هذه العملية حتى ثلاث مرات كحد أقصى، مما يضمن دقة النتائج ويقلل من الحاجة إلى التدخل البشري في معالجة الأخطاء الشائعة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "التخزين المؤقت الدلالي ثنائي المراحل",
+          "paragraphs": [
+            {
+              "text": "لتحسين الأداء وتقليل التكاليف، يعتمد الحل على نظام تخزين مؤقت دلالى ثنائي المراحل. تستخدم المرحلة الأولى قاعدة بيانات Amazon MemoryDB (Valkey) لإجراء بحث تشابه متجهي من جهة الخادم، مما يتيح اعتراض الأسئلة المتكررة أو المعاد صياغتها قبل وصولها إلى نموذج اللغة الكبير. أظهرت الاختبارات أن هذا النظام يستجيب للأسئلة المطابقة تقريباً في حوالي 170 مللي ثانية، وهو أسرع بـ 85 مرة مقارنةً بالمعالجة الكاملة دون تخزين مؤقت.",
+              "links": []
+            },
+            {
+              "text": "تتجاوز المرحلة الثانية مجرد حساب التشابه الرياضي لضمان الدقة. بعد تحديد أقرب سؤال مخزن، يطلب النظام من نموذج صغير وسريع (Claude Haiku) تأكيد ما إذا كان نفس الاستعلام سيوفر الإجابة الصحيحة لكلا السؤالين. هذا النهج يمنع تقديم إجابات خاطئة للأسئلة التي تشترك في المصطلحات لكن تختلف في المعنى، مما رفع معدل الإصابة الآمن إلى 77% دون أي إجابات خاطئة في مجموعة الاختبار.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الدعم متعدد المحركات والنشر السحابي",
+          "paragraphs": [
+            {
+              "text": "يوفر الحل مرونة عالية من خلال نمط موصلات قابل للتبديل، مما يسمح لنفس كود الوكيل بالعمل مع محركات قواعد بيانات متعددة، بما في ذلك Amazon Redshift، وAmazon RDS (لإصدارات PostgreSQL وMySQL)، وSnowflake. يختار المستخدم المحرك المطلوب أثناء النشر عبر معلمات قالب AWS CloudFormation. كما يعمل الوكيل ضمن بيئة Amazon Bedrock AgentCore runtime داخل شبكة VPC الخاصة بالمستخدم، مما يضمن وصولاً آمناً وخاصاً إلى قاعدة البيانات ونظام التخزين المؤقت.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore runtime",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "البنية التحتية والنتائج التقييمية",
+          "paragraphs": [
+            {
+              "text": "يمكن نشر البنية التحتية الكاملة، بما في ذلك مخزن المتجهات ونظام التخزين المؤقت، باستخدام قالب CloudFormation واحد في أقل من 30 دقيقة. يوفر هذا القالب أيضاً إمكانية المراقبة الكاملة عبر AgentCore observability، حيث يتم تسجيل مسار (trace) لكل سؤال. في اختبارات التقييم على قاعدة بيانات تحليلات المخاطر، نجح الوكيل في الإجابة بشكل صحيح على جميع الأسئلة الثمانية الاختبارية، مع الاستفادة من حلقة التصحيح الذاتي لكل استعلام.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Amazon Bedrock",
+        "Text-to-SQL",
+        "الذكاء الاصطناعي",
+        "AWS",
+        "قواعد البيانات",
+        "التخزين المؤقت الدلالي"
+      ],
+      "entities": [
+        "Amazon Web Services (AWS)",
+        "Amazon Bedrock",
+        "Amazon MemoryDB",
+        "Amazon Redshift",
+        "Amazon RDS",
+        "Snowflake",
+        "Strands Agents SDK"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "23 ديسمبر 2026",
+      "modifiedLabel": "23 ديسمبر 2026",
+      "readMinutes": 3,
+      "wordCount": 533
+    },
+    "en": {
+      "title": "Build a Self-Correcting Text-to-SQL Agent on AWS",
+      "description": "Deploy a self-correcting Text-to-SQL agent on Amazon Bedrock using the Strands Agents SDK, featuring semantic caching and multi-engine support.",
+      "deck": "A new deployable reference implementation bridges the production gap for Text-to-SQL systems by combining automated query correction, semantic caching, and infrastructure-as-code deployment on Amazon Bedrock.",
+      "summaryBullets": [
+        "Deploys a self-correcting Text-to-SQL agent using the Strands Agents SDK and Amazon Bedrock.",
+        "Utilizes a single AWS CloudFormation template to provision the vector store, semantic cache, and multi-engine connectors in under 30 minutes.",
+        "Features a two-stage semantic caching design powered by Amazon MemoryDB for Valkey to intercept repeated and paraphrased questions.",
+        "Supports multiple database engines including Amazon Redshift, Amazon RDS, and Snowflake with full observability via the Amazon Bedrock AgentCore runtime."
+      ],
+      "sections": [
+        {
+          "heading": "Bridging the Production Gap for Text-to-SQL",
+          "paragraphs": [
+            {
+              "text": "Natural-language-to-SQL systems often face a production gap, lacking complete deployable reference implementations that combine query validation, error recovery, and repeated question caching in a single repository. To address this, developers can build a self-correcting Text-to-SQL agent leveraging the Strands Agents SDK and Amazon Bedrock. Detailed guidance and infrastructure specifications are provided in the AWS Machine Learning Blog.",
+              "links": [
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/"
+                }
+              ]
+            },
+            {
+              "text": "The complete source code and infrastructure-as-code files are hosted in a sample repository on GitHub, enabling teams to deploy the entire architecture using a single AWS CloudFormation template.",
+              "links": [
+                {
+                  "text": "sample repository on GitHub",
+                  "url": "https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Architecture and Deployment on Amazon Bedrock",
+          "paragraphs": [
+            {
+              "text": "The agent runs on the Amazon Bedrock AgentCore runtime within a private VPC, ensuring secure communication with enterprise data sources and caching layers. Every user query generates a trace tracked by AgentCore observability tools, providing full transparency into execution steps and model behavior.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore runtime",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html"
+                }
+              ]
+            },
+            {
+              "text": "Deployment typically completes in under 30 minutes using the CloudFormation template, which provisions all necessary components including vector stores and semantic caches. Further instructions are available in the official deployment guide.",
+              "links": [
+                {
+                  "text": "deployment guide",
+                  "url": "https://github.com/aws-samples/sample-self-correcting-text-to-sql-agent/blob/main/docs/deployment.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Automated Self-Correction and Multi-Engine Support",
+          "paragraphs": [
+            {
+              "text": "When a generated SQL query fails upon execution, the agent classifies the failure type—such as syntax errors, schema mismatches, invalid filters, or timeouts. Instead of resending the identical query, the system feeds error contexts back to the underlying model along with targeted correction hints, allowing it to rewrite and retry the query up to three times.",
+              "links": []
+            },
+            {
+              "text": "The architecture incorporates a pluggable connector pattern that allows the exact same agent code to operate across multiple relational and analytical database engines. Administrators can select their preferred backend at deployment time, with out-of-the-box support for Amazon Redshift, Amazon RDS for PostgreSQL and MySQL, and Snowflake.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Two-Stage Semantic Caching Design",
+          "paragraphs": [
+            {
+              "text": "To reduce redundant model invocations and lower operational latency, the architecture implements a semantic cache powered by Amazon MemoryDB for Valkey. This layer performs server-side vector similarity search to intercept repeated and paraphrased user inquiries before they reach the main SQL generation model.",
+              "links": []
+            },
+            {
+              "text": "The caching system utilizes a two-stage process to maintain safety and accuracy. Stage one applies a loose cosine similarity threshold to cast a wide retrieval net, while stage two utilizes a lightweight model to confirm whether paraphrased queries require identical database responses, preventing false matches from altered wording.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Amazon Bedrock",
+        "Text-to-SQL",
+        "Artificial Intelligence",
+        "CloudFormation",
+        "AWS",
+        "Semantic Cache",
+        "Strands Agents SDK"
+      ],
+      "entities": [
+        "Amazon Web Services",
+        "Amazon Bedrock",
+        "Snowflake",
+        "Amazon Redshift",
+        "Amazon RDS",
+        "Amazon MemoryDB"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 23, 2026",
+      "modifiedLabel": "December 23, 2026",
+      "readMinutes": 3,
+      "wordCount": 469
+    }
+  },
+  "datePublished": "2026-12-23T01:57:23.476004+03:00",
+  "dateModified": "2026-12-23T01:57:23.476004+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/build-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/hero.webp",
+    "card": "/forum/assets/posts/2026/12/build-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/card.webp",
+    "social": "/forum/assets/posts/2026/12/build-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/social.jpg",
+    "alt": {
+      "ar": "AWS تطلق وكيل Text-to-SQL ذاتي التصحيح على Amazon Bedrock",
+      "en": "Build a Self-Correcting Text-to-SQL Agent on AWS"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21389-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/build-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/inline-01.webp",
+        "width": 1296,
+        "height": 930,
+        "alt": {
+          "ar": "AWS تطلق وكيل Text-to-SQL ذاتي التصحيح على Amazon Bedrock",
+          "en": "Architecture diagram of the self-correcting Text-to-SQL agent showing the semantic cache check, knowledge base retrieval, SQL generation and execution, and the self-correction loop on Amazon Bedrock"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21389-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/build-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/inline-02.webp",
+        "width": 773,
+        "height": 581,
+        "alt": {
+          "ar": "AWS تطلق وكيل Text-to-SQL ذاتي التصحيح على Amazon Bedrock",
+          "en": "AgentCore observability trace of a cache miss showing the embedding, vector search, knowledge base retrieval, and model generation spans, about 11.8 seconds end to end"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21389-2.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/",
+      "type": "official",
+      "title": "Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock",
+  "sourceTitle": "Build a self-correcting Text-to-SQL agent with semantic caching on Amazon Bedrock",
+  "trendScore": 113.93,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-22T22:57:24+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/build-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock.json"
+}
