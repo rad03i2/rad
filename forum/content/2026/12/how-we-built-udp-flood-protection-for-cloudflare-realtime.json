@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "183ab94cf7e30ed403e7",
+  "slug": "how-we-built-udp-flood-protection-for-cloudflare-realtime",
+  "categorySlug": "web",
+  "urls": {
+    "ar": "/forum/ar/web/how-we-built-udp-flood-protection-for-cloudflare-realtime/",
+    "en": "/forum/en/web/how-we-built-udp-flood-protection-for-cloudflare-realtime/"
+  },
+  "locales": {
+    "ar": {
+      "title": "كيف بنى كلاودفلار حماية ضد هجمات UDP لخدمة Realtime",
+      "description": "أطلق كلاودفلار نظام حماية متقدم ضد هجمات حجب الخدمة باستخدام eBPF على حافة الشبكة، لضمان استمرارية خدمة Realtime وتقليل زمن الاستجابة دون تأخير.",
+      "deck": "بعد حادث حرج في 2025، طوّر كلاودفلار فلاتر شبكة مخصصة لحماية خدمات STUN وTURN من هجمات UDP، مع الحفاظ على أداء فائق للمستخدمين.",
+      "summaryBullets": [
+        "اعتمد كلاودفلار على تقنية eBPF لبناء فلاتر حماية تعمل على مستوى النواة دون إضافة زمن استجابة.",
+        "استهدف النظام مصادر الحركة المرورية العالية المعدل لإسقاطها قبل وصولها للخدمات الأساسية.",
+        "تضمنت الحماية خدمات STUN وTURN التي تعتمد على بروتوكولات WebRTC للتواصل الفوري.",
+        "حافظ النظام على متوسط زمن وصول أول بايت عند 4.2 مللي ثانية بين المستخدمين."
+      ],
+      "sections": [
+        {
+          "heading": "تحدٍ في حماية الخدمات الفورية",
+          "paragraphs": [
+            {
+              "text": "تُعد خدمة Cloudflare Realtime أداة أساسية للمطورين لبناء منتجات فورية عالمية عالية الأداء. تعتمد هذه الخدمة على بروتوكولات WebRTC، وتحديداً STUN وTURN، لتسهيل الاتصالات بين المستخدمين عبر حافة الشبكة. ومع تزايد الاعتماد على هذه الخدمات، أصبحت عرضة لهجمات حجب الخدمة، خاصة هجمات UDP التي تستهدف استنزاف الموارد.",
+              "links": [
+                {
+                  "text": "Cloudflare Realtime",
+                  "url": "https://www.cloudflare.com/products/realtime/"
+                }
+              ]
+            },
+            {
+              "text": "في عام 2025، واجه كلاودفلار حادثة تشغيلية حيث تسببت ذروة في حركة المرور في تقييد اتصالات الفيديو عبر خدمة TURN. أظهرت التحليلات أن الحماية العامة من هجمات حجب الخدمة (DoSD) كانت تزيل حزم البيانات بشكل مفرط، مما أدى إلى فقدان حزم بيانات المستخدمين الشرعيين. هذا الوضع دفع الفريق الهندسي لإعادة تصميم آلية الحماية لتلائم طبيعة الخدمات الفورية التي لا تتسامح مع أي تأخير.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "طبيعة هجمات UDP على الشبكات الفورية",
+          "paragraphs": [
+            {
+              "text": "تختلف هجمات حجب الخدمة الموجهة ضد خدمات الوسائط الفورية عن تلك الموجهة ضد مواقع الويب التقليدية. تعتمد خدمات مثل الألعاب متعددة اللاعبين والبث المباشر على بروتوكول UDP لنقل كميات هائلة من البيانات بأقل زمن استجابة ممكن. هذا يجعلها أهدافاً مثالية للهجمات التي تحاول غمر الخوادم بحزم بيانات زائفة، مما يؤدي إلى انهيار الاتصال أو تدهور جودة الخدمة.",
+              "links": []
+            },
+            {
+              "text": "تستخدم شبكة كلاودفلار حافة موزعة في أكثر من 335 مدينة حول العالم، مما يسمح للمستخدمين بالاتصال بأقرب نقطة حضور. تنتقل بيانات الوسائط عبر العمود الفقري للشبكة بدلاً من الإنترنت العام، مما يقلل من زمن التأخير. ومع ذلك، تتطلب هذه البنية حماية دقيقة تضمن عدم تأثر المستخدمين العاديين عند تعرض جزء من الشبكة لهجوم.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "دور بروتوكولات STUN وTURN",
+          "paragraphs": [
+            {
+              "text": "يعمل بروتوكول STUN (Session Traversal Utilities for NAT) كمراة تكشف للمستخدم عنوان IP العام وميناء الاتصال. بينما يتدخل بروتوكول TURN (Traversal Using Relays around NAT) عندما تفشل الاتصالات المباشرة بين المستخدمين بسبب جدران الحماية أو أجهزة NAT المعقدة. يقوم خادم TURN بتمرير البيانات بين الطرفين، مما يتطلب مصادقة للمستخدمين لضمان عدم إساءة الاستخدام.",
+              "links": [
+                {
+                  "text": "STUN",
+                  "url": "https://www.rfc-editor.org/info/rfc5389/"
+                }
+              ]
+            },
+            {
+              "text": "تعتبر خوادم TURN مرشحةً رئيسية للهجمات بسبب طبيعتها العامة وكونها نقطة تمرير للبيانات. يوفر كلاودفلار نقطة نهاية عامة turn.cloudflare.com تستخدم تقنية anycast لتوجيه المستخدمين لأقرب مركز بيانات. يتطلب هذا النوع من الخوادم معالجة مدخلات ومخرجات مكثفة، مما يجعل أي تأخير في معالجة الحزم غير مقبول في التطبيقات الحساسة زمنياً.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الحل التقني باستخدام eBPF",
+          "paragraphs": [
+            {
+              "text": "للتغلب على قيود الحماية التقليدية، اعتمد فريق كلاودفلار على تقنية eBPF، وهي إطار عمل قوي في نظام لينكس يسمح بتشغيل برامج مخصصة داخل نواة النظام. مكنت هذه التقنية من بناء فلاتر شبكة تعمل على مستوى الحافة، قادرة على تحليل حركة المرور وإسقاط الحزم القادمة من مصادر عالية المعدل دون التأثير على أداء المستخدمين الآخرين.",
+              "links": []
+            },
+            {
+              "text": "تتميز هذه الفلاتر بقدرتها على العمل بسرعة فائقة، حيث يتم اتخاذ قرار إسقاط الحزم الزائدة في مرحلة مبكرة من مسار المعالجة. هذا النهج يضمن أن الخدمة تبقى سريعة وآمنة في نفس الوقت، وهو أمر حاسم لخدمات مثل الألعاب السحابية ومؤتمرات الفيديو التي تتطلب استجابة فورية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الأداء والنتائج العملية",
+          "paragraphs": [
+            {
+              "text": "بعد تطبيق نظام الحماية الجديد، حافظت خدمة Cloudflare Realtime على مستويات أداء عالية. تشير البيانات إلى أن متوسط زمن وصول أول بايت (Time to First Byte) بين المستخدمين بلغ 4.2 مللي ثانية، وهو رقم تنافسي جداً في سوق الخدمات الفورية. هذا الأداء يؤكد نجاح الفلاتر في موازنة بين الأمان والكفاءة.",
+              "links": []
+            },
+            {
+              "text": "تُظهر هذه التجربة كيف يمكن للشركات الكبيرة تطوير حلول مخصصة تتجاوز الأدوات الجاهزة. من خلال فهم عميق لهندسة الشبكة وبروتوكولات الوسائط، نجح كلاودفلار في حماية ملايين المستخدمين المتزامنين من الألعاب ومؤتمرات الهاتف والفيديو دون إضافة أي عبء زمني ملحوظ.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "كلاودفلار",
+        "أمن سيبراني",
+        "حجب الخدمة",
+        "eBPF",
+        "WebRTC",
+        "شبكات حافة",
+        "UDP"
+      ],
+      "entities": [
+        "Cloudflare",
+        "Cloudflare Realtime",
+        "eBPF",
+        "STUN",
+        "TURN",
+        "WebRTC"
+      ],
+      "category": "الويب",
+      "dateLabel": "23 ديسمبر 2026",
+      "modifiedLabel": "23 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 609
+    },
+    "en": {
+      "title": "Cloudflare Builds New UDP Flood Protection for Realtime Services",
+      "description": "Cloudflare details how it engineered a custom anti-DoS defense using eBPF socket filters at the edge to protect its global Realtime services.",
+      "deck": "Following a traffic burst incident in 2025, Cloudflare developed a dedicated edge-based anti-DoS protection mechanism using eBPF socket filters for its real-time media and networking infrastructure.",
+      "summaryBullets": [
+        "Cloudflare Realtime provides global, high-performance infrastructure including STUN and TURN services.",
+        "A traffic burst and resulting incident in 2025 exposed limitations in generic edge DoS protections.",
+        "Engineers built custom anti-DoS protection utilizing eBPF socket filters directly at the edge.",
+        "The new filtering solution drops traffic from high-rate sources without introducing latency for legitimate users."
+      ],
+      "sections": [
+        {
+          "heading": "Powering Global Real-Time Infrastructure",
+          "paragraphs": [
+            {
+              "text": "Cloudflare Realtime is a comprehensive toolkit designed to help developers build high-performance, worldwide real-time products. The underlying architecture relies heavily on two primary services: stun.cloudflare.com, which is freely accessible to anyone on the Internet to identify source IP addresses and ports observed by the STUN server, and turn.cloudflare.com, which relays data between peers when direct connections fail. Both services are reachable worldwide, though the TURN service requires authentication.",
+              "links": [
+                {
+                  "text": "Cloudflare Realtime",
+                  "url": "https://www.cloudflare.com/products/realtime/"
+                },
+                {
+                  "text": "reachable worldwide",
+                  "url": "https://blog.cloudflare.com/webrtc-turn-using-anycast/"
+                }
+              ]
+            },
+            {
+              "text": "These networking endpoints are engineered to be the most performant on the market, serving millions of concurrent gaming, video conferencing, and telephony users. Common uses for the technology include video conferencing, multiplayer video game networking, and cloud gaming. Users connect to the nearest point of presence from among Cloudflare data centers distributed across more than 335 cities globally, utilizing the company's private backbone rather than the public Internet for fast data exchange.",
+              "links": [
+                {
+                  "text": "more than 335 cities",
+                  "url": "https://www.cloudflare.com/network/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "The Role of WebRTC, STUN, and TURN Protocols",
+          "paragraphs": [
+            {
+              "text": "To understand the engineering challenges involved in securing these low-latency channels, it helps to examine the underlying WebRTC architecture. WebRTC is a web API and protocol standard enabling browsers to exchange audio, video, and general data in real time. Because many devices sit behind Network Address Translation (NAT) devices to conserve the limited supply of public IPv4 addresses, protocols like STUN (Session Traversal Utilities for NAT) are necessary to help clients discover their public IP addresses and ports.",
+              "links": []
+            },
+            {
+              "text": "When direct peer-to-peer connections fail due to strict firewalls or complex NAT behaviors, the IETF-designed TURN (Traversal Using Relays around NAT) protocol steps in. TURN servers act as dedicated relay points. Clients send an Allocate request to reserve a relayed transport address, and all subsequent media packets flow through the TURN server. Because these infrastructure components must handle intensive input and output operations, Cloudflare utilizes anycast routing so users can connect to the closest available data center.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "The 2025 Incident and Edge Architecture Challenges",
+          "paragraphs": [
+            {
+              "text": "Real-time products often rely on UDP as a first-class citizen transport protocol to achieve minimal latency. However, this high-throughput requirement also makes real-time media servers attractive targets for UDP-based DoS attacks. The public availability of services like the STUN server and TURN endpoints increases their exposure to malicious traffic floods.",
+              "links": [
+                {
+                  "text": "UDP-based DoS attacks",
+                  "url": "https://www.cloudflare.com/learning/ddos/udp-flood-ddos-attack/"
+                }
+              ]
+            },
+            {
+              "text": "Cloudflare experienced a significant UDP flood burst in 2025 that impacted video communications utilizing TURN. During the incident, customer connections hit network throughput thresholds, and the platform observed substantial packet dropping. The root cause traced back to the architecture of the edge servers. Every edge service at Cloudflare sits under a denial of service daemon, and the UDP-based services had previously relied on generic protection limits.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Building eBPF Socket Filters for Edge Protection",
+          "paragraphs": [
+            {
+              "text": "To resolve these operational bottlenecks and harden the infrastructure against future volumetric floods, Cloudflare engineered a custom anti-DoS protection mechanism. By leveraging eBPF, a powerful Linux technology, the engineering team constructed specialized network filters capable of dropping traffic from extremely high-rate sources directly at the edge.",
+              "links": []
+            },
+            {
+              "text": "Developing this countermeasure required balancing strict security requirements with performance constraints. Real-time media streams cannot tolerate added processing delays. The resulting eBPF socket filter solution successfully identifies and mitigates malicious traffic bursts without introducing additional latency for legitimate users relying on Cloudflare Realtime services.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Cloudflare",
+        "UDP Flood",
+        "DoS Protection",
+        "eBPF",
+        "WebRTC",
+        "TURN",
+        "STUN",
+        "Edge Computing"
+      ],
+      "entities": [
+        "Cloudflare",
+        "Cloudflare Realtime",
+        "IETF"
+      ],
+      "category": "Web",
+      "dateLabel": "December 23, 2026",
+      "modifiedLabel": "December 23, 2026",
+      "readMinutes": 3,
+      "wordCount": 607
+    }
+  },
+  "datePublished": "2026-12-23T06:16:12.730039+03:00",
+  "dateModified": "2026-12-23T06:16:12.730039+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/how-we-built-udp-flood-protection-for-cloudflare-realtime/hero.webp",
+    "card": "/forum/assets/posts/2026/12/how-we-built-udp-flood-protection-for-cloudflare-realtime/card.webp",
+    "social": "/forum/assets/posts/2026/12/how-we-built-udp-flood-protection-for-cloudflare-realtime/social.jpg",
+    "alt": {
+      "ar": "كيف بنى كلاودفلار حماية ضد هجمات UDP لخدمة Realtime",
+      "en": "Cloudflare Builds New UDP Flood Protection for Realtime Services"
+    },
+    "credit": "Cloudflare Blog",
+    "sourceUrl": "https://blog.cloudflare.com/_emdash/api/media/file/01MAFFRPR2K4WF7WW1R77VWVXS.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/how-we-built-udp-flood-protection-for-cloudflare-realtime/inline-01.webp",
+        "width": 1200,
+        "height": 380,
+        "alt": {
+          "ar": "كيف بنى كلاودفلار حماية ضد هجمات UDP لخدمة Realtime",
+          "en": "Cloudflare Builds New UDP Flood Protection for Realtime Services"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Cloudflare Blog",
+          "en": "Image related to the report from Cloudflare Blog"
+        },
+        "credit": "Cloudflare Blog",
+        "sourceUrl": "https://blog.cloudflare.com/dos-protection-stun-turn",
+        "originalUrl": "https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MAFFRWFRMCK943B4DKW7HVQF.png&w=2400&h=760&f=webp&fit=cover&position=center"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/how-we-built-udp-flood-protection-for-cloudflare-realtime/inline-02.webp",
+        "width": 1400,
+        "height": 499,
+        "alt": {
+          "ar": "كيف بنى كلاودفلار حماية ضد هجمات UDP لخدمة Realtime",
+          "en": "Cloudflare Builds New UDP Flood Protection for Realtime Services"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Cloudflare Blog",
+          "en": "Image related to the report from Cloudflare Blog"
+        },
+        "credit": "Cloudflare Blog",
+        "sourceUrl": "https://blog.cloudflare.com/dos-protection-stun-turn",
+        "originalUrl": "https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MAFFRV46TNY1MVKJ3REMC1H5.png&w=1430&h=510&f=webp&fit=cover&position=center"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/how-we-built-udp-flood-protection-for-cloudflare-realtime/inline-03.webp",
+        "width": 1400,
+        "height": 656,
+        "alt": {
+          "ar": "كيف بنى كلاودفلار حماية ضد هجمات UDP لخدمة Realtime",
+          "en": "Cloudflare Builds New UDP Flood Protection for Realtime Services"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Cloudflare Blog",
+          "en": "Image related to the report from Cloudflare Blog"
+        },
+        "credit": "Cloudflare Blog",
+        "sourceUrl": "https://blog.cloudflare.com/dos-protection-stun-turn",
+        "originalUrl": "https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MAFFRZHWENWA87MZPR86HAY8.png&w=1430&h=670&f=webp&fit=cover&position=center"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/how-we-built-udp-flood-protection-for-cloudflare-realtime/inline-04.webp",
+        "width": 1400,
+        "height": 728,
+        "alt": {
+          "ar": "كيف بنى كلاودفلار حماية ضد هجمات UDP لخدمة Realtime",
+          "en": "screenshot-2.png"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Cloudflare Blog",
+          "en": "Image related to the report from Cloudflare Blog"
+        },
+        "credit": "Cloudflare Blog",
+        "sourceUrl": "https://blog.cloudflare.com/dos-protection-stun-turn",
+        "originalUrl": "https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MAFFTPVW149B5H5F0WYZAGAV.01MAFFTQ6MXQ3NSQGXFZBHJ5ZW.png&w=1430&h=744&f=webp&fit=cover&position=center"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/dos-protection-stun-turn",
+      "type": "official",
+      "title": "How we built UDP flood protection for Cloudflare Realtime"
+    }
+  ],
+  "sourceUrl": "https://blog.cloudflare.com/dos-protection-stun-turn",
+  "sourceTitle": "How we built UDP flood protection for Cloudflare Realtime",
+  "trendScore": 116.58,
+  "verification": {
+    "confidence": 0.98,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-23T03:16:13+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/how-we-built-udp-flood-protection-for-cloudflare-realtime.json"
+}
