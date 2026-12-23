@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "d3de2dde974b082de023",
+  "slug": "introducing-autonomous-waf-the-attack-is-in-the-pattern",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/introducing-autonomous-waf-the-attack-is-in-the-pattern/",
+    "en": "/forum/en/ai/introducing-autonomous-waf-the-attack-is-in-the-pattern/"
+  },
+  "locales": {
+    "ar": {
+      "title": "Cloudflare تكشف عن Autonomous WAF: كشف هجمات الذكاء الاصطناعي عبر الأنماط",
+      "description": "أطلقت Cloudflare ميزة Autonomous WAF التجريبية التي تحلل أنماط حركة المرور عبر الزمن لكشف هجمات الوكلاء الآليين التي تتجاوز أنظمة الحماية التقليدية.",
+      "deck": "تستهدف Cloudflare الجيل الجديد من الهجمات الآلية التي تبدو غير ضارة عند فحصها فردياً، من خلال نظام ذكاء اصطناعي يراقب السلوك التراكمي للزوار.",
+      "summaryBullets": [
+        "أطلقت Cloudflare ميزة Autonomous WAF في بيتا مغلقة ضمن حزمة WAF، وتعمل على تحليل حركة المرور كل 10 دقائق.",
+        "يعتمد النظام على ثلاث مراحل: إحصاءات أولية، نموذج تعلم آلي خفيف، ونماذج لغوية كبيرة للتأكيد والتفسير.",
+        "يكتشف النظام هجمات الوكلاء الآليين التي تدور عناوين IP وتغيّر بصمات TLS لتجاوز أنظمة الحماية التقليدية.",
+        "يقدم النظام تنبيهاً ومقترحاً لقاعدة مخصصة للحظر، مع بقاء القرار النهائي بيد المستخدم البشري.",
+        "تعمل جميع مراحل التحليل على بنية Cloudflare التحتية باستخدام Workers AI دون إرسال بيانات إلى أطراف ثالثة."
+      ],
+      "sections": [
+        {
+          "heading": "حدود الحماية التقليدية أمام الهجمات الآلية",
+          "paragraphs": [
+            {
+              "text": "تتفوق جدران حماية تطبيقات الويب التقليدية في الإجابة عن سؤال محدد: هل يبدو هذا الطلب كحالة هجوم؟ فحملات حقن SQL أو استغلال الثغرات المعروفة تحمل توقيعات يمكن لـ WAF التعرف عليها في طلب واحد وحظرها قبل وصولها إلى الخادم الأصلي. وتعتمد قواعد Cloudflare المُدارة على هذه المنطقية لمعالجة كل طلب يمر عبر النظام.",
+              "links": []
+            },
+            {
+              "text": "لكن المشهد تغيّر مع ظهور أطر الهجوم الوكيلية مثل ARTEX، التي تجمع بين أدوات الفحص الجاهزة، وتُعدّ مسارات API من ملفات JavaScript، وتُدوّر الأدوات وعناوين IP أثناء العملية. معظم هذه الطلبات لا تطابق أي توقيع معروف وتبدو غير ضارة عند النظر إليها منفردة. الخطر الحقيقي يكمن في النمط: عميل واحد يطلب ملفات النسخ الاحتياطي وقواعد البيانات، ثم يحاول كلمات مرور متعددة، ويستدعي واجهات الإدارة. وعند حظر عنوان IP، تستمر الطلبات من عنوان جديد ببصمة TLS مختلفة، مواصلة من حيث توقفت السابقة.",
+              "links": [
+                {
+                  "text": "ARTEX",
+                  "url": "https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "إطلاق Autonomous WAF في بيتا مغلقة",
+          "paragraphs": [
+            {
+              "text": "أعلنت Cloudflare اليوم عن Autonomous WAF، وهي قدرة جديدة ضمن Cloudflare WAF تحلل حركة مرور المنطقة (Zone) عبر الزمن لتحديد الشذوذ والهجمات ذاتية الحالة والفحص الآلي للثغرات. هذه النسخة الأولى متاحة في بيتا مغلقة، وتكتشف النشاطات المشبوهة، وتنذر مالك التطبيق، وتوصي بقاعدة WAF لحظر محاولات إضافية.",
+              "links": [
+                {
+                  "text": "Cloudflare WAF",
+                  "url": "https://www.cloudflare.com/products/waf/"
+                }
+              ]
+            },
+            {
+              "text": "لا يحظر النظام أو يتحدى أي حركة مرور افتراضياً، بل يترك القرار النهائي للمستخدم. وتخطط الشركة لأتمتة هذه الحلقة بالكامل قبل الإطلاق العام، مما سيتيح لـ Autonomous WAF نشر قواعد مؤقتة بشكل مستقل، وقصّر زمن التخفيف من أول استطلاع إلى دقائق معدودة. ومنذ أوائل ديسمبر، يحلل النظام حركة مرور مجموعة من مناطق الاختبار، حيث تكررت ثلاثة أنماط رئيسية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "أنماط هجمات موثقة في الاختبارات",
+          "paragraphs": [
+            {
+              "text": "أولاً، استهدفت حملة متعددة المراحل موقعاً لمدة ساعة تقريباً، بدأت بمسح Nuclei وأدوات curl من عناوين IP في مراكز بيانات أجنبية. في منتصف الحملة، بدّل المهاجم بصمات TLS متعددة مميزة للوكلاء الآليين، وزع الطلبات عبر عناوين IP سكنية دوارة. استهدفت الطلبات أرشيفات النسخ الاحتياطي ونقاط نهاية إدارة الإضافات، وعادت معظمها بخطأ 404. لم تكن أي من هذه الطلبات خطيرة بمفردها، ولم يتجاوز أي عنوان IP حد المعدل، لكن مجتمعةً رسمت خريطة للتطبيق بحثاً عن نقطة اختراق.",
+              "links": []
+            },
+            {
+              "text": "ثانياً، تلقى نقطة مصادقة أكثر من مليون طلب تسجيل دخول في أقل من ساعة من عنوان IP سكني واحد. ادعى العميل أنه متصفح Chrome، لكن بصمة TLS الخاصة به كانت لمكتبة HTTP لنظام Windows. وصل ثلثا الطلبات تقريباً إلى الأصل، مما تسبب في أخطاء للمستخدمين الحقيقيين واستجابات أبطأ بخمس مرات. كان كل طلب محاولة دخول عادية، لكن التسلسل المتكرر لنفس النقطة والعميل هو ما كشف الهجوم. حصلت معظم الطلبات على درجة روبوت ضمن النطاق البشري، ولم تعمل قواعد تحديد المعدل، ولم يتدخل حماية DDoS إلا بعد 40 دقيقة.",
+              "links": []
+            },
+            {
+              "text": "ثالثاً، كان موقع يحظر شبكة روبوتات كبيرة منذ أسابيع عبر قواعد تطابق شبكات الوكلاء في مراكز البيانات. خلال ساعة واحدة، انتقلت الشبكة إلى مزودي إنترنت سكنيين في نفس دولة الزوار. حافظت على وكلاء المستخدم وبصمات TLS الزائفة، لكن نصف حركة المرور تقريباً عبرت بنجاح، مستهدفة واجهات المنتجات والدفع. في حالة أخرى، استحوذ عنوان IP سحابي واحد فجأة على نصف حركة المرور أثناء فحصه لتشخيصات التطبيق المكشوفة. الإشارة هنا هي التغير النسبي عن الطبيعي للمنطقة، حيث تصف القاعدة الثابتة مهاجم الأمس، لكنها لا تكشف أن حركة اليوم لا تشبه الأسبوع الماضي.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "آلية العمل: ثلاث مراحل تحليلية",
+          "paragraphs": [
+            {
+              "text": "تعمل Autonomous WAF كميزة اختيارية ضمن Cloudflare WAF، حيث تنظر إلى حركة المرور الأخيرة للمنطقة كمجموعة واحدة، تقريباً كل 10 دقائق، وتقارنها بخط الأساس الخاص بتلك المنطقة. يمر كل تحليل عبر سلسلة من ثلاث مراحل: أولاً، تجد الخوارزميات الإحصائية المرشحين المحتملين بمقارنة دقائق الأخيرة بتاريخ المنطقة والبحث عن القيم الشاذة، مثل عميل يستحوذ فجأة على حصة كبيرة من الطلبات، أو معدلات أخطاء غير معتادة، أو انفجارات ضد نقطة نهاية واحدة.",
+              "links": []
+            },
+            {
+              "text": "ثانياً، يقوم نموذج تعلم آلي خفيف بتقييم المرشحين وترتيبهم، مع تصفية الحركة غير المعتادة لكن البريئة، مثل الحملات التسويقية أو النشر الجديد أو مواسم التسوق. ثالثاً، تتدخل النماذج اللغوية الكبيرة (LLMs) للتأكيد والتفسير. للمرشحين الأعلى تقييماً، تراجع LLMs مستقلة الأدلة من وجهات نظر مكملة، وتصوت على ما إذا كانت تصف هجوماً، بينما يجمع نموذج تعلم آلي خفيف ثانٍ هذه النتائج مع الدرجة السابقة لتقييم النشاط.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الأمان والخصوصية في البنية التحتية",
+          "paragraphs": [
+            {
+              "text": "عندما تصل الحالة إلى عتبة الخطورة، تولّد LLM منفصلة ملخصاً بلغة بسيطة وقاعدة مخصصة مقترحة. بمجرد تقديم هذه التوصيات، يبقى القرار النهائي للمراجعة والنشر دائماً بيد المستخدم البشري. يعمل نموذج التعلم الآلي الخفيف على تقييم كل نافذة زمنية في أقل من ميلي ثانية، ويصفّي الغالبية العظمى من الحركة الهادئة قبل تشغيل أي LLM. تجري كل مرحلة بالكامل على بنية Cloudflare التحتية، باستخدام Workers AI للاستدلال بدلاً من إرسال بيانات الحركة إلى مزودي الذكاء الاصطناعي من أطراف ثالثة.",
+              "links": [
+                {
+                  "text": "Workers AI",
+                  "url": "https://developers.cloudflare.com/workers-ai/"
+                }
+              ]
+            },
+            {
+              "text": "تتعامل النماذج مع ملخصات حركة مضغوطة وبيانات وصفية بدلاً من أجسام الطلبات، وتعتبر الحقول التي يتحكم بها المهاجم (مثل وكلاء المستخدم والمسارات) بيانات غير موثوقة بصرامة، للمساعدة في الحماية من حقن الأوامر (Prompt Injection). عند تأكيد الهجوم، يرسل Autonomous WAF تنبيهاً بهجوم مشتبه به عبر نظام الإشعارات في Cloudflare، سواء عبر البريد الإلكتروني أو PagerDuty أو Webhook. يحدد التنبيه المنطقة، ويلخص ما تم العثور عليه، ويربط بحركة المرور المطابقة في السجلات.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "التوصيات وقواعد الحظر الذكية",
+          "paragraphs": [
+            {
+              "text": "بجانب التنبيه، يوصي Autonomous WAF بقاعدة WAF مخصصة لحظر المحاولات الإضافية. نظراً لأن المهاجمين غالباً ما يدورون عبر عناوين IP سكنية مشتركة، لا تستهدف القاعدة عميلاً واحداً فقط، بل تعتمد على الأنماط السلوكية المكتشفة. تهدف هذه الآلية إلى سد الفجوة بين الكشف عن الهجوم وتطبيق الحماية، مما يوفر وقتاً ثميناً في مواجهة هجمات الوكلاء الآليين التي تتكيف بسرعة مع التغييرات في البيئة الأمنية.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Cloudflare",
+        "WAF",
+        "الذكاء الاصطناعي",
+        "الأمن السيبراني",
+        "Autonomous WAF",
+        "الهجمات الآلية",
+        "الوكلاء الآليون"
+      ],
+      "entities": [
+        "Cloudflare",
+        "Autonomous WAF",
+        "ARTEX",
+        "Workers AI",
+        "Nuclei"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "23 ديسمبر 2026",
+      "modifiedLabel": "23 ديسمبر 2026",
+      "readMinutes": 6,
+      "wordCount": 974
+    },
+    "en": {
+      "title": "Cloudflare Introduces Autonomous WAF for Stateful Attacks",
+      "description": "Cloudflare announces Autonomous WAF in closed beta, a new feature designed to analyze traffic over time and stop multi-stage agentic threats.",
+      "deck": "Cloudflare has announced the introduction of Autonomous WAF, a new capability designed to tackle modern attack campaigns that use patterns rather than single malicious requests.",
+      "summaryBullets": [
+        "Autonomous WAF is introduced as a closed beta feature for Cloudflare WAF users.",
+        "The system uses stateful detection to spot agentic vulnerability scanning and anomalies across multiple requests over time.",
+        "Analysis runs through a three-stage pipeline involving heuristics, machine learning, and large language models running on Cloudflare's infrastructure.",
+        "The initial release alerts application owners and recommends custom rules without blocking traffic by default."
+      ],
+      "sections": [
+        {
+          "heading": "The Evolution of Agentic Attacks",
+          "paragraphs": [
+            {
+              "text": "Web Application Firewalls have traditionally excelled at determining whether a single incoming request looks like an attack, such as a SQL injection payload or a path traversal attempt. Cloudflare Managed Rules handle this function by identifying signatures in individual requests before they reach the origin server.",
+              "links": [
+                {
+                  "text": "Managed Rules",
+                  "url": "https://developers.cloudflare.com/waf/managed-rules/"
+                }
+              ]
+            },
+            {
+              "text": "However, security observations over recent weeks reveal an increase in attacks originating from agentic offensive frameworks like ARTEX. These modern frameworks chain together off-the-shelf scanners, mine site JavaScript for API routes, and dynamically rotate tools and IP addresses. Because individual requests often appear harmless and carry no standard signature, the actual threat resides in the broader pattern of traffic over time.",
+              "links": [
+                {
+                  "text": "ARTEX",
+                  "url": "https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators"
+                }
+              ]
+            },
+            {
+              "text": "Traditional security defenses are not naturally equipped to track behavior across a series of separate requests. Identifying these campaigns requires stateful detection that follows the activity of clients over extended periods.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Introducing Autonomous WAF",
+          "paragraphs": [
+            {
+              "text": "To address the rise of stateful threats, Cloudflare has announced Autonomous WAF as a new optional feature within Cloudflare WAF. The system continuously evaluates an enrolled zone's traffic over time to identify anomalies, stateful attacks, and automated vulnerability scanning.",
+              "links": [
+                {
+                  "text": "Cloudflare WAF",
+                  "url": "https://www.cloudflare.com/products/waf/"
+                }
+              ]
+            },
+            {
+              "text": "In its initial closed beta release, the capability detects suspicious activity, alerts application owners, and recommends specific WAF rules to block subsequent attempts. The system does not automatically block or challenge traffic by default during this phase. Future plans involve automating the mitigation loop ahead of general availability to deploy temporary rules independently.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Real-World Traffic Patterns and Anomalies",
+          "paragraphs": [
+            {
+              "text": "Analysis of traffic across test zones since early December highlighted several distinct multi-stage patterns. In one instance, a website faced a campaign utilizing the Nuclei scanner and curl from foreign data center IPs before switching to intercepting proxies and rotating residential addresses to probe for backup archives and administrative endpoints.",
+              "links": []
+            },
+            {
+              "text": "Another pattern involved authentication endpoints receiving over a million login requests in less than an hour from a single residential IP address. While each individual request appeared ordinary, the cumulative sequence placed excessive strain on origin servers.",
+              "links": []
+            },
+            {
+              "text": "A third observed scenario featured a botnet shifting its infrastructure from data center proxy networks to residential internet providers while maintaining identical user agents and TLS fingerprints, allowing nearly half of its traffic to bypass existing checks.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Multi-Stage Analysis Pipeline",
+          "paragraphs": [
+            {
+              "text": "Instead of evaluating requests in isolation, Autonomous WAF inspects an enrolled zone's recent traffic roughly every 10 minutes and benchmarks it against established baselines. The detection architecture executes in three distinct stages.",
+              "links": []
+            },
+            {
+              "text": "The first stage utilizes heuristics to detect statistical outliers, such as unexpected error rates or sudden spikes from specific client fingerprints. The second stage applies a lightweight machine learning model to rank candidates and filter out benign anomalies like holiday shopping traffic or marketing campaigns.",
+              "links": []
+            },
+            {
+              "text": "For top-ranking candidates, independent large language models review the evidence to confirm malicious intent. Every stage operates entirely on Cloudflare infrastructure, utilizing Workers AI for model inference while ensuring attacker-controlled fields are treated strictly as untrusted data.",
+              "links": [
+                {
+                  "text": "Workers AI",
+                  "url": "https://developers.cloudflare.com/workers-ai/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Alerting and Mitigation Management",
+          "paragraphs": [
+            {
+              "text": "When the analysis pipeline confirms an attack, Autonomous WAF dispatches a Suspected Attack alert through the integrated Cloudflare notification system via email, PagerDuty, or webhook. Each notification summarizes the findings and provides direct links to the relevant traffic logs.",
+              "links": [
+                {
+                  "text": "notification system",
+                  "url": "https://developers.cloudflare.com/notifications/"
+                }
+              ]
+            },
+            {
+              "text": "Along with the alert, the system generates a recommended custom rule designed to block further attempts. Human administrators retain final authority over reviewing and deploying any suggested mitigation rules.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Cloudflare",
+        "WAF",
+        "Artificial Intelligence",
+        "Cybersecurity",
+        "Cloud Security",
+        "Machine Learning"
+      ],
+      "entities": [
+        "Cloudflare",
+        "Autonomous WAF",
+        "ARTEX",
+        "Workers AI"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 23, 2026",
+      "modifiedLabel": "December 23, 2026",
+      "readMinutes": 3,
+      "wordCount": 644
+    }
+  },
+  "datePublished": "2026-12-23T13:32:31.520908+03:00",
+  "dateModified": "2026-12-23T13:32:31.520908+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/introducing-autonomous-waf-the-attack-is-in-the-pattern/hero.webp",
+    "card": "/forum/assets/posts/2026/12/introducing-autonomous-waf-the-attack-is-in-the-pattern/card.webp",
+    "social": "/forum/assets/posts/2026/12/introducing-autonomous-waf-the-attack-is-in-the-pattern/social.jpg",
+    "alt": {
+      "ar": "Cloudflare تكشف عن Autonomous WAF: كشف هجمات الذكاء الاصطناعي عبر الأنماط",
+      "en": "Cloudflare Introduces Autonomous WAF for Stateful Attacks"
+    },
+    "credit": "Cloudflare Blog",
+    "sourceUrl": "https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MAFQB27PK20VCWVA8A9YXPAW.png&w=3998&h=2250&f=webp&fit=cover&position=center",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/introducing-autonomous-waf-the-attack-is-in-the-pattern/inline-01.webp",
+        "width": 1200,
+        "height": 630,
+        "alt": {
+          "ar": "Cloudflare تكشف عن Autonomous WAF: كشف هجمات الذكاء الاصطناعي عبر الأنماط",
+          "en": "Introducing Autonomous WAF: The attack is in the pattern"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Cloudflare Blog",
+          "en": "Image related to the report from Cloudflare Blog"
+        },
+        "credit": "Cloudflare Blog",
+        "sourceUrl": "https://blog.cloudflare.com/autonomous-waf",
+        "originalUrl": "https://blog.cloudflare.com/_emdash/api/media/file/01MAFQB43SQNKB7JKCEXRGAAV7.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/introducing-autonomous-waf-the-attack-is-in-the-pattern/inline-02.webp",
+        "width": 1137,
+        "height": 1050,
+        "alt": {
+          "ar": "Cloudflare تكشف عن Autonomous WAF: كشف هجمات الذكاء الاصطناعي عبر الأنماط",
+          "en": "Cloudflare Introduces Autonomous WAF for Stateful Attacks"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Cloudflare Blog",
+          "en": "AÂ detection in Autonomous WAF, with its plain-language summary and recommended mitigation rule. This is a view from an internal system; we are working to provide this level of information in our dashboard."
+        },
+        "credit": "Cloudflare Blog",
+        "sourceUrl": "https://blog.cloudflare.com/autonomous-waf",
+        "originalUrl": "https://blog.cloudflare.com/_image?href=https%3A%2F%2Fblog.cloudflare.com%2F_emdash%2Fapi%2Fmedia%2Ffile%2F01MAFQB9XY3GK72MPGSV4TDDKT.png&w=1430&h=1320&f=webp&fit=cover&position=center"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/autonomous-waf",
+      "type": "official",
+      "title": "Introducing Autonomous WAF: The attack is in the pattern"
+    }
+  ],
+  "sourceUrl": "https://blog.cloudflare.com/autonomous-waf",
+  "sourceTitle": "Introducing Autonomous WAF: The attack is in the pattern",
+  "trendScore": 108.52,
+  "verification": {
+    "confidence": 0.98,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-23T10:32:32+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/introducing-autonomous-waf-the-attack-is-in-the-pattern.json"
+}
