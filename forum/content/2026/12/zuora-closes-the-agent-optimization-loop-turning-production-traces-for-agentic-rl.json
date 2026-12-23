@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "68528b694e405a53ce2f",
+  "slug": "zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl/",
+    "en": "/forum/en/ai/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl/"
+  },
+  "locales": {
+    "ar": {
+      "title": "Zuora ترفع دقة وكلاء الذكاء الاصطناعي إلى 93% عبر التعلم المعزز",
+      "description": "تستغل Zuora بيانات الإنتاج لتدريب نموذج Qwen3.6-27B باستخدام Amazon Bedrock AgentCore وSageMaker AI، مما يحسّن استجابة الحوادث دون بيانات بشرية.",
+      "deck": "نجحت شركة Zuora في تحسين أداء وكيلها الذكي لمراقبة الحوادث بشكل جذري، حيث ارتفعت نسبة اكتشاف الحوادث الحرجة من 45% إلى أكثر من 93%، وذلك من خلال استغلال سجلات الإنتاج مباشرة في عملية التعلم المعزز متعدد الأدوار.",
+      "summaryBullets": [
+        "انتقلت Zuora من نموذج Claude Sonnet 4.5 إلى نموذج Qwen3.6-27B مفتوح الأوزان لتلبية متطلبات التخصيص الداخلي.",
+        "استخدمت الشركة Amazon Bedrock AgentCore لتحسين أوامر النظام تلقائياً بناءً على تحليل سجلات الأداء الفعلي.",
+        "اعتمدت على Amazon SageMaker AI لتدريب النموذج عبر التعلم المعزز متعدد الأدوار دون الحاجة لتعليم يدوي للبيانات.",
+        "حافظت البيانات على خصوصيتها داخل حدود AWS دون مشاركتها مع مزودي النماذج الأساسيين.",
+        "أدى الحل إلى رفع نسبة استرجاع الحوادث من المستوى P2 من 45.3% إلى 93.3% في بيئة الإنتاج."
+      ],
+      "sections": [
+        {
+          "heading": "تحدي تحسين وكيل المراقبة الذكي",
+          "paragraphs": [
+            {
+              "text": "تعتمد فرق العمليات في Zuora على وكيل ذكاء اصطناعي متخصص في فرز شذوذات البيانات (Telemetry) عبر آلاف عملاء الشركة. كان هذا الوكيل يعمل سابقاً بنموذج Claude Sonnet 4.5، لكن الشركة سعت للانتقال إلى نموذج Qwen3.6-27B مفتوح الأوزان لتوفير مرونة أكبر في التخصيص. التحدي الرئيسي كان تحسين أداء النموذج الجديد في بيئة ديناميكية تتغير فيها قواعد بيانات المراقبة كل دقيقة، دون الاعتماد على بيانات موسومة يدوياً من البشر.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "بناء بيئة محاكاة قابلة لإعادة التشغيل",
+          "paragraphs": [
+            {
+              "text": "لحل مشكلة عدم توفر بيئة اختبار ثابتة، قامت Zuora ببناء بيئة محاكاة (Mock Environment) مبنية على سجلات الإنتاج الفعلية. تم إنشاء لقطة مجمدة (Snapshot) لقاعدة بيانات المراقبة وأدوات البحث، بحيث تعيد هذه البيئة إنتاج نتائج الاستعلامات SQL التي سجلتها العمليات السابقة. سمح هذا النهج بإعادة تشغيل حوالي 6,000 جلسة إنتاجية، مع الحفاظ على 85% من أنماط الحوادث الحرجة، مما وفر أساساً متيناً للتدريب والتقييم دون التأثير على العمليات الحية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تحسين أوامر النظام عبر Amazon Bedrock AgentCore",
+          "paragraphs": [
+            {
+              "text": "الخطوة الثانية ركزت على تحسين 'أمر النظام' (System Prompt) الذي يوجه سلوك الوكيل. بدلاً من التعديل اليدوي البطيء، استخدمت الشركة ميزة التوصيات التحسينية في Amazon Bedrock AgentCore. تقوم هذه الخدمة بتحليل السجلات لاكتشاف أنماط الفشل التي تؤثر على دقة القرارات، ثم تقترح تعديلات محددة على الأوامر مع شرح لكل تغيير. هذا النهج الآلي سمح بتحسين أداء الوكيل بشكل سريع ومنخفض المخاطر، دون الحاجة لإعادة تدريب النموذج نفسه.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore",
+                  "url": "https://aws.amazon.com/bedrock/agentcore/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "التدريب عبر التعلم المعزز متعدد الأدوار",
+          "paragraphs": [
+            {
+              "text": "بعد تحسين الأوامر، انتقلت Zuora إلى مرحلة أعمق وهي تحديث أوزان النموذج نفسه. استخدمت الشركة Amazon SageMaker AI لتطبيق التعلم المعزز متعدد الأدوار (Multi-turn RL). يدير هذا الخدمة عملية التدريب الكاملة، بما في ذلك تحديث الأوزان بناءً على مكافآت تمنح للقرارات الصحيحة عبر سلسلة كاملة من التحقيقات. هذا يضمن أن يتعلم النموذج ليس فقط النتيجة النهائية، بل أيضاً كيفية اختيار نوافذ الاستعلام المناسبة وكيفية تصعيد الحوادث بشكل صحيح.",
+              "links": [
+                {
+                  "text": "Amazon SageMaker AI",
+                  "url": "https://aws.amazon.com/sagemaker/ai/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "نتائج ملموسة في بيئة الإنتاج",
+          "paragraphs": [
+            {
+              "text": "أظهرت الاختبارات نتائج إيجابية كبيرة. في التقييمات غير المتصلة (Offline)، ارتفعت نسبة استرجاع الحوادث من المستوى P2 من 55.6% إلى 95.7%. أما في بيئة الإنتاج الحية (Online)، حيث تم نشر وكيل ظل (Shadow Agent) لاستقبال الطلبات بالتوازي مع الوكيل الرئيسي، فقد قفزت النسبة من 45.3% إلى 93.3%. هذا التحسن يعني أن الوكيل الجديد أصبح أكثر موثوقية في اكتشاف الحوادث الحرجة التي تتطلب تدخلاً فورياً من المهندسين.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الحفاظ على خصوصية البيانات",
+          "paragraphs": [
+            {
+              "text": "نقطة جوهرية في هذا الحل هي الحفاظ على السيادة على البيانات. أكدت Zuora أن جميع بيانات الإنتاج بقيت ضمن حدود بيانات AWS الخاصة بها. لم يتم مشاركة هذه البيانات مع مزود النموذج الأساسي، ولم تُستخدم لتدريب النماذج التأسيسية العامة. هذا يضمن أن التحسينات التي طرأت على الوكيل هي مخصصة تماماً لبيئة الشركة وتلتزم بأعلى معايير الأمان والخصوصية.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "التعلم المعزز",
+        "AWS",
+        "Zuora",
+        "وكلاء الذكاء الاصطناعي",
+        "SageMaker",
+        "Bedrock"
+      ],
+      "entities": [
+        "Zuora",
+        "Amazon Bedrock AgentCore",
+        "Amazon SageMaker AI",
+        "Qwen3.6-27B",
+        "Claude Sonnet 4.5"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "23 ديسمبر 2026",
+      "modifiedLabel": "23 ديسمبر 2026",
+      "readMinutes": 3,
+      "wordCount": 542
+    },
+    "en": {
+      "title": "Zuora Optimizes AI Incident Triage Agent Using AWS",
+      "description": "Discover how Zuora improved its on-call AI incident triage agent using Amazon Bedrock AgentCore and Amazon SageMaker AI.",
+      "deck": "Zuora has successfully upgraded its on-call incident-triage agent from Claude Sonnet 4.5 to the open-weight Qwen3.6-27B model using production traces, raising P2 incident recall significantly on live shadow traffic without requiring human-labeled data.",
+      "summaryBullets": [
+        "Zuora transitioned its Cloud and Customer Reliability Engineering incident-triage agent to the open-weight Qwen3.6-27B model.",
+        "The optimization process utilized production traces combined with Amazon Bedrock AgentCore and Amazon SageMaker AI.",
+        "P2 incident recall on live shadow traffic increased from 45.3% to 93.3% without the need for human-labeled data.",
+        "All data remained securely within Zuora's AWS data boundary throughout the entire optimization and training workflow."
+      ],
+      "sections": [
+        {
+          "heading": "Background on Zuora's CRE Agent",
+          "paragraphs": [
+            {
+              "text": "Zuora's on-call engineers rely on an AI agent to help triage telemetry anomalies across thousands of customer tenants, making the agent's incident recall a top priority. The company previously powered this agent with Claude Sonnet 4.5 in production. To meet specific requirements for model customization, Zuora sought to run the same agent on the open-weight Qwen3.6-27B model. Accomplishing this required enhancing the model for a multi-turn, tool-using agent without relying on human-labeled data, operating against a live telemetry database that updated every minute.",
+              "links": []
+            },
+            {
+              "text": "Zuora runs Ananta, an internal multi-agent platform created by its Cloud and Customer Reliability Engineering team. Engineers interact with Ananta via Slack, which routes requests to specialized sub-agents. One of the most vital components is the Customer Reliability Engineering agent. When the monitoring stack detects an anomaly for a tenant's service metric, such as volume, errors, or p95 latency, the agent investigates it by locating relevant dashboards and query templates, computing analysis windows, and running SQL queries against Zuora's telemetry database to return a structured verdict.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "The Challenge of Improving the Agent",
+          "paragraphs": [
+            {
+              "text": "A complete agent session typically consists of six to nine turns and twenty to thirty tool calls, with the agent handling roughly eighty to one hundred alerts per day. The agent maintains read-only access to telemetry and delivers one of four fixed verdicts. On-call engineers review the raised incidents to determine appropriate actions. Zuora's primary objective is to avoid missing real P2 incidents.",
+              "links": []
+            },
+            {
+              "text": "Because Zuora lacks human labels at scale, the production agent's verdicts serve as the reference. To safely test the Qwen3.6-27B model, Zuora deployed a shadow agent on the AgentCore runtime that received each production request alongside the production agent. Although both agents sent their traces to observability platforms, the shadow agent's verdicts did not reach on-call engineers. Initially, the base Qwen3.6-27B model achieved a P2 recall rate of only 45.3%, prompting the need to solve environmental, tuning, and pipeline challenges.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Step 1: Building a Replayable Mock Environment",
+          "paragraphs": [
+            {
+              "text": "The first phase of the solution involved creating a snapshot of the CRE agent's environment and database for each production session, enabling offline replay of past sessions. Lookup tools return the results recorded in production traces, while the telemetry database was reconstructed as a frozen snapshot matching past SQL query results. This setup allowed a real SQL engine to run successfully on the snapshot.",
+              "links": []
+            },
+            {
+              "text": "When Zuora replayed approximately 6,000 production sessions originally run with Sonnet 4.5, the mock environment successfully preserved about 85% of the production agent's P2 incident patterns. This established the reliable baseline required for subsequent optimization and training steps.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Step 2: System Prompt Optimization with AgentCore",
+          "paragraphs": [
+            {
+              "text": "To address manual harness tuning complexities, Zuora utilized Amazon Bedrock AgentCore, a platform designed to build, connect, and optimize agents at scale with any framework or model. By leveraging AgentCore optimization recommendations, the team improved the agent's system prompt directly from traces in observability data without performing direct training.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore",
+                  "url": "https://aws.amazon.com/bedrock/agentcore/"
+                }
+              ]
+            },
+            {
+              "text": "The service analyzed traces, identified failure patterns, and generated a revised system prompt complete with explanations for each change. This automated evaluator-driven loop allowed Zuora to optimize for its specific business metric using a code-based evaluator rather than relying on generic quality scores.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Step 3: Training with SageMaker AI",
+          "paragraphs": [
+            {
+              "text": "The final stage of the optimization pipeline focused on modifying model behavior through reinforcement learning. Zuora fine-tuned the Qwen3.6-27B model using multi-turn reinforcement learning capabilities provided by Amazon SageMaker AI, a service dedicated to building, training, and deploying machine learning models.",
+              "links": [
+                {
+                  "text": "Amazon SageMaker AI",
+                  "url": "https://aws.amazon.com/sagemaker/ai/"
+                }
+              ]
+            },
+            {
+              "text": "SageMaker AI managed the policy model, rollout orchestration, and weight updates, removing the need for Zuora to independently provision extensive GPU capacity. Through these combined efforts across mock environments, prompt optimization, and reinforcement learning, Zuora successfully raised P2 incident recall from 55.6% to 95.7% in offline evaluation and from 45.3% to 93.3% in online production evaluation.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Zuora",
+        "Amazon Bedrock AgentCore",
+        "Amazon SageMaker AI",
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Reinforcement Learning"
+      ],
+      "entities": [
+        "Zuora",
+        "Amazon Web Services",
+        "Qwen",
+        "Claude Sonnet"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 23, 2026",
+      "modifiedLabel": "December 23, 2026",
+      "readMinutes": 4,
+      "wordCount": 731
+    }
+  },
+  "datePublished": "2026-12-23T05:50:37.553606+03:00",
+  "dateModified": "2026-12-23T05:50:37.553606+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl/hero.webp",
+    "card": "/forum/assets/posts/2026/12/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl/card.webp",
+    "social": "/forum/assets/posts/2026/12/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl/social.jpg",
+    "alt": {
+      "ar": "Zuora ترفع دقة وكلاء الذكاء الاصطناعي إلى 93% عبر التعلم المعزز",
+      "en": "Zuora Optimizes AI Incident Triage Agent Using AWS"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl/inline-01.webp",
+        "width": 1400,
+        "height": 840,
+        "alt": {
+          "ar": "Zuora ترفع دقة وكلاء الذكاء الاصطناعي إلى 93% عبر التعلم المعزز",
+          "en": "Workflow of Zuora’s CRE agent on AgentCore runtime. An anomaly alert goes to the agent, which looks up the tenant, finds query templates, computes time windows, queries the telemetry database, and returns an incident ver"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl/inline-02.webp",
+        "width": 1400,
+        "height": 1002,
+        "alt": {
+          "ar": "Zuora ترفع دقة وكلاء الذكاء الاصطناعي إلى 93% عبر التعلم المعزز",
+          "en": "Solution architecture. Production traces in AgentCore observability feed a mock environment, AgentCore optimization recommendations, and SageMaker AI multi-turn RL. The optimized prompt and trained model are deployed to"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-2.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl/inline-03.webp",
+        "width": 1400,
+        "height": 962,
+        "alt": {
+          "ar": "Zuora ترفع دقة وكلاء الذكاء الاصطناعي إلى 93% عبر التعلم المعزز",
+          "en": "RL training loop. SageMaker AI Managed Trainer sends tasks from Amazon S3 to mock agent sessions on AgentCore runtime, which call the policy model and the mock environment. An AWS Lambda reward function scores the verdic"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-3.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+      "type": "official",
+      "title": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai",
+  "sourceTitle": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
+  "trendScore": 114.68,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-23T02:50:37+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl.json"
+}
