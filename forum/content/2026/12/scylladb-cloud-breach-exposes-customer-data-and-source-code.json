@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "ebf02190115de9dd3369",
+  "slug": "scylladb-cloud-breach-exposes-customer-data-and-source-code",
+  "categorySlug": "security",
+  "urls": {
+    "ar": "/forum/ar/security/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
+    "en": "/forum/en/security/scylladb-cloud-breach-exposes-customer-data-and-source-code/"
+  },
+  "locales": {
+    "ar": {
+      "title": "اختراق منصة ScyllaDB Cloud يكشف عن بيانات وبيانات اعتماد",
+      "description": "تعرضت منصة ScyllaDB Cloud لاختراق أمني استغل ثغرة صفرية وبيانات اعتماد مكشوفة، مما أدى إلى الوصول لبيانات العملاء والشفرة المصدرية.",
+      "deck": "أدى اختراق أمني استهدف منصة ScyllaDB Cloud بين 16 و19 ديسمبر إلى وصول جهة خبيثة لبيانات العملاء والشفرة المصدرية عبر ثغرة صفرية.",
+      "summaryBullets": [
+        "تعرضت منصة ScyllaDB Cloud لاختراق أمني بدأ بثغرة صفرية وامتد إلى البيئات المختلفة.",
+        "تمكن المهاجم من الوصول إلى الشفرة المصدرية وكلمات سر قواعد بيانات العملاء.",
+        "تأثرت 11 عميلاً بالحادث مع رصد عمليات استخراج بيانات لعدد محدود من المجموعات.",
+        "اتخذت الشركة إجراءات احتواء واسعة شملت تدوير بيانات الاعتماد وعزل الأنظمة المتضررة."
+      ],
+      "sections": [
+        {
+          "heading": "تفاصيل اختراق منصة ScyllaDB Cloud",
+          "paragraphs": [
+            {
+              "text": "شهدت منصة السحاب التابعة لشركة ScyllaDB حادثة أمنية وتخترقاً واسع النطاق وقعت فعالياته بين السادس والتايسع من شهر ديسمبر، وفقاً لما ورد في تقارير تفصيلية نشرتها شركة الأمن السيبراني <a href=\"https://nebusec.ai/research/scylladb-security-incident/\">explains</a>. بدأ الهجوم باستغلال ثغرة أمنية صفرية، وتطور لاحقاً بالاعتماد على بيانات اعتماد مكشوفة سمحت للجهة المهاجمة بالوصول غير المرخص إلى بيئات التطوير والتكامل المستمر والإنتاج الخاصة بالشركة.",
+              "links": [
+                {
+                  "text": "explains",
+                  "url": "https://nebusec.ai/research/scylladb-security-incident/"
+                }
+              ]
+            },
+            {
+              "text": "وفي بداية محاولاتها، حاولت الجهة المهاجمة تسجيل الدخول إلى خدمات طرف ثالث مرتبطة بالشركة مثل منصات علاقات العملاء والدعم الفني ومزود الهوية الموحدة، إلا أن تلك المحاولات باءت بالفشل في البداية قبل التحول إلى مسار آخر.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "استغلال ثغرة SSRF والوصول للتحكم بالإنتاج",
+          "paragraphs": [
+            {
+              "text": "بعد فشل المحاولات الأولى، استغل المهاجم ثغرة تزوير الطلبات من جانب الخادم ضمن نقطة نهاية متاحة عبر الإنترنت لخدمة مراقبة بناء داخلية. ونتيجة لذلك، تم المساس برمز مسؤول خاص بخدمة Jenkins واستخراج كافة بيانات الاعتماد المخزنة بداخلها، كما توضح التحليلات التقنية.",
+              "links": []
+            },
+            {
+              "text": "ومن هذه النقطة، تحرك المهاجم أفقياً ونسخ مستودعات جيثب الخاصة، ليصل إلى مستوى التحكم بالإنتاج خلال 17 ساعة فقط. وقد منح هذا الوصول القدرة على قراءة كلمات المرور المخزنة الخاصة بقواعد بيانات العملاء.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تأثير الحادث على العملاء واستجابة الشركة",
+          "paragraphs": [
+            {
+              "text": "أشارت شركة ScyllaDB في تحديث نشرته حول الحادث إلى تأثر 11 عميلاً فقط، مع ملاحظة عمليات استخراج لبيانات تخص مجموعة صغيرة من المجموعات السحابية. وأكدت الشركة في المقابل أنها لم ترصد أي أدلة تشير إلى التلاعب ببيانات العملاء أو بملفات الإصدارات الرسمية، بحسب ما ورد في <a href=\"https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/\">incident update</a>.",
+              "links": [
+                {
+                  "text": "incident update",
+                  "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/"
+                }
+              ]
+            },
+            {
+              "text": "وللوصول إلى مجموعات العملاء المستهدفة، اضطر المهاجم إلى فتح مسار شبكي لكل مجموعة على حدة عبر إضافة قواعد جدار حماية تسمح فقط بخوادمه الخاصة، نظراً لكون المجموعات لا تقبل الاتصالات إلا من عناوين شبكية معتمدة مسبقاً.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "اكتشاف الاختراق وتدابير الاحتواء والاحتواء المضاد",
+          "paragraphs": [
+            {
+              "text": "اكتشفت الشركة الحادث يوم الثامن عشر من ديسمبر بعد ملاحظة وجود قواعد جدار حماية غير معتادة في حساب سحابي لأحد العملاء. وبادرت فوراً إلى تعطيل مفتاح الإنتاج الذي استخدمه المهاجم، وحظر عناوين بروتوكول الإنترنت الخاصة به، وإزالة الوصول السحابي وقواعد الشبكة.",
+              "links": []
+            },
+            {
+              "text": "وعلى الرغم من إجراءات الاحتواء الأولى، عاد المهاجم في التاسع من ديسمبر مستخدماً بيانات اعتماد تمت إزالتها من Jenkins ولكنها لم تُلغَ نهائياً. دفع ذلك الشركة لتنفيذ موجة ثانية من التدابير الصارمة شملت تدوير أسرار مستوى التحكم وأسرار الخدمات وكلمات مرور SSH.",
+              "links": []
+            },
+            {
+              "text": "كما تم تحديث مضيف مراقبة البناء ليصبح غير مكشوف بشكل مباشر على شبكة الإنترنت، مع التأكد من إبطال مفعول مستخدم الوصول الذي أنشأه المهاجم، وفقاً للمراجعات الأمنية اللاحقة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "توصيات أمنية للعملاء بعد الاختراق",
+          "paragraphs": [
+            {
+              "text": "بناءً على حجم البيانات التي تم الوصول إليها، والتي شملت بيانات الاعتماد والشفرة المصدرية ومفاتيح الإنتاج وملفات حالة Terraform، نُصح عملاء المنصة باتخاذ خطوات وقائية عاجلة.",
+              "links": []
+            },
+            {
+              "text": "تضمنت التوصيات الأمنية ضرورة تدوير بيانات الاعتماد لكافة قواعد البيانات، ومراجعة سجلات استخدام تلك البيانات بدءاً من السادس عشر من ديسمبر، وإزالة أي عناوين بروتوكول إترنت غريبة من قوائم السماح، فضلاً عن حذف أي صلاحيات أو أدوار لم يتم إنشاؤها بمعرفتهم.",
+              "links": []
+            },
+            {
+              "text": "يمكن متابعة تفاصيل أوسع حول هذه الحادثة الأمنية عبر تقرير <a href=\"https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/\">SecurityWeek</a> الذي غطى تطورات الاختراق وتداعياته التقنية.",
+              "links": [
+                {
+                  "text": "SecurityWeek",
+                  "url": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "ScyllaDB",
+        "الأمن التقني",
+        "اختراق بيانات",
+        "ثغرات أمنية",
+        "الحوسبة السحابية",
+        "أمن المعلومات"
+      ],
+      "entities": [
+        "ScyllaDB",
+        "NebuSec",
+        "Jenkins",
+        "GitHub",
+        "AWS"
+      ],
+      "category": "الأمن التقني",
+      "dateLabel": "24 ديسمبر 2026",
+      "modifiedLabel": "24 ديسمبر 2026",
+      "readMinutes": 3,
+      "wordCount": 549
+    },
+    "en": {
+      "title": "ScyllaDB Cloud Breach Exposes Data and Source Code",
+      "description": "A zero-day vulnerability and exposed credentials led to a ScyllaDB cloud breach, exposing customer data, source code, and internal environments.",
+      "deck": "A threat actor breached the ScyllaDB Cloud platform using a zero-day exploit and compromised credentials, gaining unauthorized access to development, CI/CD, and production environments.",
+      "summaryBullets": [
+        "A zero-day vulnerability in an internal build-monitoring service allowed attackers to compromise a Jenkins administrator token.",
+        "The threat actor moved laterally to clone private GitHub repositories and reach the production control plane.",
+        "Eleven customers were affected, with data exfiltration observed on a small set of clusters.",
+        "ScyllaDB implemented extensive containment measures, rotating secrets and credentials across affected environments."
+      ],
+      "sections": [
+        {
+          "heading": "Incident Overview and Initial Compromise",
+          "paragraphs": [
+            {
+              "text": "A sophisticated security breach impacted the Scylla Cloud platform between December 16 and December 19, resulting in unauthorized access to development, CI/CD, and production environments. According to cybersecurity firm NebuSec, which [explains](https://nebusec.ai/research/scylladb-security-incident/) the technical details of the event, the threat actor initially attempted to compromise third-party services such as CRM systems, customer support platforms, and SSO providers, but those attempts failed.",
+              "links": [
+                {
+                  "text": "explains",
+                  "url": "https://nebusec.ai/research/scylladb-security-incident/"
+                }
+              ]
+            },
+            {
+              "text": "Following the initial failures, the attacker pivoted to exploit a server-side request forgery (SSRF) zero-day vulnerability located in an internet-accessible endpoint belonging to an internal build-monitoring service. This flaw allowed the adversary to compromise a Jenkins administrator token and harvest all credentials stored within the Jenkins instance.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Lateral Movement and Production Control Plane Access",
+          "paragraphs": [
+            {
+              "text": "Armed with the harvested administrator credentials, the threat actor moved laterally across the network. The adversary successfully cloned private GitHub repositories and reached the production control plane within seventeen hours of the initial intrusion. This granted them access to stored database passwords for various customer clusters.",
+              "links": []
+            },
+            {
+              "text": "Because database clusters inherently accept connections strictly from approved network addresses, the attacker was forced to manually establish paths to each targeted cluster. They achieved this by introducing specific firewall rules that admitted only their own servers, allowing them to read customer data across a subset of environments.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Scope of Impact and Data Exposure",
+          "paragraphs": [
+            {
+              "text": "As detailed in an official [incident update](https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/), ScyllaDB confirmed that eleven customers were affected by the breach, and data exfiltration was successfully observed on a small set of clusters. However, the company emphasized that it currently possesses no evidence indicating any customer data was actively tampered with during the incident.",
+              "links": [
+                {
+                  "text": "incident update",
+                  "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/"
+                }
+              ]
+            },
+            {
+              "text": "Subsequent reviews conducted by NebuSec indicated that the attackers accessed a wide array of sensitive data. This exposed material included system credentials, private source code, customer passwords and secrets, production keys, Terraform state files, customer business data, and continuous integration pipeline tokens.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Detection and Initial Containment Measures",
+          "paragraphs": [
+            {
+              "text": "ScyllaDB first discovered the breach on December 18 after noticing unauthorized firewall rules dynamically added to a customer's cloud account. The company responded instantly by disabling the specific production key utilized by the attacker, blocking their associated IP addresses, and stripping away unauthorized cloud access, network rules, and the credentials originally stolen from Jenkins.",
+              "links": []
+            },
+            {
+              "text": "Despite these swift actions, the adversary returned on December 19, attempting to leverage credentials that had been removed from the Jenkins environment but remained unrevoked elsewhere. This forced ScyllaDB to initiate a second, more comprehensive round of containment and revocation procedures.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Remediation, Mitigation, and Customer Guidance",
+          "paragraphs": [
+            {
+              "text": "During the second wave of mitigation, ScyllaDB removed all access vectors the attacker had established within company accounts, completely blocking their entry points to GitHub repositories and affected customer AWS accounts. Furthermore, the firm rotated control plane secrets, service secrets, SSH passwords, Scylla Cloud user credentials, database credentials, support-platform secrets, and the virtual machines running database nodes.",
+              "links": []
+            },
+            {
+              "text": "On December 20, the organization redeployed a thoroughly fixed version of its build-monitor host, ensuring it was no longer exposed to the public internet. NebuSec confirmed that disk snapshots and host environments showed no signs of persistent attacker backdoors, and by December 21, unauthorized IAM user accounts were fully neutralized with deny-all policies attached.",
+              "links": []
+            },
+            {
+              "text": "In light of the security incident, ScyllaDB strongly advises all impacted customers to immediately rotate credentials for their databases, review how those credentials were used starting from December 16, purge any unknown or unauthorized IP addresses from their allowlists, and remove any permissions, roles, or users they did not explicitly create.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "ScyllaDB",
+        "Data Breach",
+        "Cybersecurity",
+        "Cloud Security",
+        "Zero-Day",
+        "NebuSec",
+        "Jenkins"
+      ],
+      "entities": [
+        "ScyllaDB",
+        "NebuSec",
+        "GitHub",
+        "Jenkins",
+        "AWS"
+      ],
+      "category": "Cybersecurity",
+      "dateLabel": "December 24, 2026",
+      "modifiedLabel": "December 24, 2026",
+      "readMinutes": 4,
+      "wordCount": 661
+    }
+  },
+  "datePublished": "2026-12-24T18:16:05.800021+03:00",
+  "dateModified": "2026-12-24T18:16:05.800021+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/scylladb-cloud-breach-exposes-customer-data-and-source-code/hero.webp",
+    "card": "/forum/assets/posts/2026/12/scylladb-cloud-breach-exposes-customer-data-and-source-code/card.webp",
+    "social": "/forum/assets/posts/2026/12/scylladb-cloud-breach-exposes-customer-data-and-source-code/social.jpg",
+    "alt": {
+      "ar": "اختراق منصة ScyllaDB Cloud يكشف عن بيانات وبيانات اعتماد",
+      "en": "ScyllaDB Cloud Breach Exposes Data and Source Code"
+    },
+    "credit": "SecurityWeek",
+    "sourceUrl": "https://www.securityweek.com/wp-content/uploads/2025/02/data_breach.jpeg",
+    "sourceType": "journalism",
+    "generatedFallback": false,
+    "inline": []
+  },
+  "sources": [
+    {
+      "name": "SecurityWeek",
+      "url": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
+      "type": "journalism",
+      "title": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code"
+    }
+  ],
+  "sourceUrl": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code",
+  "sourceTitle": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
+  "trendScore": 104.86,
+  "verification": {
+    "confidence": 0.87,
+    "reason": "trusted_journalism_single_source",
+    "official": false
+  },
+  "generation": {
+    "createdAt": "2026-12-24T15:16:06+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/scylladb-cloud-breach-exposes-customer-data-and-source-code.json"
+}
