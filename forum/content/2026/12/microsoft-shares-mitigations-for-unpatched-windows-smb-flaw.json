@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "27fb75b6a0fa59d4b594",
+  "slug": "microsoft-shares-mitigations-for-unpatched-windows-smb-flaw",
+  "categorySlug": "robotics",
+  "urls": {
+    "ar": "/forum/ar/robotics/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
+    "en": "/forum/en/robotics/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/"
+  },
+  "locales": {
+    "ar": {
+      "title": "مايكروسوفت تحذر من ثغرة خطيرة في بروتوكول SMB وتقدم إجراءات مؤقتة",
+      "description": "حذرت شركة مايكروسوفت من ثغرة أمنية غير محصنة في بروتوكول مشاركة الملفات SMB تتيح للمهاجمين قراءة الملفات أو تعديلها، وقدمت حلولاً مؤقتة بانتظار التحديثات.",
+      "deck": "أصدرت شركة مايكروسوفت تحذيراً أمنياً بشأن ثغرة عالية الخطورة في بروتوكول مشاركة الملفات عبر الشبكة (SMB)، موصية مسؤولي تقنية المعلومات بتطبيق تدابير تخفيف مؤقتة لحين توفير التحديثات الرسمية.",
+      "summaryBullets": [
+        "الثغرة المصنفة برقم CVE-2026-126983 تؤثر على إصدار SMB 3.1.1 وتسمح للمهاجمين بالوصول إلى الملفات المشتركة دون بيانات اعتماد صحيحة.",
+        "تنتج المشكلة عن ضعف في إعادة استخدام القيم العشوائية (nonce-reuse)، مما يتيح تزوير توقيعات صحيحة في هجمات الرجل في المنتصف.",
+        "اكتشف فريق أمان Samba هذه المشكلة وأبلغ عنها، حيث تم رصدها في أنظمة تشغيل متعددة تتضمن ويندوز.",
+        "تعمل مايكروسوفت على تجهيز تحديثات أمنية لمعالجة الثغرة في أنظمة العملاء والخوادم المتأثرة."
+      ],
+      "sections": [
+        {
+          "heading": "تفاصيل الثغرة الأمنية في بروتوكول SMB",
+          "paragraphs": [
+            {
+              "text": "حذرت شركة مايكروسوفت عملائها من وجود ثغرة أمنية غير محصنة حتى الآن في بروتوكول مشاركة الملفات عبر الشبكة المعروف اختصاراً بـ SMB، والتي يمكن أن تتيح للأطراف المهاجمة قراءة أو تعديل أو حتى حذف الملفات المشتركة من دون الحاجة إلى توفر بيانات اعتماد صحيحة. وقد تم تتبع هذه الثغرة ذات الخطورة العالية تحت المعرف CVE-2026-126983، وهي ترتبط بالإصدار SMB 3.1.1 وتنشأ نتيجة ضعف في إعادة استخدام القيم العشوائية. ويمكن الرجوع إلى BleepingComputer للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "CVE-2026-126983",
+                  "url": "https://nvd.nist.gov/vuln/detail/cve-2026-126983"
+                },
+                {
+                  "text": "BleepingComputer",
+                  "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/"
+                }
+              ]
+            },
+            {
+              "text": "أوضحت شركة مايكروسوفت أن هذه المشكلة الأمنية ترتبط بضعف إعادة استخدام القيم العشوائية ضمن آلية ترابط الجلسات، وهو ما يسمح للمهاجمين غير الموثقين باستغلاله لتزوير توقيعات صالحة لبروتوكول SMB والوصول إلى الملفات المشتركة من خلال هجمات معقدة من نوع الرجل في المنتصف.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "آلية استغلال الثغرة وتأثيرها على الأنظمة",
+          "paragraphs": [
+            {
+              "text": "بينت التوضيحيات التقنية الصادرة عن شركة مايكروسوفت أن أي مهاجم قادر على اعتراض حركة مرور بيانات SMB الخاصة بالضحية ضمن جلسة تفاوضت على استخدام خوارزمية التوقيع AES-GMAC، يمكنه إنشاء طلبات واستجابات موقعة بشكل صحيح لتلك الجلسة وتجاوز القيود المفروضة.",
+              "links": []
+            },
+            {
+              "text": "ونتيجة لذلك، يصبح بوسع المهاجم قراءة أو تعديل أو حذف أي ملفات يمتلك المستخدم المسجل صلحية الوصول إليها، وذلك من دون الحاجة لامتلاك أي حساب على الخوادم المستهدفة. وفي المقابل، فإن الأنظمة التي لا تقوم بالتفاوض على خوارزمية توقيع AES-GMAC لا تكون معرضة لهذه المشكلة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "دور فريق أمان Samba واكتشاف المشكلة",
+          "paragraphs": [
+            {
+              "text": "تجدر الإشارة إلى أن فريق أمان Samba هو من قام باكتشاف الثغرة الأمنية وإبلاغ شركة مايكروسوفت عنها. وفي أوائل شهر ديسمبر، أصدر الفريق تحديثات وإصلاحات أمنية لأنظمة لينكس تشمل الإصدارات المحدثة المخصصة لمعالجة هذا الخلل في البرمجيات المفتوحة.",
+              "links": []
+            },
+            {
+              "text": "وأكدت الجهات المطورة لبرمجيات Samba أن مشكلة إعادة استخدام القيم العشوائية في عمليات ربط الجلسات تعود إلى تصميم البروتوكول نفسه كما هو محدد في مواصفات [MS-SMB2]، ولذلك فإن التطبيقات الأخرى المتوافقة، بما في ذلك نظام تشغيل ويندوز، تتأثر أيضاً بهذه المشكلة المكتشفة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "استجابة مايكروسوفت وتدابير التخفيف المؤقتة",
+          "paragraphs": [
+            {
+              "text": "تعمل شركة مايكروسوفت في الوقت الحالي على تطوير وإطلاق تحديثات أمنية شاملة لمعالجة هذه الثغرة على كل من منصات العملاء مثل نظام ويندوز (الإصدار 23H2 أو الأحدث) ومنصات الخوادم مثل ويندوز سيرفر 2022 وويندوز سيرفر 2025. وحتى يتم إصدار التصحيحات النهائية، أوصت الشركة مسؤولي تقنية المعلومات باتخاذ إجراءات وقائية مؤقتة.",
+              "links": []
+            },
+            {
+              "text": "تتطلب هذه التدابير المؤقتة موازنة دقيقة، إذ قد تؤدي بعض الخيارات إلى التأثير على الأداء أو الوظائف المتاحة؛ لذا يجب على المسؤولين اختيار الحلول الأنسب لبيئات عملهم التقنية، مع ضرورة التحقق من حالة توقيع البروتوكول ومراجعة واجهات الشبكة المتاحة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "إرشادات وإجراءات إضافية لمسؤولي الشبكات",
+          "paragraphs": [
+            {
+              "text": "وضعت مايكروسوفت قائمة مراجعة تفصيلية لمساعدة مسؤولي الأنظمة على تأمين بيئات العمل لديهم، والتي تشمل فحص واجهات الشبكة المتوافقة مع تقنية الوصول المباشر للذاكرة عن بُعد وتحديد الأماكن التي يتم فيها تفعيل ميزة تعدد قنوات الاتصال.",
+              "links": []
+            },
+            {
+              "text": "كما دعت الشركة إلى تقييد حركة مرور بيانات بروتوكول SMB عبر المنفذ TCP 445 وقصرها على قطاعات الشبكة الموثوقة فقط لتقليل مخاطر الاعتراض، فضلاً عن مراجعة تفعيل ميزة تعدد القنوات لضمان عدم وجود ثغرات إضافية قبل تثبيت التحديثات الرسمية فور توفرها.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "مايكروسوفت",
+        "أمن المعلومات",
+        "ثغرات أمنية",
+        "بروتوكول SMB",
+        "ويندوز",
+        "Samba"
+      ],
+      "entities": [
+        "Microsoft",
+        "Samba",
+        "CVE-2026-126983",
+        "Windows"
+      ],
+      "category": "الروبوتات",
+      "dateLabel": "24 ديسمبر 2026",
+      "modifiedLabel": "24 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 574
+    },
+    "en": {
+      "title": "Microsoft Shares Mitigations for Unpatched Windows SMB Flaw",
+      "description": "Microsoft has shared temporary mitigations for an unpatched high-severity SMB flaw affecting Windows and other implementations.",
+      "deck": "Microsoft has issued a warning to customers regarding an unpatched high-severity vulnerability in the Server Message Block (SMB) network file-sharing protocol that can allow unauthenticated attackers to read, modify, or delete shared files.",
+      "summaryBullets": [
+        "The vulnerability, tracked as CVE-2026-126983, is a high-severity SMB 3.1.1 flaw stemming from a nonce-reuse weakness.",
+        "Unauthenticated attackers can potentially exploit the weakness in man-in-the-middle attacks to forge valid SMB signatures.",
+        "The Samba security team initially reported the issue to Microsoft after releasing patches for Linux systems in early December.",
+        "Microsoft is currently working on security updates for client and server platforms, offering temporary mitigations in the meantime."
+      ],
+      "sections": [
+        {
+          "heading": "Overview of the SMB Vulnerability",
+          "paragraphs": [
+            {
+              "text": "Microsoft has issued an advisory warning customers about an unpatched vulnerability in the Server Message Block (SMB) network file-sharing protocol. Tracked as CVE-2026-126983, this high-severity issue affects SMB 3.1.1 and arises from a nonce-reuse weakness that unauthenticated threat actors could potentially exploit to forge valid SMB signatures.",
+              "links": [
+                {
+                  "text": "CVE-2026-126983",
+                  "url": "https://nvd.nist.gov/vuln/detail/cve-2026-126983"
+                }
+              ]
+            },
+            {
+              "text": "According to reporting by Sergiu Gatlan via BleepingComputer, the weakness can enable attackers to access shared files during high-complexity man-in-the-middle attacks without needing valid credentials.",
+              "links": [
+                {
+                  "text": "BleepingComputer",
+                  "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/"
+                },
+                {
+                  "text": "Sergiu Gatlan",
+                  "url": "https://www.bleepingcomputer.com/author/sergiu-gatlan/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Technical Details and Impact",
+          "paragraphs": [
+            {
+              "text": "The vulnerability involves a nonce-reuse weakness as detailed in the CWE definition, which can be leveraged during session binds. Microsoft explained that an attacker capable of intercepting a victim's SMB traffic on a session that negotiated the AES-GMAC signing algorithm could forge validly signed SMB requests and responses for that session.",
+              "links": [
+                {
+                  "text": "nonce-reuse weakness",
+                  "url": "https://cwe.mitre.org/data/definitions/323.html"
+                },
+                {
+                  "text": "Microsoft explained",
+                  "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260003"
+                }
+              ]
+            },
+            {
+              "text": "With this capability, an attacker could read, modify, or delete any files accessible to the signed-in user without requiring an account on the target server. Systems that do not negotiate AES-GMAC signing remain unexposed to this particular issue.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Discovery and Affected Implementations",
+          "paragraphs": [
+            {
+              "text": "The Samba security team discovered and reported the vulnerability to Microsoft. Samba previously released versions 4.25.3, 4.24.10 and 4.23.14 featuring security patches for Linux systems in early December.",
+              "links": [
+                {
+                  "text": "released versions 4.25.3, 4.24.10 and 4.23.14",
+                  "url": "https://www.samba.org/samba/history/#:~:text=10%20December%202026"
+                }
+              ]
+            },
+            {
+              "text": "As Samba stated, the nonce reuse on session binds is an inherent problem within the protocol specification itself as outlined in [MS-SMB2], meaning other implementations—including Windows—are also affected.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Microsoft Response and Temporary Mitigations",
+          "paragraphs": [
+            {
+              "text": "Microsoft is actively working on security updates designed to address the vulnerability across supported client platforms, such as Windows 23H2 or later, as well as server platforms including Windows Server 2022 and Windows Server 2025.",
+              "links": []
+            },
+            {
+              "text": "Until official patches are released, Microsoft has outlined temporary mitigations for IT administrators. However, the company cautions that each mitigation trades specific performance attributes or functionalities for security protection, requiring administrators to evaluate their environments carefully.",
+              "links": []
+            },
+            {
+              "text": "For instance, requiring SMB encryption leaves legacy clients lacking SMB 3.0+ without access, while forcing a fallback to AES-CMAC signing triggers a 0x27 Blue Screen crash on Windows systems utilizing Remote Direct Memory Access (RDMA).",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Recommended Actions and Network Restrictions",
+          "paragraphs": [
+            {
+              "text": "To assist administrators with deployment, Microsoft has recommended a series of preparatory checks. Operators should verify SMB signing status, review RDMA-capable network interfaces, and inspect where SMB Multichannel is enabled.",
+              "links": []
+            },
+            {
+              "text": "For systems using SMB over RDMA, administrators are advised to apply Option 1 only, while other systems can utilize Option 1 or Option 2 depending on deployment requirements. Additionally, restricting TCP port 445 traffic to trusted network segments helps reduce exposure by making traffic interception more difficult, serving as an alternative if immediate mitigations cannot be deployed.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Microsoft",
+        "SMB",
+        "CVE-2026-126983",
+        "Windows",
+        "Cybersecurity",
+        "Samba",
+        "Vulnerability"
+      ],
+      "entities": [
+        "Microsoft",
+        "Samba",
+        "Windows",
+        "Windows Server"
+      ],
+      "category": "Robotics",
+      "dateLabel": "December 24, 2026",
+      "modifiedLabel": "December 24, 2026",
+      "readMinutes": 3,
+      "wordCount": 534
+    }
+  },
+  "datePublished": "2026-12-24T20:13:23.097309+03:00",
+  "dateModified": "2026-12-24T20:13:23.097309+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/hero.webp",
+    "card": "/forum/assets/posts/2026/12/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/card.webp",
+    "social": "/forum/assets/posts/2026/12/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/social.jpg",
+    "alt": {
+      "ar": "مايكروسوفت تحذر من ثغرة خطيرة في بروتوكول SMB وتقدم إجراءات مؤقتة",
+      "en": "Microsoft Shares Mitigations for Unpatched Windows SMB Flaw"
+    },
+    "credit": "BleepingComputer",
+    "sourceUrl": "https://www.bleepstatic.com/content/hl-images/2026/12/09/Windows.jpg",
+    "sourceType": "journalism",
+    "generatedFallback": false,
+    "inline": []
+  },
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/",
+      "type": "journalism",
+      "title": "Microsoft shares mitigations for unpatched Windows SMB flaw"
+    }
+  ],
+  "sourceUrl": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw",
+  "sourceTitle": "Microsoft shares mitigations for unpatched Windows SMB flaw",
+  "trendScore": 103.52,
+  "verification": {
+    "confidence": 0.88,
+    "reason": "trusted_journalism_single_source",
+    "official": false
+  },
+  "generation": {
+    "createdAt": "2026-12-24T17:13:23+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw.json"
+}
