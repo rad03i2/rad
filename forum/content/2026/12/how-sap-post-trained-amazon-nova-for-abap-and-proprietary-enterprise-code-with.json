@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "389e577095550bbb4c6c",
+  "slug": "how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with/",
+    "en": "/forum/en/ai/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with/"
+  },
+  "locales": {
+    "ar": {
+      "title": "SAP تعيد تدريب Amazon Nova على لغة ABAP ورموز الشركات",
+      "description": "كشفت AWS وSAP عن شراكة لإعادة تدريب نموذج Amazon Nova 2 Lite على لغة ABAP ورموز SAP Ariba الخاصة، محققاً قفزات نوعية في دقة توليد الأكواد.",
+      "deck": "واجهت نماذج الذكاء الاصطناعي تحدياً في التعامل مع اللغات البرمجية الخاصة، فعملت SAP وAWS على تطوير نموذج مخصص يجمع بين المعرفة العامة والعمق المؤسسي.",
+      "summaryBullets": [
+        "استُخدمت تقنية التدريب المستمر (CPT) والتدريب الإشرافي (SFT) عبر منصة Amazon Nova Forge.",
+        "تحسن أداء النموذج على لغة ABAP بنسبة 10 أضعاف في اختبارات التوليد الأحادي.",
+        "ارتفع مؤشر CodeBLEU على قاعدة بيانات SAP Ariba من 0.362 إلى 0.643.",
+        "اعتمد الفريق منهجية تقييم متعددة الطبقات تضمن عدم تدهور القدرات العامة للنموذج.",
+        "يهدف المشروع إلى تسريع دمج الذكاء الاصطناعي في بيئات تطوير SAP المعقدة."
+      ],
+      "sections": [
+        {
+          "heading": "تحدٍ في اللغات البرمجية الخاصة",
+          "paragraphs": [
+            {
+              "text": "تتفوق نماذج اللغة الكبيرة المخصصة للأكواد البرمجية عادةً على اللغات الشائعة مثل Python، لكنها تعاني من أداء ضعيف في اللغات الأقل انتشاراً في البيانات العامة. هذا الخلل يعكس توزيع الكود مفتوح المصدر بدلاً من الكود المستخدم فعلياً في بيئات الإنتاج. في هذا السياق، نفذت كل من AWS وSAP مشروعاً مشتركاً لإعادة تدريب وتقييم نموذج Amazon Nova 2 Lite في بيئتين تفتقران إلى التمثيل الكافي في المجموعات التدريبية العامة.",
+              "links": [
+                {
+                  "text": "Amazon Nova 2 Lite",
+                  "url": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-2-lite-a-fast-cost-effective-reasoning-model/"
+                }
+              ]
+            },
+            {
+              "text": "تشمل البيئة الأولى لغة ABAP، وهي لغة برمجة خاصة من تطوير SAP مستخدمة منذ أكثر من أربعة عقود في أنظمة تخطيط موارد المؤسسات. رغم انتشارها الواسع، فإن كودها موجود بشكل شبه كامل في أنظمة الشركات الخاصة، مما يجعل النماذج العامة غير قادرة على توليد أكواد ABAP قابلة للتجميع. أما البيئة الثانية فهي قاعدة بيانات SAP Ariba، التي تعتمد على لغة عامة لكنها تستخدم إطار عمل داخلي وأعرافاً برمجية خاصة تمتد لعشرين عاماً، مما يعني أن النموذج يعرف اللغة لكنه يجهل المجال التقني المحدد.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "منهجية التدريب على مرحلتين",
+          "paragraphs": [
+            {
+              "text": "اعتمد المشروع على منهجية تدريب بعدية (Post-training) تتكون من مرحلتين رئيسيتين: التدريب المستمر (CPT) والتدريب الإشرافي (SFT). تم تنفيذ هذه العملية عبر منصة Amazon Nova Forge، وهي أداة مخصصة لإعادة تدريب النماذج على بيانات خاصة. تهدف المرحلة الأولى من التدريب المستمر إلى غرس المعرفة النطاقية في النموذج، بما في ذلك قواعد اللغة، واجهات البرمجة الداخلية، وأعراف الترميز، وهيكل المستودعات البرمجية.",
+              "links": [
+                {
+                  "text": "Amazon Nova Forge",
+                  "url": "https://aws.amazon.com/nova/forge/"
+                }
+              ]
+            },
+            {
+              "text": "أما المرحلة الثانية، وهي التدريب الإشرافي، فتهدف إلى تحسين سلوك المساعد البرمجي بناءً على المعرفة المكتسبة في المرحلة السابقة. تضمنت بيانات التدريب المستمر أكواد مصدر خام، ووثائق، وملاحظات معمارية، بينما تركزت بيانات التدريب الإشرافي على أزواج تعليمات تتضمن طلبات تنفيذ أكواد ومهام شرح، بالإضافة إلى بيانات ذات تعليمات عامة. تم تجهيز البيانات بعناية لإزالة المحتوى غير المرغوب فيه مثل إشعارات حقوق النشر، وتجميعها في تسلسلات رموز طويلة لتعظيم كفاءة التدريب.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تحسينات ملموسة في الأداء",
+          "paragraphs": [
+            {
+              "text": "أظهرت النتائج تحسناً كبيراً في القدرات النطاقية للنموذج. على مستوى قاعدة بيانات SAP Ariba، ارتفع متوسط مؤشر CodeBLEU من 0.362 إلى 0.643، كما زاد معدل النجاح حسب تقييم نموذج الذكاء الاصطناعي من 10% إلى 35%. هذه الأرقام تعكس قدرة النموذج على توليد أكواد تتوافق بشكل أكبر مع الأعراف الداخلية للشركة.",
+              "links": []
+            },
+            {
+              "text": "في سياق لغة ABAP، سجل النموذج المدرب تحسناً يقارب عشرة أضعاف في معدل النجاح الأحادي (Single-shot pass rate) على مجموعة HumanEval-ABAP، حيث ارتفع من 0.6% إلى 6.0%. وعند استخدام ملاحظات المُجمِّع (Compiler feedback)، تحسن الأداء بأكثر من ثلاثة أضعاف ليصل إلى 16.5%. تشير هذه النتائج إلى أن النموذج أصبح قادراً على فهم بنية اللغة وتوليد أكواد أكثر صحة وقابلية للتنفيذ.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "منهجية تقييم متعددة الطبقات",
+          "paragraphs": [
+            {
+              "text": "واجه الفريق تحدياً كبيراً في قياس اكتساب النموذج للمعرفة النطاقية، حيث أن المعايير العامة لا تكشف عن التحسن في المجالات الخاصة. لذلك، طُور منهجية تقييم متعددة الطبقات تنتقل من الاختبارات الرخيصة والخشنة إلى تلك المكلفة والدقيقة. تضمنت الطبقة الأولى اختبارات انحدار القدرات العامة مثل HumanEval وIFEval للتأكد من عدم تدهور أداء النموذج العام.",
+              "links": []
+            },
+            {
+              "text": "شملت الطبقة الثانية مقاييس تشابه المرجع مثل CodeBLEU، والتي تعمل كمؤشر اتجاهي لتغير توزيع مخرجات النموذج نحو أعراف قاعدة البيانات المستهدفة. أما الطبقة الثالثة فاعتمدت على نموذج ذكاء اصطناعي قوي كقاضٍ، يقيّم المخرجات بناءً على معايير محددة تشمل الصحة، والبنية، والتوافق مع المرجع، والالتزام بأسلوب الترميز. هذه المنهجية الشاملة ساعدت في تقييم دقيق لمخرجات النموذج في كلتا البيئتين.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "أثر على نماذج SAP النطاقية",
+          "paragraphs": [
+            {
+              "text": "يأتي هذا المشروع ضمن جهود SAP لتطوير نماذج نطاقية (Domain Models) مخصصة لمساعدة المطورين في التنقل عبر قواعد البيانات الداخلية الكبيرة، وتنفيذ الميزات بما يتوافق مع الأعراف الداخلية، وشرح الأكواد غير المألوفة. تهدف هذه النماذج إلى تقليل فترة تدريب المهندسين الجدد وتوفير مساعد ذكاء اصطناعي مفيد فوراً في اللغات والأعراف التي يعمل بها المطورون فعلياً.",
+              "links": []
+            },
+            {
+              "text": "من الجدير بالذكر أن هذا العمل كان تقييماً تجريبياً وليس نشرًا إنتاجياً، وتقتصر النتائج على مجموعات البيانات والمعايير المستخدمة في التجربة. ومع ذلك، فإن الدروس المستفادة ساهمت في تحسين استراتيجيات التدريب المستقبلية، بما في ذلك خطط لإدخال تدريب على مستوى المستودعات (Repository-level) وتنويعات بيانات التدريب لملء الفراغات (Fill-in-the-middle) في الإصدارات القادمة.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "SAP",
+        "AWS",
+        "Amazon Nova",
+        "ABAP",
+        "ذكاء اصطناعي",
+        "توليد أكواد",
+        "تدريب نماذج"
+      ],
+      "entities": [
+        "SAP",
+        "AWS",
+        "Amazon Nova 2 Lite",
+        "Amazon Nova Forge",
+        "ABAP",
+        "SAP Ariba",
+        "HumanEval"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "25 ديسمبر 2026",
+      "modifiedLabel": "25 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 716
+    },
+    "en": {
+      "title": "SAP and AWS Post-Train Amazon Nova for Enterprise Code",
+      "description": "SAP and AWS detail a joint experimental project post-training Amazon Nova 2 Lite for ABAP and proprietary enterprise code using Amazon Nova Forge.",
+      "deck": "A collaborative experimental evaluation between AWS and SAP has explored post-training the Amazon Nova 2 Lite model to handle specialized enterprise codebases and proprietary programming languages.",
+      "summaryBullets": [
+        "AWS and SAP collaborated on an experimental post-training initiative using Amazon Nova Forge.",
+        "The project addressed low-resource scenarios including SAP's proprietary ABAP language and the SAP Ariba codebase.",
+        "Results showed improvements in CodeBLEU scores, LLM-judge pass rates, and HumanEval-ABAP single-shot compiler success.",
+        "The work focused on experimental evaluation rather than production readiness."
+      ],
+      "sections": [
+        {
+          "heading": "Tackling Low-Resource Enterprise Code",
+          "paragraphs": [
+            {
+              "text": "Large language models for code frequently perform well on mainstream programming languages heavily represented in public data corpora, while struggling significantly with languages and frameworks that remain hidden inside private corporate environments. To address this limitation, a joint AWS and SAP engineering engagement post-trained and evaluated Amazon Nova 2 Lite across two distinct low-resource settings.",
+              "links": [
+                {
+                  "text": "Amazon Nova 2 Lite",
+                  "url": "https://aws.amazon.com/blogs/aws/introducing-amazon-nova-2-lite-a-fast-cost-effective-reasoning-model/"
+                }
+              ]
+            },
+            {
+              "text": "The first setting involved ABAP, SAP's proprietary programming language, which has powered enterprise resource planning workloads for over four decades despite residing almost entirely in private systems. The second setting targeted a proprietary dialect built on the SAP Ariba codebase, reflecting two decades of internal frameworks and APIs absent from public training repositories.",
+              "links": []
+            },
+            {
+              "text": "The collaborative effort was strictly an experimental evaluation rather than a production deployment or an assessment of production readiness, with findings limited strictly to the datasets and benchmarks utilized during the project. The experience gathered throughout the engagement directly informed SAP's broader development of domain models.",
+              "links": [
+                {
+                  "text": "domain models",
+                  "url": "https://www.sap.com/products/artificial-intelligence/ai-models/domain-models.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Business Motivation for Enterprise Coding Assistants",
+          "paragraphs": [
+            {
+              "text": "Enterprise software environments require specialized language understanding to support internal AI coding assistants. SAP aims to assist developers in navigating large internal codebases, implementing features aligned with house conventions, explaining unfamiliar code, and shortening the onboarding period for junior engineers.",
+              "links": []
+            },
+            {
+              "text": "Achieving these capabilities demands models that have fully internalized specific domain classes, APIs, architectural patterns, and programming language constructs. Organizations utilizing SAP software employ thousands of developers working within ABAP codebases that are typically invisible to general-purpose coding models.",
+              "links": []
+            },
+            {
+              "text": "By fine-tuning models on the full depth of proprietary enterprise knowledge, developers can deploy AI assistants that work effectively out of the box within the specific languages and conventions utilized across enterprise environments.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Data Preparation and the Two-Stage Training Recipe",
+          "paragraphs": [
+            {
+              "text": "The training approach combined rigorous data preparation with a two-stage post-training pipeline applied through Amazon Nova Forge. Data preparation for continued pre-training involved gathering raw source code, documentation, architecture notes, and self-instruct data, while filtering out unwanted metadata such as copyright notices and license headers to maximize token efficiency.",
+              "links": [
+                {
+                  "text": "Amazon Nova Forge",
+                  "url": "https://aws.amazon.com/nova/forge/"
+                },
+                {
+                  "text": "self-instruct data",
+                  "url": "https://arxiv.org/pdf/2212.10560"
+                }
+              ]
+            },
+            {
+              "text": "Supervised fine-tuning datasets consisted of instruction-formatted pairs such as code implementation requests, code explanation tasks, and generalized self-instruct data, filtered to remove duplicates and empty fields.",
+              "links": []
+            },
+            {
+              "text": "The post-training pipeline itself utilized a two-stage recipe. The first stage applied continued pre-training on raw domain text to impart foundational domain knowledge, language syntax, internal APIs, coding conventions, and repository structure. The second stage applied supervised fine-tuning on instruction-formatted pairs to sharpen assistant behavior on top of the previously introduced domain knowledge.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Layered Evaluation Methodology and Results",
+          "paragraphs": [
+            {
+              "text": "Verifying domain-knowledge acquisition presented a significant measurement challenge, as general-purpose benchmarks fail to detect internal codebase learning. To resolve this, the teams implemented a layered evaluation stack spanning general-capability regression checks, reference-similarity metrics, and LLM-as-a-judge assessments.",
+              "links": []
+            },
+            {
+              "text": "On the held-out SAP Ariba implementation evaluation dataset, the collaboration achieved substantial domain gains. The mean CodeBLEU score increased from 0.362 to 0.643, while the LLM-judge pass rate rose from 10 percent to 35 percent.",
+              "links": []
+            },
+            {
+              "text": "In the ABAP track evaluated via HumanEval-ABAP benchmarks, the fine-tuned model demonstrated measurable improvements. The single-shot pass rate increased approximately tenfold from 0.6 percent to 6.0 percent, and the pass rate with compiler feedback improved more than threefold from 4.9 percent to 16.5 percent.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "AWS",
+        "SAP",
+        "Amazon Nova",
+        "ABAP",
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Enterprise Software"
+      ],
+      "entities": [
+        "AWS",
+        "SAP",
+        "Amazon Nova",
+        "Amazon Nova Forge",
+        "SAP Ariba"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 25, 2026",
+      "modifiedLabel": "December 25, 2026",
+      "readMinutes": 3,
+      "wordCount": 609
+    }
+  },
+  "datePublished": "2026-12-25T05:43:10.589554+03:00",
+  "dateModified": "2026-12-25T05:43:10.589554+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with/hero.webp",
+    "card": "/forum/assets/posts/2026/12/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with/card.webp",
+    "social": "/forum/assets/posts/2026/12/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with/social.jpg",
+    "alt": {
+      "ar": "SAP تعيد تدريب Amazon Nova على لغة ABAP ورموز الشركات",
+      "en": "SAP and AWS Post-Train Amazon Nova for Enterprise Code"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22304-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with/inline-01.webp",
+        "width": 1400,
+        "height": 440,
+        "alt": {
+          "ar": "SAP تعيد تدريب Amazon Nova على لغة ABAP ورموز الشركات",
+          "en": "Bar chart comparing CodeBLEU and pass rate across base, SFT, and CPT checkpoints on the SAP Ariba evaluation"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22304-1.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/",
+      "type": "official",
+      "title": "How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge",
+  "sourceTitle": "How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge",
+  "trendScore": 102.61,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-25T02:43:10+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with.json"
+}
