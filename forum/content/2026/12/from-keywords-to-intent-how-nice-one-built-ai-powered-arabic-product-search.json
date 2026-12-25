@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "216f30a3fac952d30efe",
+  "slug": "from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search/",
+    "en": "/forum/en/ai/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search/"
+  },
+  "locales": {
+    "ar": {
+      "title": "Nice One تعيد تشكيل البحث العربي بالذكاء الاصطناعي",
+      "description": "اعتمدت منصة Nice One على Amazon Bedrock لتحويل البحث من كلمات مفتاحية إلى فهم نوايا العملاء، مما رفع التفاعل بنسبة 10% وسهّل الوصول لـ20 ألف منتج.",
+      "deck": "تجاوزت منصة التجميل السعودية Nice One حدود البحث التقليدي عبر دمج نماذج الذكاء الاصطناعي في بنية تحتية سحابية، لتحسين تجربة العملاء الذين يبحثون بلغتهم الدارجة.",
+      "summaryBullets": [
+        "استبدال البحث بالكلمات المفتاحية بالبحث الدلالي الذي يفهم اللهجات العربية والأخطاء الإملائية.",
+        "اعتماد البنية التحتية على خدمات Amazon Bedrock وAmazon OpenSearch Service لإدارة الطلبات.",
+        "تحقيق زيادة بنسبة 10% في تفاعل العملاء ومعالجة أكثر من مليون عملية بحث يومياً.",
+        "التحول من الفكرة إلى بيئة الإنتاج خلال أسابيع دون الحاجة لإدارة بنية تحتية معقدة."
+      ],
+      "sections": [
+        {
+          "heading": "تحدٍ في فهم اللغة العربية",
+          "paragraphs": [
+            {
+              "text": "تواجه منصات التجارة الإلكترونية في المنطقة العربية تحدياً فريداً؛ فالعملاء نادراً ما يبحثون عن المنتجات بأسمائها الدقيقة أو رموزها (SKU)، بل يستخدمون لغة طبيعية تعبر عن نواياهم، مثل البحث عن هدية لأختهم أو منتج لجلد جاف. في هذه البيئة، كانت المنصات التقليدية تعتمد على مطابقة الكلمات المفتاحية، وهو أسلوب يفشل غالباً في التعامل مع التنوع اللهجي، والتعبيرات العامية، والأخطاء الإملائية الشائعة في اللغة العربية. بالنسبة لمنصة Nice One، الرائدة في قطاع التجميل والعناية الشخصية في المملكة العربية السعودية، كان هذا التحدي يترجم إلى خسائر مباشرة في المبيعات؛ فعدم قدرة العميل على إيجاد ما يبحث عنه تدفعه لمغادرة المنصة.",
+              "links": [
+                {
+                  "text": "Nice One",
+                  "url": "https://niceonesa.com/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "الانتقال إلى البحث الدلالي",
+          "paragraphs": [
+            {
+              "text": "لتجاوز هذه العقبة، قررت Nice One التحول من البحث القائم على الكلمات إلى البحث الدلالي المدعوم بالذكاء الاصطناعي. الهدف كان بناء نظام يفهم النية الكامنة وراء استعلام العميل، حتى لو كان يستخدم لهجة محلية أو وصف المنتج بفوائده بدلاً من اسمه. اعتمد الفريق على منصة Amazon Bedrock لبناء طبقة فهم دلالي تفسر نية كل استعلام، ثم تمرير هذا الفهم إلى خدمة Amazon OpenSearch Service التي تنفذ استرداداً هجيناً يجمع بين مطابقة الكلمات التقليدية والبحث الدلالي القائم على المتجهات (Vectors).",
+              "links": [
+                {
+                  "text": "Amazon Bedrock",
+                  "url": "https://aws.amazon.com/bedrock/"
+                },
+                {
+                  "text": "Amazon OpenSearch Service",
+                  "url": "https://aws.amazon.com/opensearch-service/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "معمارية مبنية على الخدمات المُدارة",
+          "paragraphs": [
+            {
+              "text": "تتميز بنية Nice One الجديدة بأنها مبنية بالكامل تقريباً على خدمات سحابية مُدارة، مما أتاح لفريق صغير العمل دون الحاجة إلى بناء أو استضافة بنية تحتية للتعلم الآلي. يبدأ تدفق الطلب عندما يرسل العميل استعلاماً من الواجهة الأمامية عبر Amazon CloudFront، ثم يمر عبر واجهة برمجة التطبيقات (API) التي تعمل على Amazon Elastic Container Service (ECS) لتصل إلى Amazon Bedrock. هناك، تعيد نماذج الذكاء الاصطناعي صياغة الاستعلام لفهم النية ومعالجة الفروق الدقيقة في اللغة العربية وتصحيح الأخطاء الإملائية.",
+              "links": [
+                {
+                  "text": "Amazon CloudFront",
+                  "url": "https://aws.amazon.com/cloudfront/"
+                },
+                {
+                  "text": "Amazon Elastic Container Service (ECS)",
+                  "url": "https://aws.amazon.com/pm/ecs/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "معالجة الاستعلامات وترتيب النتائج",
+          "paragraphs": [
+            {
+              "text": "بعد إثراء الاستعلام، يُرسل إلى Amazon OpenSearch Service حيث يتم توليد متجهات (Embeddings) باستخدام نماذج Amazon Titan Text Embeddings V2. تجمع هذه الخدمة بين مطابقة الكلمات والبحث الدلالي لتقديم نتائج أولية. ثم تُعاد ترتيب هذه النتائج باستخدام نموذج Cohere Rerank لتحسين الدقة. أخيراً، تمر النتائج المرتبة عبر طبقة التخزين المؤقت (Caching) التي تعمل على Amazon ElastiCache لتصل إلى العميل بأقل زمن استجابة ممكن، مع التأكد من أن المنتجات المعروضة متوفرة في المخزون وحاصلة على تقييمات جيدة.",
+              "links": [
+                {
+                  "text": "Amazon ElastiCache",
+                  "url": "https://aws.amazon.com/elasticache/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "البراغماتية في التطوير",
+          "paragraphs": [
+            {
+              "text": "أبرزت تجربة Nice One أهمية البراغماتية في تطوير حلول الذكاء الاصطناعي. بعد التأكد من أن النموذج الحالي يحقق معايير جودة البحث المطلوبة للغة العربية باستخدام مجموعة بيانات مرجعية وتقييم بشري، اختار الفريق الحفاظ على ما يعمل بفعالية والتركيز على التحسينات القابلة للقياس. شملت هذه التحسينات إثراء محتوى كتالوج المنتجات، وضبط خوارزميات الترتيب، وتحسين طبقة التخزين المؤقت للسرعة. هذا النهج ساعد الفريق على التركيز على النتائج النهائية للعملاء بدلاً من الانشغال بتفاصيل البنية التحتية المعقدة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "نتائج ملموسة وتوسع سريع",
+          "paragraphs": [
+            {
+              "text": "أظهرت البيانات حتى أكتوبر 2026 تأثيراً إيجابياً واضحاً لتجربة البحث الجديدة. ارتفع تفاعل العملاء بنسبة 10% مقارنةً بنظام البحث بالكلمات المفتاحية السابق، مما يعني زيادة في النقرات على المنتجات وإضافتها إلى السلة وإتمام عمليات الشراء. كما أصبحت المنصة قادرة على معالجة أكثر من مليون عملية بحث يومياً. وبفضل الاعتماد على الخدمات المُدارة، نجح الفريق في الانتقال من الفكرة إلى بيئة الإنتاج خلال أسابيع قليلة، دون الحاجة إلى توظيف موظفين إضافيين لتشغيل النظام الجديد.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "أثر على تجربة المستخدم العربي",
+          "paragraphs": [
+            {
+              "text": "تُظهر هذه التجربة كيف يمكن للخدمات السحابية أن تتيح للشركات الصغيرة والمتوسطة تبني تقنيات متقدمة دون أعباء تشغيلية كبيرة. من خلال توفير وصول موحّد إلى نماذج من Anthropic وAmazon وCohere عبر واجهة برمجة واحدة، مكّنت Amazon Bedrock فريق Nice One من تنفيذ إعادة صياغة الاستعلامات وتوليد المتجهات وإعادة الترتيب دون الحاجة لبناء خطوط تدريب معقدة. النتيجة النهائية هي منصة تتيح للعملاء العرب البحث بالطريقة التي يتحدثون بها، دون الحاجة للتفكير كـ\"محرك بحث\"، مما يعزز الولاء للمنتج ويحسن الكفاءة التشغيلية.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "التجارة الإلكترونية",
+        "البحث الدلالي",
+        "Amazon Bedrock",
+        "التجربة العربية",
+        "السحابة",
+        "Nice One"
+      ],
+      "entities": [
+        "Nice One",
+        "Amazon Bedrock",
+        "Amazon OpenSearch Service",
+        "Amazon CloudFront",
+        "Amazon Elastic Container Service (ECS)",
+        "Amazon ElastiCache",
+        "Anthropic",
+        "Cohere"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "25 ديسمبر 2026",
+      "modifiedLabel": "25 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 664
+    },
+    "en": {
+      "title": "Nice One Builds AI Arabic Search on Amazon Bedrock",
+      "description": "Saudi ecommerce platform Nice One upgrades its product search with semantic AI on Amazon Bedrock and Amazon OpenSearch Service, boosting engagement.",
+      "deck": "Saudi ecommerce leader Nice One replaced traditional keyword search with an AI-powered semantic search architecture, addressing the complex nuances of natural Arabic queries.",
+      "summaryBullets": [
+        "Nice One moved from keyword-based matching to intent-aware semantic search to better understand natural, everyday Arabic queries.",
+        "The architecture leverages Amazon Bedrock for query rewriting, embeddings, and reranking alongside Amazon OpenSearch Service.",
+        "The implementation handles slang, dialects, and misspellings, helping shoppers find items by benefit rather than exact SKU names.",
+        "Customer engagement increased by 10 percent following the deployment, while the platform smoothly manages over one million daily searches."
+      ],
+      "sections": [
+        {
+          "heading": "Moving Beyond Traditional Keyword Limitations",
+          "paragraphs": [
+            {
+              "text": "When customers open a beauty and personal care application, they frequently type natural queries such as searching for something to treat dry skin or a gift set for a relative, expecting rapid results. For <a href=\"https://niceonesa.com/\">Nice One</a>, meeting these expectations at scale meant transitioning away from rigid keyword matching toward advanced semantic search capabilities.",
+              "links": [
+                {
+                  "text": "Nice One",
+                  "url": "https://niceonesa.com/"
+                }
+              ]
+            },
+            {
+              "text": "Operating as a prominent beauty and personal care ecommerce platform in Saudi Arabia, the company was initially established on the cloud in 2017 without legacy infrastructure constraints. It later emerged as one of the early ecommerce entities to list on the Saudi Exchange, serving over one million daily visitors across the Kingdom and the broader Middle East and North Africa region with a catalog exceeding 20,000 products.",
+              "links": []
+            },
+            {
+              "text": "Traditional keyword search approaches struggled to keep pace with this extensive catalog because customers rarely type exact product names. Instead, shoppers describe what they want to achieve or search by specific product benefits. Standard keyword matching frequently broke down when processing Arabic due to regional dialects, colloquial expressions, slang, and common misspellings, which often resulted in irrelevant listings or no results at all.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Architecting Intent-Aware Search With AWS",
+          "paragraphs": [
+            {
+              "text": "To address these linguistic challenges, the platform established a new approach that interprets customer intent regardless of misspellings, colloquialisms, or benefit-based descriptions. The technical team utilized <a href=\"https://aws.amazon.com/bedrock/\">Amazon Bedrock</a> to construct a semantic understanding layer capable of interpreting the intent behind individual search queries.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock",
+                  "url": "https://aws.amazon.com/bedrock/"
+                }
+              ]
+            },
+            {
+              "text": "This enriched understanding is subsequently transmitted to <a href=\"https://aws.amazon.com/opensearch-service/\">Amazon OpenSearch Service</a>, which executes hybrid retrieval by merging traditional keyword matching with vector-based semantic search. The retrieved results are then sorted according to relevance, live inventory status, and user ratings to ensure shoppers immediately view available, relevant merchandise.",
+              "links": []
+            },
+            {
+              "text": "Because the overall design relies completely on fully managed services, the engineering team avoided the need to maintain underlying machine learning infrastructure or host AI models independently while scaling to manage more than one million daily searches.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Technical Workflow and Managed Components",
+          "paragraphs": [
+            {
+              "text": "The operational workflow begins when a customer submits a search query from the frontend interface, delivered via <a href=\"https://aws.amazon.com/cloudfront/\">Amazon CloudFront</a>. The request moves through the search API running on <a href=\"https://aws.amazon.com/pm/ecs/\">Amazon Elastic Container Service (ECS)</a> and proceeds directly into the Bedrock environment.",
+              "links": []
+            },
+            {
+              "text": "Within the Bedrock service, Anthropic Claude Haiku rewrites the query by interpreting customer intent, navigating Arabic linguistic nuances, and normalizing misspellings to form an enhanced query. This enriched text is then directed to OpenSearch Service to perform hybrid retrieval utilizing vector embeddings generated by Amazon Titan Text Embeddings V2.",
+              "links": []
+            },
+            {
+              "text": "Following hybrid retrieval, the resulting items are reordered using the Cohere Rerank model. The final ranked product listings flow back through the API and a caching layer powered by <a href=\"https://aws.amazon.com/elasticache/\">Amazon ElastiCache</a> before finally reaching the end user.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Pragmatic Engineering and Measurable Results",
+          "paragraphs": [
+            {
+              "text": "A primary lesson learned during the implementation involved maintaining a pragmatic development strategy. After semantic search functionality was operational, the technical team validated performance using an internal golden dataset and human evaluation to ensure the Arabic queries met strict quality standards.",
+              "links": []
+            },
+            {
+              "text": "With search performance confirmed, the company preserved existing functional systems and directed investments toward optimizations that yielded clear, measurable progress. These targeted efforts included enhancing product catalog content, fine-tuning ranking algorithms, and optimizing the caching layer to maintain high response speeds.",
+              "links": []
+            },
+            {
+              "text": "Data tracked following the launch highlights notable operational impacts. Customer engagement rose by 10 percent compared to legacy keyword search functionality, indicating higher rates of product clicks, cart additions, and purchases. Furthermore, the updated search experience went from initial concept to full production within a matter of weeks without requiring additional operations personnel to manage the infrastructure.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Nice One",
+        "Amazon Bedrock",
+        "Semantic Search",
+        "Ecommerce",
+        "Artificial Intelligence",
+        "Saudi Arabia",
+        "Arabic Language",
+        "AWS"
+      ],
+      "entities": [
+        "Nice One",
+        "Amazon Web Services",
+        "Amazon Bedrock",
+        "Amazon OpenSearch Service",
+        "Anthropic",
+        "Cohere"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 25, 2026",
+      "modifiedLabel": "December 25, 2026",
+      "readMinutes": 4,
+      "wordCount": 692
+    }
+  },
+  "datePublished": "2026-12-25T23:17:24.302781+03:00",
+  "dateModified": "2026-12-25T23:17:24.302781+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search/hero.webp",
+    "card": "/forum/assets/posts/2026/12/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search/card.webp",
+    "social": "/forum/assets/posts/2026/12/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search/social.jpg",
+    "alt": {
+      "ar": "Nice One تعيد تشكيل البحث العربي بالذكاء الاصطناعي",
+      "en": "Nice One Builds AI Arabic Search on Amazon Bedrock"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22243-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search/inline-01.webp",
+        "width": 981,
+        "height": 491,
+        "alt": {
+          "ar": "Nice One تعيد تشكيل البحث العربي بالذكاء الاصطناعي",
+          "en": "Nice One search request flow from Amazon CloudFront through the search API to Amazon Bedrock, Amazon OpenSearch Service, and Amazon ElastiCache"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22243-1.jpg"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/",
+      "type": "official",
+      "title": "From keywords to intent: How Nice One built AI-powered Arabic product search on Amazon Bedrock"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock",
+  "sourceTitle": "From keywords to intent: How Nice One built AI-powered Arabic product search on Amazon Bedrock",
+  "trendScore": 94.08,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-25T20:17:24+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search.json"
+}
