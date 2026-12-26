@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "70af9ebc88de0d38f3e8",
+  "slug": "google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux",
+  "categorySlug": "computers",
+  "urls": {
+    "ar": "/forum/ar/computers/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+    "en": "/forum/en/computers/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+  },
+  "locales": {
+    "ar": {
+      "title": "جوجل تكشف عن ثغرة خلفية قديمة في حزم Anacron لـ Debian وUbuntu",
+      "description": "اكتشف باحثو جوجل ثغرة أمنية خطيرة في حزم Anacron تسمح برفع الصلاحيات إلى root، أثرت على أنظمة Linux مثل Debian وUbuntu وKali Linux وتم إصلاحها مؤخراً.",
+      "deck": "كشفت أبحاث أمنية عن ثغرة خلفية زُرعت قبل عام في حزم Anacron، مما يتيح للمهاجمين الوصول الكامل للأنظمة المتأثرة.",
+      "summaryBullets": [
+        "الثغرة CVE-2026-159651 تؤثر على إصدارات Anacron من 2.3-46 إلى 2.3-53.",
+        "الكود الخبيث كان مخفياً في وظائف التحقق من سلامة الملفات وإرسال الإشعارات.",
+        "تمت إزالة الثغرة في إصدار 2.3-53.1 بعد إبلاغ فريق أمان Debian.",
+        "أنظمة Debian 13 المستقرة غير متأثرة، لكن Ubuntu 26.10 وKali Linux تأثرت."
+      ],
+      "sections": [
+        {
+          "heading": "اكتشاف ثغرة أمنية خطيرة",
+          "paragraphs": [
+            {
+              "text": "أعلن باحثو الأمان في شركة جوجل عن اكتشاف ثغرة خلفية (Backdoor) خطيرة كانت قد زُرعت قبل عام في حزم Anacron الخاصة بنظام Debian. هذه الثغرة، التي تم تصنيفها برقم CVE-2026-159651، تتيح للمهاجمين الذين يملكون وصولاً محدوداً إلى نظام لينكس رفع صلاحياتهم لتصبح صلاحيات الجذر (Root). ويمكن الرجوع إلى BleepingComputer للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "CVE-2026-159651",
+                  "url": "https://www.cve.org/CVERecord?id=CVE-2026-159651"
+                },
+                {
+                  "text": "BleepingComputer",
+                  "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "نطاق التأثير على التوزيعات",
+          "paragraphs": [
+            {
+              "text": "تؤثر الثغرة على إصدارات Anacron من 2.3-46 إلى 2.3-53، والتي كانت موزعة عبر فروع Debian غير المستقرة والتجريبية. على الرغم من ذلك، فإن الإصدار المستقر الحالي من Debian 13 (Trixie) غير متأثر لأنه يأتي مع الإصدار 2.3-43 الذي سبق إدخال الكود الخبيث. ومع ذلك، تم توزيع الحزمة المتأثرة أيضاً مع Ubuntu 26.10، وهو إصدار مستقر، وكذلك مع نظام Kali Linux.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "آلية عمل الثغرة الخفية",
+          "paragraphs": [
+            {
+              "text": "كشف الباحث تشارلي شيزلين من جوجل في تقرير نشره على قائمة بريدية أن الثغرة كانت مخفية بدقة في أجزاء مختلفة من كود Anacron المصدري. شملت هذه الأجزاء دوالاً مستخدمة لتحليل ملفات الإعداد، والتحقق من بصمات الملفات، وتنفيذ المهام المجدولة، وإرسال إشعارات البريد الإلكتروني. كانت الثغرة تعتمد على فحص وجود ملف بحجم 4 كيلوبايت في مجلد /tmp باسم محدد يتولد من وقت النظام.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "التحقق من صحة الكود الخبيث",
+          "paragraphs": [
+            {
+              "text": "عند العثور على الملف المطلوب، كانت الثغرة تستخرج سلسلة مشفرة بصيغة Base64 مخفية داخل رسالة خطأ في الكود المصدري، وتفك تشفيرها لتحديد بصمة SHA256 المتوقعة للحمولة الخبيثة. إذا تطابقت بصمة الملف الموجود في /tmp مع البصمة المستخرجة، كان الكود الخبيث يستخدم ميزة إشعارات البريد الإلكتروني في Anacron لتنفيذ محتوى الملف كأمر بصلاحيات الجذر. نظرًا لأن مجلد /tmp قابل للوصول للمستخدمين غير المميزين، يمكن للمهاجمين استغلال هذا للوصول الكامل.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "مسار اكتشاف الثغرة والإصلاح",
+          "paragraphs": [
+            {
+              "text": "تم إدخال الكود الخبيث من قبل شخص يدعى هنري بي عبر التزامن (Commit) الذي ادعى إصلاح خطأ برمجي. وفقاً لسجل تغييرات الحزم، تمت إضافة التغييرات في إصدار 2.3-46 في 18 ديسمبر 2025. أبلغ فريق أمان جوجل فريق أمان Debian بشكل خاص في 23 ديسمبر 2026، وبعد يوم واحد، قام عضو الفريق سيباستيان ديلافوند بإزالة الثغرة في إصدار 2.3-53.1 عن طريق تراجع عن الالتزام الخبيث.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "التوصيات الأمنية للمستخدمين",
+          "paragraphs": [
+            {
+              "text": "ينصح المستخدمون الذين يشغلون الإصدارات المتأثرة من Anacron بالترقية الفورية إلى الحزمة التي تحتوي على الإصلاح. كما يجب عليهم فحص أنظمتهم بحثاً عن أي علامات اختراق محتمل. لا يزال من غير الواضح ما إذا كانت الثغرة قد استُخدمت في هجمات فعلية، أو ما إذا كانت توزيعات لينكس الأخرى قد دمجت الحزم المتأثرة. وقد استورد نظام Kali Linux الحزمة المُصلحة من Debian في 25 ديسمبر.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "أمن سيبراني",
+        "لينكس",
+        "Debian",
+        "Ubuntu",
+        "ثغرة أمنية",
+        "Anacron",
+        "جوجل"
+      ],
+      "entities": [
+        "جوجل",
+        "Debian",
+        "Ubuntu",
+        "Kali Linux",
+        "Anacron",
+        "CVE-2026-159651"
+      ],
+      "category": "الحواسيب",
+      "dateLabel": "26 ديسمبر 2026",
+      "modifiedLabel": "26 ديسمبر 2026",
+      "readMinutes": 3,
+      "wordCount": 460
+    },
+    "en": {
+      "title": "Google Discovers Year-Old Backdoor in Debian Anacron",
+      "description": "Google security researchers have discovered a year-old backdoor in Debian's Anacron packages affecting Ubuntu and Kali Linux distributions, enabling root privilege escalation.",
+      "deck": "Google security researchers have uncovered a sophisticated backdoor planted a year ago within Debian's Anacron packages, threatening multiple Linux distributions including Ubuntu and Kali Linux by potentially allowing low-privileged threat actors to escalate their access to root privileges.",
+      "summaryBullets": [
+        "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages.",
+        "The vulnerability, tracked as CVE-2026-159651, impacts Anacron versions 2.3-46 through 2.3-53.",
+        "Affected distributions include unstable Debian branches, Ubuntu 26.10, and Kali Linux.",
+        "The backdoor allows local users with limited system access to execute commands and elevate privileges to root."
+      ],
+      "sections": [
+        {
+          "heading": "Discovery of the Anacron Backdoor",
+          "paragraphs": [
+            {
+              "text": "Google security researchers have uncovered a malicious backdoor that was secretly planted a year ago within Debian's Anacron packages. The critical security flaw could allow threat actors who possess only limited, unprivileged access to an affected Linux system to elevate their privileges all the way to root. Tracked under the identifier CVE-2026-159651, the backdoor impacts multiple versions of the scheduling utility.",
+              "links": [
+                {
+                  "text": "CVE-2026-159651",
+                  "url": "https://www.cve.org/CVERecord?id=CVE-2026-159651"
+                }
+              ]
+            },
+            {
+              "text": "Anacron is a widely utilized Linux utility responsible for running scheduled tasks on computer systems that are not permanently powered on, allowing missed jobs to execute automatically once the machine boots back up. According to details shared in a report published to the OpenWall mailing list by Google Security researcher Charlie Schaezlein, the malicious code was unearthed during a routine audit of Debian packages.",
+              "links": [
+                {
+                  "text": "a report",
+                  "url": "http://www.openwall.com/lists/oss-security/2026/12/24/12"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Origins and Insertion of Malicious Code",
+          "paragraphs": [
+            {
+              "text": "The malicious code was introduced into the project by an individual identified as \"Henri P\" through a code submission that claimed to resolve an existing bug report submitted by the very same person. The accompanying commit description stated that the changes added an option to generate cryptographic hashes of job scripts for Anacron to verify before execution, alongside updated logging options designed to provide more helpful error messages.",
+              "links": [
+                {
+                  "text": "bug report",
+                  "url": "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1120956"
+                }
+              ]
+            },
+            {
+              "text": "According to official project documentation found within Debian's package changelog, these code alterations were officially integrated into Anacron version 2.3-46 on December 18, 2025. While the update officially added support for verifying the integrity of local files using cryptographic hashes, it simultaneously concealed a backdoor across various segments of the source code, including functions responsible for parsing configuration files and sending email notifications.",
+              "links": [
+                {
+                  "text": "Debian's package changelog",
+                  "url": "https://metadata.ftp-master.debian.org/changelogs//main/a/anacron/anacron_2.3-53.1_changelog"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Technical Mechanism of the Vulnerability",
+          "paragraphs": [
+            {
+              "text": "The hidden backdoor functions by actively checking for the presence of a specific 4KB file located within the temporary Linux /tmp directory, using a naming format structured around system timestamps. If this file is successfully located, the backdoor retrieves a Base64-encoded string concealed directly inside an error message within the source code, subsequently decoding it to uncover an expected SHA256 hash alongside the system path for the utility.",
+              "links": []
+            },
+            {
+              "text": "Once the target file's hash is calculated and verified against the extracted string, the malicious mechanism utilizes Anacron's built-in email notification feature to execute the file's contents as a command operating under full root privileges. Because the /tmp directory is generally accessible to unprivileged local users and processes, attackers with low-level footholds can exploit this behavior to compromise the entire host operating system.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Affected Linux Distributions and Scope",
+          "paragraphs": [
+            {
+              "text": "The vulnerability affects Anacron versions 2.3-46 through 2.3-53, which were actively distributed via Debian's unstable, testing, and experimental development branches. Fortunately, Debian's current stable release, Debian 13 (Trixie), ships with version 2.3-43, meaning it was released prior to the introduction of the malicious code and remains completely unaffected by the issue.",
+              "links": []
+            },
+            {
+              "text": "Beyond development branches of Debian, the compromised package also propagated downstream to other popular Linux distributions. It shipped directly with Ubuntu 26.10, a stable release of the operating system, and also found its way into Kali Linux before maintainers responded by importing the patched Anacron package.",
+              "links": [
+                {
+                  "text": "importing the patched Anacron package",
+                  "url": "https://pkg.kali.org/news/733449/anacron-23-531-imported-into-kali-rolling/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Remediation and Response",
+          "paragraphs": [
+            {
+              "text": "Google privately disclosed its security findings and technical analysis to the Debian Security Team. Promptly reacting to the disclosure, Debian Security Team member Sébastien Delafond completely removed the backdoor by issuing Anacron version 2.3-53.1, effectively reverting the original malicious commit that had been merged into the repository a full year prior.",
+              "links": [
+                {
+                  "text": "removed the backdoor",
+                  "url": "https://salsa.debian.org/debian/anacron/-/commit/1a02eb9a1b1adfa23c789dfcfadab5324d498ad7"
+                }
+              ]
+            },
+            {
+              "text": "Administrators and system operators running any of the affected software versions are strongly advised to upgrade their systems immediately to a patched package version. Security experts also recommend auditing local environments for any unauthorized activities or signs of compromise, as it remains entirely unclear whether the vulnerability was actively exploited in the wild prior to its public disclosure.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Google",
+        "Debian",
+        "Ubuntu",
+        "Kali Linux",
+        "Cybersecurity",
+        "Linux",
+        "Vulnerability"
+      ],
+      "entities": [
+        "Google",
+        "Debian",
+        "Ubuntu",
+        "Kali Linux",
+        "Anacron"
+      ],
+      "category": "Computing",
+      "dateLabel": "December 26, 2026",
+      "modifiedLabel": "December 26, 2026",
+      "readMinutes": 4,
+      "wordCount": 708
+    }
+  },
+  "datePublished": "2026-12-26T07:54:33.572534+03:00",
+  "dateModified": "2026-12-26T07:54:33.572534+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/hero.webp",
+    "card": "/forum/assets/posts/2026/12/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/card.webp",
+    "social": "/forum/assets/posts/2026/12/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/social.jpg",
+    "alt": {
+      "ar": "جوجل تكشف عن ثغرة خلفية قديمة في حزم Anacron لـ Debian وUbuntu",
+      "en": "Google Discovers Year-Old Backdoor in Debian Anacron"
+    },
+    "credit": "BleepingComputer",
+    "sourceUrl": "https://www.bleepstatic.com/content/hl-images/2026/12/25/malicious-linux.jpg",
+    "sourceType": "journalism",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/inline-01.webp",
+        "width": 1287,
+        "height": 540,
+        "alt": {
+          "ar": "جوجل تكشف عن ثغرة خلفية قديمة في حزم Anacron لـ Debian وUbuntu",
+          "en": "Commit adding the Anacron backdoor"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من BleepingComputer",
+          "en": "Commit adding the Anacron backdoor"
+        },
+        "credit": "BleepingComputer",
+        "sourceUrl": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+        "originalUrl": "https://www.bleepstatic.com/images/news/security/l/linux/anacron-backdoor/anacron-backdoor.jpg"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/inline-02.webp",
+        "width": 1127,
+        "height": 517,
+        "alt": {
+          "ar": "جوجل تكشف عن ثغرة خلفية قديمة في حزم Anacron لـ Debian وUbuntu",
+          "en": "Base64-encoded payload hash concealed within an Anacron error message."
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من BleepingComputer",
+          "en": "Base64-encoded payload hash concealed within an Anacron error message."
+        },
+        "credit": "BleepingComputer",
+        "sourceUrl": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+        "originalUrl": "https://www.bleepstatic.com/images/news/security/l/linux/anacron-backdoor/malicious-anacron-error-message.jpg"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "type": "journalism",
+      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux"
+    }
+  ],
+  "sourceUrl": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux",
+  "sourceTitle": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+  "trendScore": 91.73,
+  "verification": {
+    "confidence": 0.88,
+    "reason": "trusted_journalism_single_source",
+    "official": false
+  },
+  "generation": {
+    "createdAt": "2026-12-26T04:54:34+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux.json"
+}
