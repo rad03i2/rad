@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "5a65675dce8cfc5e80bd",
+  "slug": "introducing-amazon-bedrock-managed-agents-for-openai-preview",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+    "en": "/forum/en/ai/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+  },
+  "locales": {
+    "ar": {
+      "title": "أمازون تطلق Bedrock Managed Agents لدعم نماذج OpenAI",
+      "description": "تتيح أمازون ويب سيرفيسز الآن تشغيل وكلاء OpenAI على Amazon Bedrock، مما يجمع بين قوة نماذج OpenAI وأمان البنية التحتية السحابية لإدارة المهام المعقدة.",
+      "deck": "أعلنت أمازون ويب سيرفيسز عن إطلاق ميزة Amazon Bedrock Managed Agents (BMA) للنسخة التجريبية، مما يتيح للمطورين تشغيل حلقة عمل وكلاء OpenAI (Codex) كخدمة مُدارة بالكامل على منصة Amazon Bedrock.",
+      "summaryBullets": [
+        "تشغيل حلقة عمل Codex الخاصة بـ OpenAI كخدمة مُدارة على Amazon Bedrock دون الحاجة لبناء البنية التحتية ذاتياً.",
+        "إبقاء الاستدلال وحالة الجلسة على أمازون، بينما تبقى تنفيذات الأدوات على أجهزة الحوسبة التي يتحكم بها المستخدم.",
+        "دعم المهام طويلة الأمد والمعقدة التي تتطلب عدة خطوات عبر دقائق أو ساعات مع إمكانية استئناف العمل لاحقاً.",
+        "التوافق مع واجهة برمجة التطبيقات (API) الخاصة بـ OpenAI Agents لتسهيل انتقال الفرق الحالية."
+      ],
+      "sections": [
+        {
+          "heading": "إطلاق ميزة الوكلاء المُدارين",
+          "paragraphs": [
+            {
+              "text": "أعلنت أمازون ويب سيرفيسز عن إطلاق ميزة Amazon Bedrock Managed Agents (BMA) للنسخة التجريبية، والتي تتيح للمطورين بناء وتشغيل وكلاء ذكاء اصطناعي طويلي الأمد وحالة (Stateful) باستخدام نماذج OpenAI. تتيح هذه الميزة الجديدة تشغيل حلقة عمل Codex الخاصة بـ OpenAI كخدمة مُدارة على Amazon Bedrock، مما يزيل الحاجة إلى كتابة وإدارة البنية التحتية المعقدة التي تتطلبها عادةً أنظمة الوكلاء. ويمكن الرجوع إلى AWS Machine Learning Blog للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "فصل الاستدلال عن التنفيذ",
+          "paragraphs": [
+            {
+              "text": "تتميز هذه الميزة بتصميم معماري يفصل بين عمليات الاستدلال (Inference) وتنفيذ الأدوات. تظل عمليات الاستدلال وحالة الجلسة محفوظة على Amazon Bedrock، بينما يتم تنفيذ الأدوات والأوامر على أجهزة الحوسبة التي يتحكم بها المستخدم. هذا الفصل يضمن الحفاظ على أمان البيانات الحساسة مع الاستفادة من قوة نماذج OpenAI، حيث يمكن للمستخدمين الاحتفاظ بالتحكم الكامل في بيئات التنفيذ الخاصة بهم.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "معمارية حلقة العمل",
+          "paragraphs": [
+            {
+              "text": "يعمل النظام من خلال حلقة عمل (Agent Loop) مُدارة من قبل أمازون. عندما يحتاج الوكيل إلى تنفيذ أمر أو استخدام أداة محلية، يتم إرسال الطلب إلى خادم تنفيذ (Exec Server) في بيئة المستخدم. يستخدم هذا الخادم اتصالاً خارجياً (Outbound Connection) للتواصل مع BMA، مما يلغي الحاجة إلى فتح منافذ داخلية (Inbound Ports) في شبكة المستخدم. كما يمكن للوكيل استدعاء أدوات MCP عن بُعد عبر بوابة Amazon Bedrock AgentCore.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore",
+                  "url": "https://aws.amazon.com/bedrock/agentcore/pricing/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "إدارة الجلسات والحالة",
+          "paragraphs": [
+            {
+              "text": "تدعم الميزة جلسات (Sessions) متينة يمكن استئنافها بعد ساعات أو أيام. كل جلسة تمثل محادثة مستمرة، وتحتفظ بسجل دائم (Durable Record) لكل التفاعلات والأدوات المستخدمة. يمكن لعدة عملاء العمل في نفس الجلسة، بينما تبدأ الجلسة الجديدة من الصفر دون نقل السياق من الجلسات السابقة. هذا التصميم يجعل النظام مناسباً للمهام التي تتطلب متابعة طويلة الأمد، مثل مراجعة المستندات أو فحص الأكواد البرمجية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الأمان والصلاحيات",
+          "paragraphs": [
+            {
+              "text": "تعتمد الميزة على هوية AWS وصلاحيات IAM للتحكم في الوصول. يتم توثيق الطلبات باستخدام AWS Signature Version 4 (SigV4) بدلاً من مفاتيح API التقليدية، مما يضيف طبقة أمان إضافية. كما يمكن تسجيل جميع الطلبات في AWS CloudTrail لأغراض التدقيق. هذا يضمن أن الوكيل يعمل ضمن حدود الصلاحيات الممنوحة له، مما يقلل من المخاطر الأمنية المرتبطة بالوكلاء المستقلين.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "التوافق مع OpenAI",
+          "paragraphs": [
+            {
+              "text": "تتبع واجهة برمجة التطبيقات (API) الخاصة بـ BMA نمط OpenAI Agents API، مما يسهل على الفرق التي تعمل بالفعل مع OpenAI نقل أنماطها الحالية. يمكن للمستخدمين اختيار النموذج المناسب وتوفير التعليمات والأدوات، بينما يتولى BMA إدارة البقية. هذا التوافق يقلل من منحنى التعلم ويسمح للمطورين بالتركيز على بناء منطق الأعمال بدلاً من إدارة البنية التحتية للوكلاء.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Amazon Bedrock",
+        "OpenAI",
+        "ذكاء اصطناعي",
+        "وكلاء",
+        "AWS",
+        "تقنية",
+        "SaaS"
+      ],
+      "entities": [
+        "Amazon Web Services",
+        "OpenAI",
+        "Amazon Bedrock",
+        "Codex",
+        "AgentCore"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "28 ديسمبر 2026",
+      "modifiedLabel": "28 ديسمبر 2026",
+      "readMinutes": 3,
+      "wordCount": 488
+    },
+    "en": {
+      "title": "Amazon Bedrock Managed Agents for OpenAI in Preview",
+      "description": "AWS launches Amazon Bedrock Managed Agents for OpenAI in preview, allowing developers to run stateful, long-running agent loops securely.",
+      "deck": "Amazon Web Services has introduced Amazon Bedrock Managed Agents for OpenAI in preview, bringing the Codex agent loop directly to Amazon Bedrock as a managed capability.",
+      "summaryBullets": [
+        "Amazon Bedrock Managed Agents for OpenAI (BMA) runs OpenAI's Codex agent loop as a managed capability on Amazon Bedrock.",
+        "Inference and session state remain on Amazon Bedrock, while tool execution happens on customer-controlled compute.",
+        "The architecture supports multi-step, long-running tasks lasting hours or days with durable sessions.",
+        "Requests are authenticated using AWS Identity and Access Management (IAM) and AWS Signature Version 4 (SigV4) instead of API keys."
+      ],
+      "sections": [
+        {
+          "heading": "Introduction to Amazon Bedrock Managed Agents for OpenAI",
+          "paragraphs": [
+            {
+              "text": "Amazon Web Services has announced the preview release of Amazon Bedrock Managed Agents for OpenAI (BMA), a new capability designed to help organizations build and run stateful, long-running agents using OpenAI models. According to the AWS Machine Learning Blog, BMA manages the underlying agent loop while keeping inference and session state on Amazon Bedrock and tool execution on compute infrastructure controlled by the user.",
+              "links": [
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+                }
+              ]
+            },
+            {
+              "text": "Building advanced AI agents traditionally requires writing and hosting the agent loop, managing safe execution environments for code, and maintaining persistent storage for sessions. BMA addresses this by running OpenAI's Codex harness directly on Amazon Bedrock, allowing development teams to focus on business objectives rather than core infrastructure plumbing.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Core Architecture and Execution Model",
+          "paragraphs": [
+            {
+              "text": "The managed service operates by handling the loop, model calls, and conversation history on AWS infrastructure, while local commands and tools run within a customer-provided execution environment. A lightweight process known as the exec server connects the execution environment to BMA via an outbound connection, eliminating the need to open inbound ports.",
+              "links": []
+            },
+            {
+              "text": "For developers seeking technical guidance, AWS provides a dedicated official repo and comprehensive documentation to assist with setup and configuration. The architecture also integrates with Model Context Protocol (MCP) servers to handle remote tool execution through the Amazon Bedrock AgentCore gateway.",
+              "links": [
+                {
+                  "text": "repo",
+                  "url": "https://github.com/openai-on-aws/bedrock-managed-agents"
+                },
+                {
+                  "text": "documentation",
+                  "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-prerequisites.html#bedrock-managed-agents-openai-prerequisites-select-a-model"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Security, Identity, and Audit Capabilities",
+          "paragraphs": [
+            {
+              "text": "Security and compliance are central to the BMA design, leveraging existing enterprise permissions and identity controls. Requests are authorized through AWS Identity and Access Management (IAM) and signed with AWS Signature Version 4 (SigV4) rather than relying on standard API keys.",
+              "links": []
+            },
+            {
+              "text": "Organizations can further monitor activity by recording requests in AWS CloudTrail. Developers looking to implement these controls can consult the documentation covering Security and IAM alongside general prerequisites.",
+              "links": [
+                {
+                  "text": "Security and IAM",
+                  "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-security.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Long-Running Tasks and Durable Sessions",
+          "paragraphs": [
+            {
+              "text": "BMA is tailored for multi-step tasks that require numerous tool calls over extended periods, such as codebase investigations, contract reviews, and complex document processing. Because sessions are durable, an agent can maintain context and pick up right where it left off, even days after an interruption.",
+              "links": []
+            },
+            {
+              "text": "Each turn leaves durable items that record execution data, exit codes, and output for auditing and verification. For more details on operational guidelines, users can review the official Amazon Bedrock Managed Agents for OpenAI documentation.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock Managed Agents for OpenAI documentation",
+                  "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Getting Started and Regional Availability",
+          "paragraphs": [
+            {
+              "text": "Engineering teams looking to deploy their first agent can access implementation guides and runtime walkthroughs. Developers can consult the developer guide to get started with Amazon Bedrock Managed Agents on AgentCore runtime.",
+              "links": []
+            },
+            {
+              "text": "Prospective users should review the Supported Regions and Endpoints page to verify regional service availability. Additionally, pricing details for utilizing the capability can be found across Amazon Bedrock pricing and Amazon Bedrock AgentCore pricing structures.",
+              "links": [
+                {
+                  "text": "Supported Regions and Endpoints",
+                  "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html#bedrock-managed-agents-openai-supported-regions-and-endpoints"
+                },
+                {
+                  "text": "Amazon Bedrock pricing",
+                  "url": "https://aws.amazon.com/bedrock/pricing/"
+                },
+                {
+                  "text": "Amazon Bedrock AgentCore pricing",
+                  "url": "https://aws.amazon.com/bedrock/agentcore/pricing/"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Amazon Bedrock",
+        "OpenAI",
+        "Artificial Intelligence",
+        "Cloud Computing",
+        "AWS",
+        "Codex"
+      ],
+      "entities": [
+        "Amazon Web Services",
+        "AWS",
+        "Amazon Bedrock",
+        "OpenAI"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 28, 2026",
+      "modifiedLabel": "December 28, 2026",
+      "readMinutes": 3,
+      "wordCount": 544
+    }
+  },
+  "datePublished": "2026-12-28T21:50:19.808940+03:00",
+  "dateModified": "2026-12-28T21:50:19.808940+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/introducing-amazon-bedrock-managed-agents-for-openai-preview/hero.webp",
+    "card": "/forum/assets/posts/2026/12/introducing-amazon-bedrock-managed-agents-for-openai-preview/card.webp",
+    "social": "/forum/assets/posts/2026/12/introducing-amazon-bedrock-managed-agents-for-openai-preview/social.jpg",
+    "alt": {
+      "ar": "أمازون تطلق Bedrock Managed Agents لدعم نماذج OpenAI",
+      "en": "Amazon Bedrock Managed Agents for OpenAI in Preview"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-featured-image-1-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/introducing-amazon-bedrock-managed-agents-for-openai-preview/inline-01.webp",
+        "width": 1302,
+        "height": 661,
+        "alt": {
+          "ar": "أمازون تطلق Bedrock Managed Agents لدعم نماذج OpenAI",
+          "en": "The parts that make up an agent and which of them BMA runs"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/introducing-amazon-bedrock-managed-agents-for-openai-preview/inline-02.webp",
+        "width": 1302,
+        "height": 731,
+        "alt": {
+          "ar": "أمازون تطلق Bedrock Managed Agents لدعم نماذج OpenAI",
+          "en": "How a turn flows between your application, Amazon Bedrock, and the exec server in your execution environment"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-2.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/introducing-amazon-bedrock-managed-agents-for-openai-preview/inline-03.webp",
+        "width": 1323,
+        "height": 959,
+        "alt": {
+          "ar": "أمازون تطلق Bedrock Managed Agents لدعم نماذج OpenAI",
+          "en": "How an invoice flows from the finance system to the invoice-checking agent and back"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-3.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/introducing-amazon-bedrock-managed-agents-for-openai-preview/inline-04.webp",
+        "width": 1320,
+        "height": 993,
+        "alt": {
+          "ar": "أمازون تطلق Bedrock Managed Agents لدعم نماذج OpenAI",
+          "en": "An illustrative session record for turn 1, listing the agent’s items and reasoning summaries"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-4.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "type": "official",
+      "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview",
+  "sourceTitle": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+  "trendScore": 142.34,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-28T18:50:20+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/introducing-amazon-bedrock-managed-agents-for-openai-preview.json"
+}
