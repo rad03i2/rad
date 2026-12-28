@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "9d21573280f4457b3c9a",
+  "slug": "how-wex-built-shared-identity-aware-mcp-gateway-for-people-and-agents-with",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/how-wex-built-shared-identity-aware-mcp-gateway-for-people-and-agents-with/",
+    "en": "/forum/en/ai/how-wex-built-shared-identity-aware-mcp-gateway-for-people-and-agents-with/"
+  },
+  "locales": {
+    "ar": {
+      "title": "WEX تبني بوابة MCP مشتركة مع Amazon Bedrock AgentCore",
+      "description": "تفاصيل كيف بنى WEX بوابة MCP واعية بالهوية على Amazon Bedrock AgentCore، تمنح آلاف الموظفين والوكلاء وصولاً آمناً وموثقاً لأنظمة المؤسسات.",
+      "deck": "اعتمد WEX على Amazon Bedrock AgentCore لإنشاء بوابة موحدة تدير هوية المستخدمين والوكلاء، مما يضمن تتبعاً دقيقاً لكل عملية تفاعل مع أنظمة المؤسسة.",
+      "summaryBullets": [
+        "حل مشكلة تكاملات مكررة وأمان غير موحد عبر بوابة MCP مركزية.",
+        "ربط هوية Okta بالوكلاء لضمان تنفيذ العمليات بصلاحيات المستخدم الفعلي.",
+        "دعم نمطين تشغيليين: سير عمل حتمي للصيانة، وسير عمل متعدد الوكلاء للتطوير.",
+        "تفعيل سجل AWS Agent Registry وتبادل الرموز لتسهيل إدارة الوكلاء."
+      ],
+      "sections": [
+        {
+          "heading": "تحدي إدارة هوية الوكلاء في بيئة مالية منظمة",
+          "paragraphs": [
+            {
+              "text": "في قطاع التكنولوجيا المالية الخاضع للتنظيم، لا يمكن قبول استخدام حسابات مشتركة للوكلاء الذكيين عند تفاعلهم مع أنظمة مثل Jira أو Splunk. يحتاج فرق الأمن إلى معرفة هوية المستخدم الذي أصدر الأمر وكيفية إثباتها. لهذا، عمل WEX مع AWS Professional Services لبناء بوابة MCP مشتركة واعية بالهوية على Amazon Bedrock AgentCore، التي تخدم حالياً نحو 6500 موظف وعدد متزايد من الوكلاء. ويمكن الرجوع إلى AWS Machine Learning Blog للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore",
+                  "url": "https://aws.amazon.com/bedrock/agentcore/"
+                },
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "مشاكل التكامل المتكرر وتعدد أنواع المستدعين",
+          "paragraphs": [
+            {
+              "text": "واجه فريق WEX ثلاثة تحديات رئيسية مع تطور مساعديه الداخليين مثل ChatGTS وFinn من مجرد الإجابة على الأسئلة إلى تنفيذ إجراءات فعلية. أولاً، كانت الفرق تبني تكاملات مستقلة مع أنظمة مثل GitHub وGoogle Workspace باستخدام رموز وصول شخصية، مما أدى إلى عدم اتساق الأمان. ثانياً، تنوعت مصادر الطلبات بين المطورين في بيئات التطوير، والمستخدمين عبر تطبيقات الويب، والوكلاء الذين يعملون نيابة عن مستخدمين مسجلين أو بشكل مستقل. ثالثاً، لم يكن لدى WEX تحكماً مركزياً في الوكلاء التي تبنيها الفرق على منصات خاصة بها، مما جعل الحاجة إلى نقطة تحكم مشتركة ضرورية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تصميم البنية المعمارية للبوابة المشتركة",
+          "paragraphs": [
+            {
+              "text": "اعتمد الحل على قدرات Amazon Bedrock AgentCore لإدارة نقطة التحكم دون تشغيل بنية تحتية خاصة. تضمنت البنية مصادقة JWT مخصصة تجعل Okta نقطة الثقة الوحيدة، وأهدافاً مرنة تشمل خوادم MCP وواجهات REST، ودوال Lambda لمعالجة الهوية والموافقة. كما استُخدمت هوية AgentCore مع مزودي اعتمادات OAuth 2.0، وسياسات Cedar لتقييم الصلاحيات لكل استدعاء أداة خارج كود الوكيل، مما يضمن أن كل إجراء قابل للتتبع لهوية محددة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "آلية عمل دورة حياة الطلب من المصادقة إلى التنفيذ",
+          "paragraphs": [
+            {
+              "text": "تبدأ العملية عندما يسجل المستخدمون الدخول عبر Okta باستخدام OpenID Connect، بينما يستخدم الوكلاء هويتهم الخاصة أو تبادل رموز OAuth 2.0 للعمل نيابة عن مستخدم. يمر الطلب عبر Amazon CloudFront المحمي بـ AWS WAF، حيث يتم توجيهه إلى البوابة المناسبة. بعد التحقق من الرمز وتقييم السياسات، تحصل البوابة على الاعتمادات النطاقية من هوية AgentCore، ثم تستدعي النظام الهدف مثل Jira أو GitHub. أخيراً، تتدفق المقاييس إلى CloudWatch ومراقبة Grafana Cloud لضمان الرصد المستمر.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "نماذج تشغيلية تجريبية للتحقق من الفعالية",
+          "paragraphs": [
+            {
+              "text": "قبل بناء الخدمة المشتركة، اختبر الفريق نمطين تشغيليين. الأول كان سير عمل حتمي لتحديثات Amazon EC2، حيث استرجع الوكيل أدلة التشغيل، قيّم الخطورة، ونفذ الإصلاح عبر AWS Systems Manager، مما أثبت قدرته على تنفيذ مهام تشغيلية مقيدة بسياسات صارمة. الثاني كان سير عمل غير حتمي متعدد الوكلاء، حيث يعمل وكيل منسق، ووكيل مواصفات، ووكيل تطوير معاً. في هذا النمط، كان من الضروري أن تعمل كل الاستدعاءات downstream بهوية المطور الذي طلب المهمة، مما جعل متطلبات الهوية ملموسة وحاسمة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "مساهمة WEX في تطوير قدرات AWS الجديدة",
+          "paragraphs": [
+            {
+              "text": "بصفتها من أوائل المعتمدين، شارك WEX متطلباته المؤسسية مع AWS، مما ساهم في التحقق المبكر من قدرات أصبحت متاحة لجميع العملاء. من بين هذه القدرات AWS Agent Registry، وهي ميزة ضمن Amazon Bedrock AgentCore لتسجيل الوكلاء والأدوات، وتبادل الرموز نيابة عن المستخدم في هوية AgentCore. هذه الشراكة العكسية مكنت AWS من تحسين خدماتها بناءً على احتياجات بيئة مالية حقيقية تتطلب اتصالاً خاصاً وسجلاً مركزياً.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "وكلاء ذكاء اصطناعي",
+        "Amazon Bedrock",
+        "أمن المعلومات",
+        "MCP",
+        "WEX",
+        "هوية المستخدم"
+      ],
+      "entities": [
+        "WEX",
+        "Amazon Web Services",
+        "Amazon Bedrock AgentCore",
+        "Okta",
+        "AWS Professional Services",
+        "Jira",
+        "GitHub",
+        "Splunk"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "28 ديسمبر 2026",
+      "modifiedLabel": "28 ديسمبر 2026",
+      "readMinutes": 3,
+      "wordCount": 551
+    },
+    "en": {
+      "title": "WEX Builds Shared MCP Gateway With Amazon Bedrock AgentCore",
+      "description": "WEX and AWS Professional Services built a shared, identity-aware Model Context Protocol gateway using Amazon Bedrock AgentCore for enterprise systems.",
+      "deck": "Global financial technology leader WEX has deployed a shared, identity-aware Model Context Protocol gateway utilizing Amazon Bedrock AgentCore to secure access for thousands of employees and artificial intelligence agents.",
+      "summaryBullets": [
+        "WEX implemented a shared Model Context Protocol service using Amazon Bedrock AgentCore.",
+        "The gateway supports nearly 6,500 team members alongside multiple AI agents.",
+        "Enterprise systems like Jira, GitHub, and Splunk are integrated with Okta-authenticated access.",
+        "Every downstream action is attributable to a named identity instead of a shared service account."
+      ],
+      "sections": [
+        {
+          "heading": "Identity-Aware Architecture for Enterprise AI",
+          "paragraphs": [
+            {
+              "text": "WEX, a global leader in intelligent payment solutions serving the mobility, corporate payments, and benefits industries, has implemented a centralized Model Context Protocol service built on Amazon Bedrock AgentCore. As detailed in the AWS Machine Learning Blog, the infrastructure allows nearly 6,500 employees and a growing number of AI agents to securely reach enterprise systems like Jira, GitHub, and Splunk.",
+              "links": [
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/"
+                }
+              ]
+            },
+            {
+              "text": "In regulated financial technology environments, shared service accounts are unacceptable for AI-driven operations. To resolve this, WEX designed requests to carry identities issued by Okta, the company's enterprise identity provider, ensuring actions taken on behalf of a person run strictly with that individual's permissions.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Overcoming Integration and Governance Challenges",
+          "paragraphs": [
+            {
+              "text": "WEX adopted Amazon Bedrock early in its generative AI journey, anchored by internal assistants such as ChatGTS for technology operations and Finn for employee productivity. However, as these tools transitioned from answering questions to actively executing tasks within enterprise systems, several structural challenges emerged.",
+              "links": []
+            },
+            {
+              "text": "Teams previously faced duplicated integration work by building independent connections to Jira, GitHub, Google Workspace, and internal services using inconsistent authentication methods. Furthermore, callers varied from developers in integrated development environments to automated agents, complicating central oversight.",
+              "links": []
+            },
+            {
+              "text": "Engaging AWS Professional Services as an early adopter, WEX collaborated on Amazon Bedrock AgentCore to establish a unified control point. This early work validated both deterministic workflows and non-deterministic, multi-agent workflows incorporating user identity propagation across multiple corporate platforms.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Leveraging AgentCore Capabilities",
+          "paragraphs": [
+            {
+              "text": "The collaboration allowed WEX to test and validate core functionalities that are now broadly available across Amazon Bedrock AgentCore. These enterprise requirements included private connectivity for gateways, a central tool and agent registry, and downstream identity propagation.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore",
+                  "url": "https://aws.amazon.com/bedrock/agentcore/"
+                }
+              ]
+            },
+            {
+              "text": "Among the leveraged capabilities are the AWS Agent Registry, a capability of Amazon Bedrock AgentCore, which aids in managing resources centrally, and the on-behalf-of token exchange in AgentCore identity, facilitating secure credential delegation.",
+              "links": [
+                {
+                  "text": "AWS Agent Registry, a capability of Amazon Bedrock AgentCore",
+                  "url": "https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available/"
+                },
+                {
+                  "text": "on-behalf-of token exchange in AgentCore identity",
+                  "url": "https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-bedrock-agentcore/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Gateway Request Flow and Operations",
+          "paragraphs": [
+            {
+              "text": "The architecture relies on customized JSON Web Token authorization, routing callers through Amazon CloudFront and AWS WAF to specialized service gateways. Once the gateway validates the incoming token and evaluates Cedar policies, AgentCore identity retrieves a credential scoped specifically to the user or agent.",
+              "links": []
+            },
+            {
+              "text": "To maintain modularity and isolate potential failures, WEX deploys one dedicated gateway per service domain—such as Atlassian, GitHub, Google Workspace, and Splunk. This setup keeps tool lists focused while enabling independent deployments across different internal engineering teams.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "WEX",
+        "Amazon Bedrock",
+        "AgentCore",
+        "Model Context Protocol",
+        "Okta",
+        "Artificial Intelligence",
+        "Cloud Security"
+      ],
+      "entities": [
+        "WEX",
+        "AWS",
+        "Amazon Web Services",
+        "Okta",
+        "Jira",
+        "GitHub",
+        "Splunk"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 28, 2026",
+      "modifiedLabel": "December 28, 2026",
+      "readMinutes": 3,
+      "wordCount": 472
+    }
+  },
+  "datePublished": "2026-12-28T22:34:25.305698+03:00",
+  "dateModified": "2026-12-28T22:34:25.305698+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/how-wex-built-shared-identity-aware-mcp-gateway-for-people-and-agents-with/hero.webp",
+    "card": "/forum/assets/posts/2026/12/how-wex-built-shared-identity-aware-mcp-gateway-for-people-and-agents-with/card.webp",
+    "social": "/forum/assets/posts/2026/12/how-wex-built-shared-identity-aware-mcp-gateway-for-people-and-agents-with/social.jpg",
+    "alt": {
+      "ar": "WEX تبني بوابة MCP مشتركة مع Amazon Bedrock AgentCore",
+      "en": "WEX Builds Shared MCP Gateway With Amazon Bedrock AgentCore"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-20428-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/how-wex-built-shared-identity-aware-mcp-gateway-for-people-and-agents-with/inline-01.webp",
+        "width": 1400,
+        "height": 778,
+        "alt": {
+          "ar": "WEX تبني بوابة MCP مشتركة مع Amazon Bedrock AgentCore",
+          "en": "WEX MCP Gateway architecture on Amazon Bedrock AgentCore"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-20428-1-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/how-wex-built-shared-identity-aware-mcp-gateway-for-people-and-agents-with/inline-02.webp",
+        "width": 1400,
+        "height": 865,
+        "alt": {
+          "ar": "WEX تبني بوابة MCP مشتركة مع Amazon Bedrock AgentCore",
+          "en": "Sequence of a single governed tool call through the WEX MCP Gateway"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-20428-2-1.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+      "type": "official",
+      "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore",
+  "sourceTitle": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+  "trendScore": 126.93,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-28T19:34:25+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/how-wex-built-shared-identity-aware-mcp-gateway-for-people-and-agents-with.json"
+}
