@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "fe812e200199a8362d19",
+  "slug": "design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+    "en": "/forum/en/ai/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/"
+  },
+  "locales": {
+    "ar": {
+      "title": "أمازون: إدارة دورة حياة نماذج الذكاء الاصطناعي على Bedrock",
+      "description": "تقدم أمازون ويب خدمات إطار عمل لإدارة نهاية عمر النماذج الأساسية على Amazon Bedrock، مع التركيز على التخطيط المسبق وتجنب المفاجآت التشغيلية.",
+      "deck": "تتطلب النماذج الأساسية على Amazon Bedrock إدارة دقيقة لدورة حياتها، حيث يجب على الفرق الهندسية التحول من التعامل معها كاعتماد ثابت إلى مكوّنات ذات إصدارات متغيرة.",
+      "summaryBullets": [
+        "تتبع النماذج الأساسية على Amazon Bedrock دورة حياة من ثلاث مراحل: نشطة، قديمة، ونهاية العمر.",
+        "فترة الإشعار بنهاية العمر قد تكون 45 يوماً فقط لبعض النماذج، مما يقلل هامش المناورة.",
+        "حالة النموذج تختلف بين المناطق الجغرافية، مما يتطلب مصفوفة تواريخ منفصلة لكل منطقة.",
+        "يُنصح ببناء بنية تحتية تدعم التبديل السريع بين النماذج كجزء من دورة التطوير."
+      ],
+      "sections": [
+        {
+          "heading": "تحدي إدارة النماذج المتغيرة",
+          "paragraphs": [
+            {
+              "text": "تواجه الفرق الهندسية التي تعتمد على Amazon Bedrock تحدياً متزايداً مع تغيّر إصدارات النماذج الأساسية. غالباً ما تُعامل هذه النماذج كاعتماد ثابت، لكن الواقع أنها مكوّنات ذات دورة حياة محددة. عند وصول إشعار بتحول النموذج إلى مرحلة \"قديمة\"، قد تجد الفرق نفسها في سباق مع الزمن لإعادة توجيه التطبيقات عبر عشرات المناطق الجغرافية، مما يستهلك موارد كبيرة ويسبب اضطرابات تشغيلية. ويمكن الرجوع إلى AWS Machine Learning Blog للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/"
+                }
+              ]
+            },
+            {
+              "text": "توضح أمازون ويب خدمات أن هذا النمط شائع في بيئات المؤسسات، حيث يُنظر إلى النموذج كعنصر دائم بدلاً من كونه إصداراً قابلاً للتغيير. الحقيقة أن آلية عمل هذه النماذج لا تختلف جوهرياً عن تقويمات إصدارات Kubernetes في Amazon EKS أو تقويمات إصدارات قواعد البيانات في Amazon RDS، حيث تخطط الفرق مسبقاً لتحديثات البنية التحتية. ويمكن الرجوع إلى Artificial Intelligence للاطلاع على التفاصيل الأصلية للمصدر.",
+              "links": [
+                {
+                  "text": "Artificial Intelligence",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "مراحل دورة حياة النموذج",
+          "paragraphs": [
+            {
+              "text": "تتبع كل نموذج على Amazon Bedrock حالة واحدة من ثلاث حالات رئيسية، تظهر في وحدة التحكم وفي بطاقات النماذج وفي استجابات واجهات البرمجة. الحالة الأولى هي \"النشطة\"، حيث يقوم المزود بصيانة النموذج بشكل مستمر، وهي الحالة المثالية للاعتمادات الإنتاجية. الحالة الثانية هي \"القديمة\"، حيث يُعلن عن تاريخ محدد لإنهاء الخدمة، وتبدأ القيود بالتطبيق فوراً. الحالة الثالثة هي \"نهاية العمر\"، حيث يُزال النموذج من المنطقة، وتفشل أي طلبات موجهة إليه، بما في ذلك عمليات البحث عن البيانات الوصفية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "فترات الإشعار والقيود التشغيلية",
+          "paragraphs": [
+            {
+              "text": "تحدد سياسة دورة حياة النماذج فترات إشعار تختلف حسب تاريخ إطلاق النموذج. للنماذج التي أُطلقت في أو بعد 7 سبتمبر 2026، تكون فترة الإشعار إما 6 أشهر أو 45 يوماً فقط. هذه الفترة القصيرة قد لا تكفي لإعادة هندسة الأوامر، واختبار الانحدار، وتأمين الحصص، ونشر التحديثات عبر المناطق. أما النماذج الأقدم فتخضع لسياسة سابقة تضمن 12 شهراً على الأقل على المنصة و6 أشهر في مرحلة \"القديمة\".",
+              "links": []
+            },
+            {
+              "text": "عند إعلان حالة \"القديمة\"، تبدأ القيود بالتطبيق: يُقصر اعتماد النموذج على العملاء الجدد، وقد تفقد التطبيقات الحالية الوصول بعد 15 يوماً من عدم النشاط. كما يتوقف إنشاء سعة مخصصة جديدة، وتُقيّد عمليات التخصيص مثل الضبط الدقيق. في مرحلة الوصول الممتد العام، نادراً ما يتم الموافقة على طلبات زيادة الحصص، مما يعني أن التوسع في هذه المرحلة غير مضمون.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "التعقيد الجغرافي في إدارة النماذج",
+          "paragraphs": [
+            {
+              "text": "تختلف حالة دورة حياة النموذج من منطقة جغرافية لأخرى. قد يكون النموذج نشطاً في منطقة واحدة ومجدولاً لإنهاء خدمته في منطقة أخرى. هذا يعني أن سؤال \"متى سيتقاعد هذا النموذج؟\" لا يكون له إجابة واحدة، بل مصفوفة من التواريخ تختلف حسب كل منطقة. لهذا السبب، قد يبدو أن عملية الانتقال مكتملة في منطقة مثل us-east-1، لتتحول إلى أزمة مفاجئة في eu-west-2 أو ap-southeast-1 بسبب اختلاف تواريخ نهاية العمر.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "إدارة البنية التحتية كنظام متكامل",
+          "paragraphs": [
+            {
+              "text": "تعتبر إدارة دورة حياة النماذج مشكلة بنية تحتية تتطلب نفس الانضباط المستخدم في إدارة الإصدارات الأخرى. الفرق الناضجة تحافظ على جرد دقيق للإصدارات التي تشغلها، وتتبع تواريخ نهاية الدعم المنشورة، وتحافظ على مسارات ترقية مُختبرة وجاهزة. هذا النهج يجعل التحديثات روتينية ومتوقعة بدلاً من أن تكون ردود أفعال طارئة.",
+              "links": []
+            },
+            {
+              "text": "يُنصح ببناء جاهزية إدارة دورة حياة النموذج في مرحلة التصميم، وليس كإجراء لاحق. يجب أن تكون التطبيقات قادرة على تقييم النماذج البديلة والتبديل إليها كعملية روتينية. يتضمن ذلك إنشاء جرد للنماذج حسب المنطقة، اعتبار معرّف النموذج كإعداد قابل للتغيير، إنشاء إطار تقييم دائم، وتحديد نموذج بديل مؤهل مسبقاً لضمان استمرارية الخدمة.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Amazon Bedrock",
+        "الذكاء الاصطناعي",
+        "إدارة النماذج",
+        "بنية تحتية سحابية",
+        "دورة حياة البرمجيات",
+        "أمازون ويب خدمات"
+      ],
+      "entities": [
+        "Amazon Bedrock",
+        "Amazon Web Services",
+        "Amazon EKS",
+        "Amazon RDS",
+        "نماذج الذكاء الاصطناعي الأساسية"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "29 ديسمبر 2026",
+      "modifiedLabel": "29 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 609
+    },
+    "en": {
+      "title": "Managing Amazon Bedrock Foundation Model End-of-Life",
+      "description": "Learn how to treat foundation model lifecycles as an infrastructure discipline on Amazon Bedrock, preventing urgent migration fire drills.",
+      "deck": "Enterprise teams running production workloads on Amazon Bedrock must transition from treating foundation models as permanent fixtures to managing them as versioned infrastructure components with active, legacy, and end-of-life lifecycles.",
+      "summaryBullets": [
+        "Foundation models on Amazon Bedrock follow a structured lifecycle consisting of Active, Legacy, and End-of-Life (EOL) states.",
+        "Notice periods can be as short as 45 days for newer models, challenging teams that assume a standard six-month migration window.",
+        "Lifecycle states and retirement dates vary by AWS Region, adding complexity for multi-Region deployments.",
+        "Establishing proactive design-time practices helps prevent urgent, reactive migration fire drills when deprecation notices arrive."
+      ],
+      "sections": [
+        {
+          "heading": "The Challenge of Model Deprecations",
+          "paragraphs": [
+            {
+              "text": "Enterprise engineering teams running customer-facing conversational AI workloads often deploy their applications across dozens of AWS Regions and serve millions of users. When an application relies on the same foundation model for years without interruption, teams can mistakenly treat the underlying model ID as a permanent fixture rather than a versioned dependency.",
+              "links": []
+            },
+            {
+              "text": "The arrival of a deprecation notice via the AWS Health Dashboard can trigger an unexpected scramble to re-point application code across multiple regions. To better understand the official policies governing these transitions, developers can consult the Amazon Bedrock model lifecycle policy for detailed state definitions.",
+              "links": [
+                {
+                  "text": "AWS Health Dashboard",
+                  "url": "https://health.aws.amazon.com/health/status"
+                },
+                {
+                  "text": "Amazon Bedrock model lifecycle policy",
+                  "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Understanding the Three-State Lifecycle",
+          "paragraphs": [
+            {
+              "text": "Every model available on Amazon Bedrock exists in one of three clearly defined states: Active, Legacy, or End-of-Life. These states are visible directly on the console, within model cards, and via API responses. Developers can review model cards to track current statuses.",
+              "links": [
+                {
+                  "text": "model cards",
+                  "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html"
+                }
+              ]
+            },
+            {
+              "text": "In the Active state, the provider actively maintains the model, making it ideal for production dependencies. Once a model moves to the Legacy state, it is scheduled for retirement and carries a published EOL date. Applications can continue calling legacy models, but significant constraints take effect immediately.",
+              "links": []
+            },
+            {
+              "text": "When a model reaches End-of-Life in a specific Region, AWS removes the model from that region entirely, causing any further requests to fail. Even metadata lookups will return errors, such as a ResourceNotFoundException. Reviewing earlier policy documentation provides additional historical context on how legacy phases have evolved.",
+              "links": [
+                {
+                  "text": "earlier policy",
+                  "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Navigating Notice Periods and Regional Variations",
+          "paragraphs": [
+            {
+              "text": "A critical detail for engineering teams is that the notice period functions as a floor and can be shorter than anticipated. Models launched on or after September 7, 2026, feature an EOL timeframe with a legacy notice period lasting either six months or as little as 45 days. A compressed 45-day window leaves very little time for prompt re-engineering, regression testing, and multi-region rollouts.",
+              "links": []
+            },
+            {
+              "text": "Furthermore, lifecycle states operate strictly on a per-Region basis. A specific model might remain Active in one geographic region while simultaneously scheduled for retirement in another. Multi-region architectures must account for this matrix of dates to avoid localized outages.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Applying Infrastructure Discipline to Models",
+          "paragraphs": [
+            {
+              "text": "Mature platform teams already apply disciplined version tracking to other foundational technologies, treating foundation models no differently than managed databases or container orchestrators. Similar cadence planning is routinely practiced using tools like the Amazon Elastic Kubernetes Service (Amazon EKS) Kubernetes version calendar to manage software lifecycles.",
+              "links": [
+                {
+                  "text": "Amazon Elastic Kubernetes Service (Amazon EKS) Kubernetes version calendar",
+                  "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html"
+                }
+              ]
+            },
+            {
+              "text": "Database administrators also follow scheduled upgrade paths by monitoring the Release Calendars for Amazon Relational Database Service (Amazon RDS) for PostgreSQL. Integrating foundation model management into these established operational routines ensures that migrations are handled proactively rather than as emergency responses.",
+              "links": [
+                {
+                  "text": "Release Calendars for Amazon Relational Database Service (Amazon RDS) for PostgreSQL",
+                  "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "API Integration and Operational Readiness",
+          "paragraphs": [
+            {
+              "text": "To programmatically manage these dependencies, applications can interact with specific API operations designed to query model availability and attributes. Developers can utilize tools like ListFoundationModels to retrieve comprehensive catalogs of available models across supported regions.",
+              "links": [
+                {
+                  "text": "ListFoundationModels",
+                  "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListFoundationModels.html"
+                }
+              ]
+            },
+            {
+              "text": "For checking detailed information on a single model version, engineering workflows can implement calls to GetFoundationModel. Incorporating these API checks directly into configuration management allows teams to maintain visibility over their deployed AI components before legacy restrictions take hold.",
+              "links": [
+                {
+                  "text": "GetFoundationModel",
+                  "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetFoundationModel.html"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Amazon Bedrock",
+        "Artificial Intelligence",
+        "Cloud Computing",
+        "AWS",
+        "Infrastructure Management",
+        "Foundation Models"
+      ],
+      "entities": [
+        "Amazon Web Services",
+        "Amazon Bedrock",
+        "Amazon EKS",
+        "Amazon RDS"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 29, 2026",
+      "modifiedLabel": "December 29, 2026",
+      "readMinutes": 3,
+      "wordCount": 619
+    }
+  },
+  "datePublished": "2026-12-29T05:41:05.727020+03:00",
+  "dateModified": "2026-12-29T05:41:05.727020+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/hero.webp",
+    "card": "/forum/assets/posts/2026/12/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/card.webp",
+    "social": "/forum/assets/posts/2026/12/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/social.jpg",
+    "alt": {
+      "ar": "أمازون: إدارة دورة حياة نماذج الذكاء الاصطناعي على Bedrock",
+      "en": "Managing Amazon Bedrock Foundation Model End-of-Life"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-22267-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/inline-01.webp",
+        "width": 1060,
+        "height": 627,
+        "alt": {
+          "ar": "أمازون: إدارة دورة حياة نماذج الذكاء الاصطناعي على Bedrock",
+          "en": "Diagram of the three-state foundation model lifecycle: Active, Legacy, and End-of-Life, with readiness work placed in the Active state at design time."
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-22267-1.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+      "type": "official",
+      "title": "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock",
+  "sourceTitle": "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock",
+  "trendScore": 110.07,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-29T02:41:06+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock.json"
+}
