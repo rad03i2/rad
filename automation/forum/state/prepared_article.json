@@ -1,5 +1,371 @@
 {
-  "status": "empty",
-  "cleared_at": "2026-12-29T17:46:00+00:00",
-  "last_published_story_id": "e305072f15d9569e8058"
+  "status": "ready",
+  "content_format_version": 3,
+  "prepared_at": "2026-12-29T17:53:18+00:00",
+  "target_publish_at": "2026-12-29T21:05:59.493807+03:00",
+  "story": {
+    "title": "Reuse Layer: What compounds when AI engineers leave the room",
+    "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room",
+    "domain": "aws.amazon.com",
+    "summary": "When forward-deployed AI engineers rotate off, the prompts, pipelines, and reviews they tuned leave with them. This post lays out the architecture of a Reuse Layer, a governed catalog that ingests, enriches, and surfaces validated building blocks by intent, so both engineers and AI agents can find, trust, and reuse what already exists.",
+    "published_at": "2026-12-29T16:52:04+00:00",
+    "discovered_at": "2026-12-29T17:45:04+00:00",
+    "source": {
+      "name": "AWS Machine Learning Blog",
+      "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "type": "official",
+      "trust": 1.0,
+      "priority": 27,
+      "defaultCategory": "ai"
+    },
+    "category": "ai",
+    "category_label": "الذكاء الاصطناعي",
+    "score": 69,
+    "verification": {
+      "confidence": 1.0,
+      "reason": "official_source",
+      "official": true,
+      "single_source_trusted": true,
+      "publish_eligible": true,
+      "corroborating_sources": []
+    },
+    "status": "incoming",
+    "id": "53b74e514f92212dc748",
+    "trend": {
+      "score": 115.61,
+      "age_hours": 1.01,
+      "corroboration_count": 0,
+      "entity_momentum": 18,
+      "category_boost": 10
+    }
+  },
+  "source_pack": [
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+      "name": "AWS Machine Learning Blog",
+      "domain": null,
+      "kind": "official",
+      "type": "official",
+      "feed_title": "Reuse Layer: What compounds when AI engineers leave the room",
+      "title": "Reuse Layer: What compounds when AI engineers leave the room | Artificial Intelligence",
+      "ok": true
+    }
+  ],
+  "editions": {
+    "ar": {
+      "title": "أمازون تطلق طبقة إعادة الاستخدام لتسريع بناء أنظمة الذكاء الاصطناعي",
+      "description": "تقدّم أمازون ويب سيرفيسز معمارية جديدة تسمى Reuse Layer، وهي كتالوج مدروس يجمع الأصول البرمجية الموثوقة ليتمكن المهندسون والوكلاء من إعادة استخدامها بكفاءة.",
+      "deck": "تواجه فرق هندسة الذكاء الاصطناعي تحدياً كبيراً عندما يغادر المهندسون المشروع، حيث تضيع المعرفة المكتسبة. تحل أمازون هذه المشكلة عبر نظام يحوّل الأصول البرمجية إلى موارد قابلة لإعادة الاستخدام والاعتماد عليها.",
+      "summary_bullets": [
+        "أطلقت أمازون طبقة إعادة استخدام (Reuse Layer) لتحويل الأصول البرمجية إلى كتالوج موثوق قابل للاكتشاف.",
+        "يعتمد النظام على خدمات مثل Amazon Bedrock و DynamoDB لتحليل الأصول وتوليد ملخصات ذكية.",
+        "يسمح النظام للوكلاء الذكيين والمهندسين بالبحث عن الحلول بناءً على النية وليس الكلمات المفتاحية فقط.",
+        "يضمن النظام أمان الأصول من خلال ربطها بحالة المراجعة الأمنية وسجل الاستخدام."
+      ],
+      "sections": [
+        {
+          "heading": "التحدي: ضياع المعرفة عند مغادرة المهندسين",
+          "paragraphs": [
+            {
+              "text": "تعمل فرق هندسة الذكاء الاصطناعي المتقدمة مع العملاء لبناء أنظمة إنتاجية في أيام معدودة. الفكرة الأساسية هي تراكم المعرفة عبر الفرق، بحيث يجعل كل مشروع الفريق التالي أسرع. لكن في الواقع، عندما ينتقل المهندسون إلى مشاريع أخرى، تذهب معظم ما تعلموه معهم. يضطر الفريق الجديد لإعادة بناء الواجهات الأمامية، والتوثيق، وطبقات API، وتشغيل الوكلاء، والذاكرة، والمراقبة، والمراجعة الأمنية قبل كتابة أي سطر برمجي واحد يتعلق بالمنطق التجاري. والسبب ليس غياب نقطة انطلاق قابلة لإعادة الاستخدام، بل عدم القدرة على إيجادها أو التحقق من أنها خضعت لمراجعة أمنية أو أنها تناسب حالتهم.",
+              "links": []
+            },
+            {
+              "text": "لم تساهم وكلاء البرمجة الذكية في حل هذه المشكلة بشكل كافٍ، لأنها تولد الكود دون مراجعة أمنية أو اتساق عبر المشاريع. في منشور سابق بعنوان تسريع تسليم الذكاء الاصطناعي التوليدي بالأصول القابلة لإعادة الاستخدام، قدمت أمازون كتالوجاً يضم 23 كتلة برمجية مفتوحة المصدر ساعدت شركات مثل DoorDash و Ricoh على تقليص خطوط التسليم من أشهر إلى أسابيع.",
+              "links": [
+                {
+                  "text": "تسريع تسليم الذكاء الاصطناعي التوليدي بالأصول القابلة لإعادة الاستخدام",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/accelerating-generative-ai-delivery-with-reusable-assets/"
+                },
+                {
+                  "text": "Ricoh",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/how-ricoh-built-a-scalable-intelligent-document-processing-solution-on-aws/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "ما هي طبقة إعادة الاستخدام؟",
+          "paragraphs": [
+            {
+              "text": "السؤال المطروح ليس ما إذا كان يجب بناء أصول قابلة لإعادة الاستخدام للذكاء الاصطناعي، بل ما إذا كان لديك نظام يجعلها تتراكم. كيف يمكنك إبراز الأصل الصحيح بناءً على النية وليس الكلمة المفتاحية؟ وكيف تعرف أن المبدعين يعيدون استخدام ما هو موجود بالفعل؟ وكيف تقيس ما إذا كانت إعادة الاستخدام تدفع الإيرادات؟",
+              "links": []
+            },
+            {
+              "text": "بُنيت طبقة إعادة الاستخدام (Reuse Layer) كنظام مدروس يجمع الأصول من أي مكان يتم بناؤه فيه، ويثريها ببيانات موثوقية مثل حالة المراجعة الأمنية، والملخصات، وسجل الاستخدام. كما يجعلها قابلة للاكتشاف بناءً على النية لكل من المهندسين البشر ووكلاء الذكاء الاصطناعي. بهذه الطريقة، يمكن إدارة أكثر من 100 أصل ضمن الكتالوج، وقياس معدل إعادة الاستخدام المرتفع، وتتبع الإيرادات المؤثرة لكل أصل قابل لإعادة الاستخدام حتى المشاريع التي استخدمته.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "المعمارية: أربع طبقات رئيسية",
+          "paragraphs": [
+            {
+              "text": "تتكون المعمارية من أربع طبقات، لكل منها دور متميز. يتم فرض الترخيص في واجهة برمجة التطبيقات (API) وليس بواسطة نموذج ذكاء اصطناعي. تتدفق الأصول من اليسار إلى اليمين عبر هذه الطبقات، مع حلقة تغذية راجعة تعيد بيانات الاستخدام إلى الكتالوج.",
+              "links": []
+            },
+            {
+              "text": "في طبقة المصادر والجمع، تتدفق المستودعات ومخرجات الكود والسجلات عبر خط أنابيب جمع إلى مخزن بيانات وصفية. في طبقة الذكاء، يضيف الكتالوج التلخيص، والتضمينات والمتجهات، والتصنيف والوسم. في طبقة الاكتشاف والتوصية، يجمع الاسترجاع الهجين بين بحث الكلمات المفتاحية BM25، والبحث عن أقرب جار تقريبي (ANN)، والفلاتر. ثم يزن الترتيب والتقييم بين الصلة، والجدارة، والأمان.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "البنية التحتية للبيانات والجمع",
+          "paragraphs": [
+            {
+              "text": "يجمع النظام الأصول من مستودعات مفتوحة المصدر داخلية وخارجية. كما يجمع بيانات وصفية إضافية من أنظمة إدارة علاقات العملاء، ويكيات، وكتالوجات داخلية، وخطط المبيعات، ومرجعيات العملاء لتوفير سياق كامل للمبدعين والوكلاء. يستخدم خط أنابيب الجمع المجدول Amazon EventBridge و AWS Step Functions و AWS Lambda لسحب البيانات من كل مصدر، وتطبيع السجلات، ووضعها في الكتالوج. يجب أن يكون الجمع خفيفاً ومنفصلاً، بحيث لا يعطل مصدر بطيء بقية النظام.",
+              "links": []
+            },
+            {
+              "text": "تستخدم البنية التحتية للبيانات تخزيناً متعدد اللغات. يحتفظ Amazon DynamoDB بسجلات الأصول الأساسية بمخططات مرنة. يحتفظ Amazon S3 بالمخرجات الأكبر حجماً مثل ملفات القراءة والرسوم البيانية وحزم النشر. يتعامل Amazon OpenSearch Service مع الاستعلامات متعددة الأوجه على البيانات الوصفية للأصول. يتم التعامل مع التثري المستحدث بالأحداث باستخدام Amazon SQS و Lambda لمعالجة التقييم والتلخيص بشكل غير متزامن، بحيث لا يتم حظر عمليات الكتابة على مكالمة النموذج.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الذكاء الاصطناعي في فهم الأصول",
+          "paragraphs": [
+            {
+              "text": "تجعل هذه الطبقة الكتالوج يفهم ما يحويه. لديها ثلاث مهام رئيسية. أولاً، يولّد Amazon Bedrock ملخصات بلغة طبيعية عبر معالجة متعددة المراحل: من مستوى الملف إلى مستوى الوحدة إلى مستوى الأصل، مع استخراج البيانات الوصفية المنظمة التي تغطي أكوام التكنولوجيا وأنماط التصميم ومخططات الاعتمادات.",
+              "links": []
+            },
+            {
+              "text": "ثانياً، تدخل تضمينات النماذج الأساسية في مخزن متجهات (مثل Amazon Bedrock Knowledge Bases أو Amazon OpenSearch Serverless). هذا يجعل الأصول قابلة للعثور عليها بناءً على النية، مثل وكيل محادثة ذاكرة وواجهة أمامية آمنة، وليس فقط بالكلمات المفتاحية. مع التضمينات على مستوى الشرائح والاسترجاع الهرمي، يمكنك العثور على الأصل الصحيح ثم الجزء الصحيح منه. ثالثاً، يخصص الوسم التلقائي الأصول لتصنيفات حسب المجال والنمط والنضج. يتعامل Amazon Comprehend مع استخراج الكيانات، بينما تغطي المصنفات المدعومة بـ Amazon Bedrock التصنيفات الخاصة بالمجال.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الاكتشاف والتوصية الذكية",
+          "paragraphs": [
+            {
+              "text": "تجيب هذه الطبقة عن السؤال الذي يطرحه كل مبدع: ما هو نقطة الانطلاق المثالية الموثقة للشيء الذي سأبنيه الآن؟ تستخدم خدمات أمازون ويب سيرفيسز لبناء محرك اكتشاف يعتمد على النية. يتحقق العملاء (تطبيق ويب، سطر أوامر، بيئة تطوير، MCP، ودردشة) من خلال Amazon Cognito للوصول إلى النظام.",
+              "links": []
+            },
+            {
+              "text": "يسمح النظام للمهندسين والوكلاء بفحص التوصيات بالتفصيل. يمكنهم فهم الأصل المقترح قبل استخدامه. هذا يضمن أن إعادة الاستخدام ليست مجرد نسخ ولصق، بل هي قرار مستنير بناءً على سياق المشروع الحالي. النظام يقيس دقة التوصيات بمقارنتها بالأصول التي اختارها المهندسون فعلياً، مما يسمح بتحسين مستمر لخوارزميات التوصية.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "أمازون ويب سيرفيسز",
+        "هندسة البرمجيات",
+        "إعادة استخدام الكود",
+        "وكلاء الذكاء الاصطناعي",
+        "بنية تحتية سحابية"
+      ],
+      "entities": [
+        "أمازون ويب سيرفيسز",
+        "Amazon Bedrock",
+        "Amazon DynamoDB",
+        "Amazon S3",
+        "Amazon OpenSearch Service",
+        "Amazon EventBridge",
+        "AWS Step Functions",
+        "AWS Lambda",
+        "Amazon Cognito",
+        "Amazon Comprehend"
+      ],
+      "article_type": "news",
+      "confidence_note": "المقال يعتمد حصرياً على المدونة الرسمية لأمازون ويب سيرفيسز. تم التركيز على شرح المعمارية والفوائد العملية دون إضافة آراء خارجية. تم التحقق من الروابط المضمنة مقابل القائمة المسموح بها."
+    },
+    "en": {
+      "title": "AWS Details Reuse Layer Architecture for AI Assets",
+      "description": "Learn how the AWS Machine Learning Blog outlines the Reuse Layer architecture to help engineers and AI agents discover validated building blocks.",
+      "deck": "The AWS Machine Learning Blog has detailed a new Reuse Layer architecture designed to govern and surface validated AI building blocks by intent.",
+      "summary_bullets": [
+        "Forward-deployed AI engineering often suffers from knowledge loss when engineers rotate off projects.",
+        "The newly detailed Reuse Layer ingests, enriches, and catalogs assets with trust metadata like security reviews.",
+        "The architecture spans four layers: Sources and Ingestion, Intelligence, Discovery and Recommendation, and Access and Consumption.",
+        "Intent-based discovery allows both human engineers and AI agents to find verified prompts, pipelines, and agent frameworks."
+      ],
+      "sections": [
+        {
+          "heading": "The Challenge of Knowledge Retention in AI Engineering",
+          "paragraphs": [
+            {
+              "text": "Forward-deployed AI engineering embeds engineers and AI agents directly with customers to ship production systems in days. While the appeal is straightforward—compounding knowledge across teams to make subsequent engagements faster—practical challenges often arise when engineers rotate off projects, as detailed on the AWS Machine Learning Blog.",
+              "links": [
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/"
+                }
+              ]
+            },
+            {
+              "text": "When personnel change, much of what they learned leaves with them. Subsequent teams frequently find themselves rebuilding core components such as frontends, authentication layers, APIs, agent runtimes, memory, and observability frameworks before writing any business logic. This occurs not because reusable starting points are absent, but because teams struggle to find them, verify their security reviews, or confirm their suitability for specific use cases. Furthermore, standard AI coding agents often generate code without security reviews or cross-project consistency.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Introduction to the Reuse Layer and Governance",
+          "paragraphs": [
+            {
+              "text": "To address these hurdles, organizations need a system that makes reusable assets compound effectively. As discussed in recent insights regarding accelerating generative AI delivery with reusable assets, companies can leverage catalogs of open-source building blocks to compress delivery timelines significantly.",
+              "links": []
+            },
+            {
+              "text": "A Reuse Layer serves as a governed system that ingests assets from wherever they are built, enriches them with trust metadata like security-review status, summaries, and usage history, and makes them discoverable by intent for both human builders and AI agents. By managing assets within this centralized catalog, organizations can track reuse rates and trace revenue influenced by each component back to the specific engagements that utilized them.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Architectural Layers of the Reuse System",
+          "paragraphs": [
+            {
+              "text": "While traditional tools like the AWS Service Catalog work well for governing and sharing approved Infrastructure as Code products, a comprehensive Reuse Layer addresses a broader set of assets—including agent frameworks, prompt libraries, and evaluation datasets—while introducing intent-based discovery and AI agent access.",
+              "links": [
+                {
+                  "text": "AWS Service Catalog",
+                  "url": "https://aws.amazon.com/servicecatalog/"
+                }
+              ]
+            },
+            {
+              "text": "The architecture operates across four distinct layers, ensuring that authorization is enforced directly in the API rather than by a model. Assets move through these tiers from left to right, supported by a continuous feedback loop that returns usage, outcome, and adoption data back to the system.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Sources, Ingestion, and the Metadata Foundation",
+          "paragraphs": [
+            {
+              "text": "The first tier of the architecture focuses on sources, ingestion, and establishing a robust metadata foundation. The system pulls assets from both internal and external open-source repositories, while also gathering metadata from customer relationship management platforms, wikis, internal catalogs, and sales playbooks to provide full context.",
+              "links": []
+            },
+            {
+              "text": "A scheduled ingestion pipeline utilizing Amazon EventBridge, AWS Step Functions, and AWS Lambda pulls records from each source, normalizes them, and lands them in the catalog. The metadata foundation uses polyglot storage, pairing Amazon DynamoDB for core asset records with Amazon Simple Storage Service (Amazon S3) for larger artifacts like readmes and deployment packages, and Amazon OpenSearch Service for faceted queries.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Intelligence and Intent-Based Discovery",
+          "paragraphs": [
+            {
+              "text": "The intelligence layer helps the catalog understand its contents through automated summarization, embeddings, and classification. Amazon Bedrock generates natural-language summaries via multi-pass processing, while vector stores enable builders to find assets based on specific functional intent rather than rigid keyword matching.",
+              "links": []
+            },
+            {
+              "text": "Building upon this foundation, the discovery and recommendation layer answers the core question builders face: finding the best validated starting point for a new project. Through hybrid retrieval methods—combining keyword search, approximate nearest neighbor search, and specific filters—the platform ranks recommendations based on relevance, freshness, and security metrics.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "AWS",
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Reuse Layer",
+        "Generative AI",
+        "Cloud Architecture"
+      ],
+      "entities": [
+        "AWS",
+        "Amazon Web Services"
+      ],
+      "article_type": "news",
+      "confidence_note": "High confidence based exclusively on the provided official AWS Machine Learning Blog source material."
+    }
+  },
+  "selected_attempts": [
+    {
+      "attempt": 1,
+      "status": "passed",
+      "errors": [],
+      "word_count_ar": 826,
+      "word_count_en": 634
+    }
+  ],
+  "candidate_reports": [
+    {
+      "rank": 1,
+      "story_id": "53b74e514f92212dc748",
+      "title": "Reuse Layer: What compounds when AI engineers leave the room",
+      "status": "passed",
+      "errors": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "passed",
+          "errors": [],
+          "word_count_ar": 826,
+          "word_count_en": 634
+        }
+      ]
+    }
+  ],
+  "slug": "reuse-layer-what-compounds-when-ai-engineers-leave-the-room",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/hero.webp",
+    "card": "/forum/assets/posts/2026/12/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/card.webp",
+    "social": "/forum/assets/posts/2026/12/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/social.jpg",
+    "alt": {
+      "ar": "أمازون تطلق طبقة إعادة الاستخدام لتسريع بناء أنظمة الذكاء الاصطناعي",
+      "en": "AWS Details Reuse Layer Architecture for AI Assets"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22059-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/inline-01.webp",
+        "width": 1141,
+        "height": 544,
+        "alt": {
+          "ar": "أمازون تطلق طبقة إعادة الاستخدام لتسريع بناء أنظمة الذكاء الاصطناعي",
+          "en": "Architecture diagram of the Reuse Layer: four layers (Sources and ingestion, Intelligence, Discovery and recommendation, Access and consumption) flow left to right, with a dashed usage and outcomes feedback path from Acc"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22059-1-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/inline-02.webp",
+        "width": 1304,
+        "height": 1050,
+        "alt": {
+          "ar": "أمازون تطلق طبقة إعادة الاستخدام لتسريع بناء أنظمة الذكاء الاصطناعي",
+          "en": "Discovery engine architecture: clients authenticate through Amazon Cognito to Amazon API Gateway and AWS Lambda, which reach an Amazon Bedrock AgentCore tier running an Advisor Agent that calls search tools backed by Ama"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22059-2-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/inline-03.webp",
+        "width": 1400,
+        "height": 634,
+        "alt": {
+          "ar": "أمازون تطلق طبقة إعادة الاستخدام لتسريع بناء أنظمة الذكاء الاصطناعي",
+          "en": "Screenshot of the intelligent advisor interface interpreting a user’s request and recommending matching reusable assets from the catalog."
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22059-3-1.png"
+      }
+    ]
+  }
 }
