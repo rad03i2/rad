@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "e305072f15d9569e8058",
+  "slug": "no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock/",
+    "en": "/forum/en/ai/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock/"
+  },
+  "locales": {
+    "ar": {
+      "title": "أمازون تتيح هويات آمنة للوكلاء البرمجيين عبر Bedrock AgentCore",
+      "description": "تقدم أمازون حلاً لإدارة وصول الوكلاء البرمجيين غير المراقبين إلى نماذج الذكاء الاصطناعي، باستخدام هويات آنية قابلة للإلغاء عبر بوابات Bedrock AgentCore.",
+      "deck": "مع تزايد تشغيل الوكلاء البرمجيين في بيئات مستقلة دون تدخل بشري، توفر أمازون آلية جديدة تمنح كل وكيل هوية آمنة ومحدودة الصلاحية للوصول إلى نماذج الذكاء الاصطناعي.",
+      "summaryBullets": [
+        "تمكين الوكلاء من العمل دون حاجة لتسجيل دخول عبر المتصفح باستخدام منح OAuth 2.0.",
+        "فصل هوية الوكيل عن صلاحيات AWS المباشرة، حيث تعتمد البوابة على دور IAM خاص بها.",
+        "توفير إمكانية الإلغاء الفوري للوصول عند حدوث ثغرات أمنية دون التأثير على البنية التحتية.",
+        "دعم ميزات متقدمة مثل التخزين المؤقت للموجّهات والاستدلال الموسع عبر البوابة."
+      ],
+      "sections": [
+        {
+          "heading": "تحدي التشغيل المستقل للوكلاء البرمجيين",
+          "paragraphs": [
+            {
+              "text": "تجاوزت الوكلاء البرمجيّة مرحلة الاعتماد على حواسيب المطورين لتعمل الآن في بيئات بعيدة ومستقلة، مثل خطوط التكامل المستمر أو المصانع البرمجية الذاتية. يواجه المطورون تحدياً رئيسياً يتمثل في كيفية منح هذه الوكلاء وصولاً آمناً إلى نماذج اللغة الكبيرة التي تعتمد عليها، دون الحاجة إلى تدخل بشري لإتمام عمليات تسجيل الدخول عبر المتصفح. في السيناريوهات التشغيلية، قد يتطلب الأمر معالجة بيانات أو تطبيق تصحيحات أمنية تلقائياً، مما يستلزم هوية آلية مستقلة تماماً عن أي مستخدم بشري.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "آلية منح OAuth 2.0 للهوية الآلية",
+          "paragraphs": [
+            {
+              "text": "تقدم أمازون حلاً يعتمد على منح OAuth 2.0 client credentials، وهو بروتوكول شائع للتواصل الآلي بين الأنظمة. في هذا النموذج، يتم تسجيل كل وكيل أو فئة من الوكلاء كعميل OAuth في مزود الهوية المؤسسي. يقوم الوكيل بتبديل معرّف العميل وسرّه مقابل رمز JSON Web Token قصير العمر. هذه الآلية تضمن عدم وجود إنسان في الحلقة، حيث تتم المصادقة عبر استدعاء HTTPS واحد، مما يسمح للوكيل بالبدء فوراً. كما تحافظ على هوية الوكيل ضمن نفس نظام الهوية الذي تستخدمه بقية الأحمال التشغيلية، مما يسهل عمليات التدقيق وسحب الصلاحيات عند الحاجة.",
+              "links": [
+                {
+                  "text": "منح OAuth 2.0 client credentials",
+                  "url": "https://datatracker.ietf.org/doc/html/rfc6749#section-4.4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "فصل الصلاحيات عبر بوابة AgentCore",
+          "paragraphs": [
+            {
+              "text": "من أبرز مزايا هذا التصميم هو عدم منح الوكلاء صلاحيات AWS مباشرة للوصول إلى نماذج Amazon Bedrock. بدلاً من ذلك، يتم منح الوصول حصرياً لدور IAM الخاص بالبوابة. يتحقق الوكيل من هويته لدى البوابة باستخدام الرمز قصير العمر، بينما تتولى البوابة الاتصال بنماذج أمازون باستخدام صلاحياتها الخاصة. هذا الفصل يقلل من نطاق التعرض الأمني؛ فإذا حدث وصول غير مقصود، يمكن تعطيل عميل OAuth الخاص بالوكيل في مزود الهوية دون الحاجة لتعديل صلاحيات IAM، وستنتهي صلاحية الرموز المصدرة تلقائياً خلال فترة قصيرة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تدفق الطلبات والتحقق من الرموز",
+          "paragraphs": [
+            {
+              "text": "في التنفيذ العملي، يطلب الوكيل رمز JWT قصير العمر من هوية AgentCore، التي تحتفظ بمفاتيح العميل وتنجز عملية المنح دون تمرير السر إلى كود الوكيل. يرسل الوكيل، مثل Claude Code، كل طلب إلى البوابة مع تضمين الرمز في ترويسة المصادقة. تقوم البوابة بالتحقق من توقيع الرمز ونطاق الصلاحيات، ثم تتقدم بالطلب إلى Amazon Bedrock. تدعم البوابة واجهة رسائل Anthropic، مما يتيح تهيئة أدوات البرمجة لاستخدامها كنقطة نهاية متوافقة، مع إمكانية الوصول لميزات مثل التخزين المؤقت للموجّهات والاستدلال الموسع.",
+              "links": [
+                {
+                  "text": "Claude Code",
+                  "url": "https://code.claude.com/docs/en/overview"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "متطلبات التنفيذ والتحقق من القدرات",
+          "paragraphs": [
+            {
+              "text": "يتطلب تنفيذ هذا النموذج حساب AWS مع وصول إلى Amazon Bedrock AgentCore، بالإضافة إلى أدوات مثل AWS CLI وPython 3.10. تستخدم العينة التعليمية Amazon Cognito كمزود هوية لتسهيل التشغيل في حساب واحد، مع إمكانية التوجيه لمزودي هوية مؤسسيين آخرين. يتضمن النموذج سكربتات للتحقق من قدرات النماذج عبر البوابة، مثل قياس استهلاك الرموز في التخزين المؤقت، والتحقق من قدرات معالجة الصور، واستخدام الأدوات. يهدف هذا النهج إلى توفير بيئة آمنة وقابلة للمراقبة للوكلاء البرمجيين الذين يعملون دون إشراف بشري مباشر.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "أمازون ويب سيرفيسز",
+        "الوكلاء البرمجيون",
+        "الأمن السيبراني",
+        "OAuth 2.0",
+        "Amazon Bedrock"
+      ],
+      "entities": [
+        "Amazon Web Services",
+        "Amazon Bedrock AgentCore",
+        "Claude Code",
+        "OAuth 2.0",
+        "Amazon Cognito"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "29 ديسمبر 2026",
+      "modifiedLabel": "29 ديسمبر 2026",
+      "readMinutes": 3,
+      "wordCount": 509
+    },
+    "en": {
+      "title": "Amazon Bedrock AgentCore Brings Governed Model Access to Unattended AI",
+      "description": "Amazon Bedrock AgentCore introduces governed model access for unattended coding agents using OAuth 2.0 client credentials grant and machine identities.",
+      "deck": "A new architectural pattern enables unattended coding agents to securely access large language models through Amazon Bedrock AgentCore gateway inference targets without requiring human intervention or interactive browser logins.",
+      "summaryBullets": [
+        "Unattended coding agents running in CI pipelines or autonomous software factories require machine-specific identities instead of interactive browser-based logins.",
+        "Amazon Bedrock AgentCore gateway inference targets allow enterprises to route and govern model traffic via centralized management systems.",
+        "The architecture uses the OAuth 2.0 client credentials grant to exchange client credentials for short-lived JSON Web Tokens.",
+        "Centralized IAM roles handle AWS resource permissions, keeping explicit credentials out of the individual agent runtime environment."
+      ],
+      "sections": [
+        {
+          "heading": "The Challenge of Unattended Coding Agents",
+          "paragraphs": [
+            {
+              "text": "As artificial intelligence systems evolve, coding agents have moved far beyond the traditional developer’s laptop. Today, these automated tools frequently run entirely unattended in remote production environments, inside autonomous agentic software factories, within continuous integration (CI) pipelines, or dynamically in response to incoming support tickets and failing test cases. To better understand the foundational deployment infrastructure for these systems, developers can review official documentation covering Hosting coding agents on Amazon Bedrock AgentCore.",
+              "links": [
+                {
+                  "text": "Hosting coding agents on Amazon Bedrock AgentCore",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/its-safe-to-close-your-laptop-now-hosting-coding-agents-on-amazon-bedrock-agentcore/"
+                }
+              ]
+            },
+            {
+              "text": "When an agent executes operations autonomously—such as automatically applying a code fix from a newly published security advisory or processing inbound data records—it requires a distinct machine identity. This identity must remain completely separate from any human user who might invoke the workflow. Traditional interactive workflows often rely on browser-based sign-ins, but unattended environments present a distinct hurdle: because no human operator is present to complete an interactive login, connection flows with a central large language model gateway cannot depend on browser authentication.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Implementing OAuth 2.0 Client Credentials Grant",
+          "paragraphs": [
+            {
+              "text": "To solve the authentication puzzle for headless systems, developers can adopt an approach utilizing the OAuth 2.0 client credentials grant. This widely established machine-to-machine specification allows an enterprise to register each individual agent or specific class of agents as an explicit OAuth client within their preferred identity provider system.",
+              "links": [
+                {
+                  "text": "OAuth 2.0 client credentials grant",
+                  "url": "https://datatracker.ietf.org/doc/html/rfc6749#section-4.4"
+                }
+              ]
+            },
+            {
+              "text": "During execution, an unattended agent securely exchanges its assigned client identifier and secret for a short-lived JSON Web Token. This exchange occurs entirely via a single HTTPS request immediately upon session startup, ensuring zero human intervention is required. Furthermore, this design eliminates the need to store persistent AWS credentials directly inside the agent code, as permissions are managed centrally through the infrastructure layer.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Architectural Flow with AgentCore Gateway",
+          "paragraphs": [
+            {
+              "text": "Platform operations teams can implement this authentication pattern using Amazon Bedrock AgentCore, which is designed to build, connect, and optimize advanced agents at scale across various frameworks and models. Within this architecture, Amazon Bedrock AgentCore gateway inference targets function as a managed large language model gateway, removing the operational burden of maintaining custom routing software.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore gateway inference targets",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-targets-inference.html"
+                }
+              ]
+            },
+            {
+              "text": "On every model invocation, the running agent requests a short-lived JSON Web Token. The gateway subsequently validates the signature, client identifier, and associated permissions scope before forwarding the underlying request to Amazon Bedrock using its own securely assigned Identity and Access Management role.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Verification and Capabilities",
+          "paragraphs": [
+            {
+              "text": "Developers wishing to deploy and evaluate this setup can explore reference architectures, such as the open-source sample integrating Claude Code with Gateway inference targets. This sample demonstrates how to run development assistants in a headless containerized runtime while safely routing model payloads through centralized managed gateways.",
+              "links": [
+                {
+                  "text": "Claude Code with Gateway inference targets",
+                  "url": "https://github.com/awslabs/agentcore-samples/tree/main/01-features/02-host-your-agent/01-runtime/04-coding-agents/07-claude-code-with-gateway-inference-targets"
+                }
+              ]
+            },
+            {
+              "text": "Evaluation scripts provided in the sample repository allow teams to verify critical model capabilities commonly required by agentic coding workflows. These checks include validating prompt caching efficiency, extended thinking tokens, image input parsing, and structured tool use block execution.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Amazon Bedrock",
+        "AgentCore",
+        "OAuth 2.0",
+        "AI Agents",
+        "Machine Learning",
+        "Cloud Security",
+        "LLM Gateway"
+      ],
+      "entities": [
+        "Amazon Web Services",
+        "Amazon Bedrock",
+        "Claude Code",
+        "OAuth"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 29, 2026",
+      "modifiedLabel": "December 29, 2026",
+      "readMinutes": 3,
+      "wordCount": 571
+    }
+  },
+  "datePublished": "2026-12-29T20:45:59.493807+03:00",
+  "dateModified": "2026-12-29T20:45:59.493807+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock/hero.webp",
+    "card": "/forum/assets/posts/2026/12/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock/card.webp",
+    "social": "/forum/assets/posts/2026/12/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock/social.jpg",
+    "alt": {
+      "ar": "أمازون تتيح هويات آمنة للوكلاء البرمجيين عبر Bedrock AgentCore",
+      "en": "Amazon Bedrock AgentCore Brings Governed Model Access to Unattended AI"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21862-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock/inline-01.webp",
+        "width": 1400,
+        "height": 650,
+        "alt": {
+          "ar": "أمازون تتيح هويات آمنة للوكلاء البرمجيين عبر Bedrock AgentCore",
+          "en": "Amazon Bedrock AgentCore Brings Governed Model Access to Unattended AI"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-21862-figure1.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+      "type": "official",
+      "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore",
+  "sourceTitle": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
+  "trendScore": 117.64,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-29T17:45:59+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock.json"
+}
