@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "0b937ebb4bc904f1407b",
+  "slug": "securing-android-network-connections-for-the-quantum-era",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/securing-android-network-connections-for-the-quantum-era/",
+    "en": "/forum/en/ai/securing-android-network-connections-for-the-quantum-era/"
+  },
+  "locales": {
+    "ar": {
+      "title": "جوجل ترفع مستوى حماية أندرويد لمواجهة التهديدات الكمومية",
+      "description": "جوجل تعلن تحديث حزمة شبكات نظام أندرويد بتقنيات تشفير هجينة مقاومة للحوسبة الكمومية وتلزم المطورين بتعديل شهادات الأمان قبل 2027.",
+      "deck": "أعلنت شركة جوجل عن خطة شاملة لتحديث حزمة الشبكات في نظام أندرويد بهدف تعزيز أمان اتصالات المستخدمين وتوفير حماية استباقية ضد مخاطر الحوسبة الكمومية المستقبلية.",
+      "summaryBullets": [
+        "جوجل تبدأ نشر آلية تبادل المفاتيح التشفيرية الهجينة X25519MLKEM768 على الأجهزة العاملة بنظام أندرويد 12 فما فوق.",
+        "تحديث ترتيب الخوارزميات التقليدية لتقديم P-384 على X25519 وP-256 لضمان حماية أعلى للاتصالات.",
+        "إنهاء الثقة بشهادات الجذر والشهادات المتوسطة العامة التي تستخدم P-256 عقب تحول متصفح كروم في مارس 2027.",
+        "إضافة دعم مرساة الثقة الخاصة لـ ML-DSA ونظام شهادات أشجار ميركل (MTCs) خلال عام 2027.",
+        "مطالبة مطوري التطبيقات بالتحقق من جاهزية الخوادم وتحديث مكتبات التشفير وإزالة التثبيت الثابت للشهادات."
+      ],
+      "sections": [
+        {
+          "heading": "إستراتيجية استباقية لمواجهة مخاطر التشفير الكمومي",
+          "paragraphs": [
+            {
+              "text": "كشفت شركة جوجل عن بدء مرحلة جديدة من تحديث البنية التحتية لحزمة الشبكات داخل نظام أندرويد، مستهدفة جعل اتصالات النظام مقاومة للهجمات التشفيرية المستندة إلى الحوسبة الكمومية. وتأتي هذه الخطوة في إطار المساعي الرامية لحماية بيانات المستخدمين الحساسة، مثل بيانات الاعتماد والرسائل والمعلومات المالية، وضمان سريتها وصحة هوية الخوادم المتصلة بها.",
+              "links": []
+            },
+            {
+              "text": "وأوضحت الشركة أن النقاشات الأخيرة سلطت الضوء على ثغرات محتملة في الخوارزميات التشفيرية التقليدية المصممة لحماية السرية والمصداقية. تكمن الخطورة الكبرى في سيناريو الهجمات القائم على تسجيل حركة المرور المشفرة اليوم لفك تشفيرها لاحقاً باستخدام أجهزة كمبيوتر كمومية فور توفرها، إلى جانب إمكانية تزوير التوقيعات الرقمية التقليدية للخوادم مستقبلاً. ولذلك، تهدف التحديثات الاستباقية للحد من هذه المخاطر وحماية حركات المرور الشبكية من أخطار future quantum computing threats.",
+              "links": [
+                {
+                  "text": "future quantum computing threats",
+                  "url": "https://blog.google/security/post-quantum-security-on-android/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "تحديث آليات تبادل المفاتيح وجدول التنسيق التشفيري",
+          "paragraphs": [
+            {
+              "text": "تعتمد الخطة الهندسية لجوجل على التوسع في نشر آلية تبادل المفاتيح الهجينة المقاومة للكمومية (X25519MLKEM768)، لتصبح الخيار المفضل في بروتوكول TLS 1.3 على الأجهزة المدعومة التي تعمل بنظام أندرويد 12 وما بعده، ويستمر هذا النشر التدريجي حتى يناير 2027. بالتوازي مع ذلك، يجري تحديث ترتيب التراجع التشفيري التقليدي ليفضل الخوارزمية P-384 ويمنحها الأسبقية على X25519 وP-256 كخط دفاع إضافي للخوادم التي لا تدعم التشفير ما بعد الكمومي حتى الآن.",
+              "links": []
+            },
+            {
+              "text": "وكانت أجزاء رئيسية من النظام مثل WebView ومكتبة Cronet ومتصفح كروم ومحرك HttpEngine قد بدأت بالفعل في إضافة دعم آلية ML-KEM خلال عامي 2024 و2025 كآلية مفضلة لتبادل المفاتيح. بينما تشهد الواجهات التشفيرية القائمة على مكتبة Conscrypt، مثل HttpsURLConnection ومكتبات HTTP المدمجة مثل OkHttp بتهيئتها الافتراضية، جدولة لتفعيل دعم ML-KEM وإعطاء الأولوية لخوارزمية P-384 في يناير 2027 عبر تحديثات نظام Google Play.",
+              "links": [
+                {
+                  "text": "HttpEngine",
+                  "url": "https://developer.android.com/reference/android/net/http/HttpEngine"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "إلغاء الثقة بشهادات P-256 والتحول نحو معايير جديدة",
+          "paragraphs": [
+            {
+              "text": "ضمن التغييرات الأمنية الجوهرية، تتجه جوجل نحو إلغاء الثقة بالشهادات العامة الصادرة عن سلطات الشهادات (CAs) سواء شهادات الجذر (Root) أو الشهادات المتوسطة (Intermediate) التي تعتمد على خوارزمية ECDSA P-256. وسيتم تنفيذ هذا الإجراء فور اكتمال خطة Chrome’s transition المقررة في مارس 2027، مع الاستمرار في قبول شهادات الطرف الأخير (Leaf certificates) مؤقتاً، مع توصية مشددة بالانتقال إلى خوارزمية P-384.",
+              "links": [
+                {
+                  "text": "Chrome’s transition",
+                  "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+                }
+              ]
+            },
+            {
+              "text": "ولدعم التحول نحو تشفير أكثر متانة، تخطط جوجل لإضافة دعم مرساة الثقة الخاصة لخوارزمية ML-DSA في أوائل عام 2027 لتهيئة أندرويد لعمليات المصادقة المقاومة للتشفير الكمومي. كما ستتبع ذلك بإطلاق مخزن ثقة قائم على شهادات أشجار ميركل (MTCs) في وقت لاحق من العام نفسه، مما يوفر مصادقة خوادم كفؤة ومقاومة للتقنيات الكمومية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "إرشادات تقنية لمطوري التطبيقات وبنية الخوادم",
+          "paragraphs": [
+            {
+              "text": "حثت جوجل مطوري تطبيقات أندرويد ومسؤولي البنية التحتية الخلفية على اتخاذ خطوات سريعة لضمان توافق خوادمهم وشبكات توزيع المحتوى (CDNs) وموازنات الأحمال مع معيار RFC 9846 لبروتوكول TLS 1.3. ويشمل ذلك التأكد من قدرة الجدران النارية وأنظمة الحماية من الهجمات على التعامل الصحيح مع رسائل TLS ClientHello المقسمة عبر عدة أجزاء TCP، وحزم QUIC Initial ذات الأحجام الكبيرة، إضافة إلى دعم تغيير مجموعات تبادل المفاتيح وخوارزميات التوقيع.",
+              "links": []
+            },
+            {
+              "text": "ولسلاسة الانتقال، توصي جوجل المطورين ببدء اختبار التغييرات عبر الانضمام إلى برنامج Google system services public beta واختبار بروتوكولات TLS المبكرة قبل النشر الشامل. كما يوصى بالاعتماد على التهيئات الافتراضية للشبكة في أندرويد وتجنب استخدام فئات مخصصة للتثبيت الثابت للشهادات (Certificate Pinning) التي قد تعطل تدوير الشهادات مستقبلاً.",
+              "links": [
+                {
+                  "text": "Google system services public beta",
+                  "url": "https://developers.google.com/android/guides/beta-program"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "التوافق مع الإصدارات القديمة والمكتبات المخصصة",
+          "paragraphs": [
+            {
+              "text": "بالنسبة للتطبيقات التي تتطلب دعم إصدارات أندرويد القديمة (مثل أندرويد 7.0)، يوصى بتقديم سلسلة شهادات RSA إلى جانب سلسلة P-384 ECDSA لضمان الاستمرارية. كما يجب على المطورين مراجعة التبعيات المدمجة وإزالة مكتبات OkHttp القديمة التي تقل عن الإصدار 3.12 أو التي تقتصر على بروتوكول TLS 1.2، واستخدام أداة ProviderInstaller الخاصة بخدمات Google Play على الأجهزة القديمة.",
+              "links": []
+            },
+            {
+              "text": "أما التطبيقات التي تدمج مكتبات تشفير مخصصة بشكل مستقل، مثل BoringSSL أو OpenSSL، أو تستخدم مقابس TLS خام، فلن تتلقى تحديثات منصة أندرويد التلقائية. ويقع على عاتق مطوري هذه التطبيقات تحديث تلك المكتبات واختبارها بشكل مستقل قبل المواعيد النهائية المحددة في عام 2027 لضمان استقرار اتصالاتهم وأمانها.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "أندرويد",
+        "جوجل",
+        "التشفير الكمومي",
+        "الأمن السيبراني",
+        "تحديثات أندرويد",
+        "تطوير التطبيقات"
+      ],
+      "entities": [
+        "جوجل",
+        "أندرويد",
+        "كروم",
+        "OkHttp",
+        "BoringSSL",
+        "OpenSSL"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "30 ديسمبر 2026",
+      "modifiedLabel": "30 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 713
+    },
+    "en": {
+      "title": "Android Upgrades Network Stack to Combat Quantum Threats",
+      "description": "Google is upgrading Android's network stack with post-quantum cryptography to protect user connections against emerging quantum computing threats.",
+      "deck": "Google has detailed a multi-year roadmap to make Android's network stack quantum-resistant, introducing hybrid post-quantum key exchange mechanisms and updated certificate policies.",
+      "summaryBullets": [
+        "Google is rolling out X25519MLKEM768 hybrid key exchange on supported Android 12 and higher devices.",
+        "Conscrypt-based network surfaces and default HTTP clients will adopt post-quantum key exchange by January 2027.",
+        "Public Certificate Authority root and intermediate certificates using ECDSA P-256 will be distrusted starting shortly after March 2027.",
+        "Android will add support for private ML-DSA trust anchors in early 2027, followed by Merkle Tree Certificates later that year.",
+        "App developers are advised to test network changes using Google's beta tools and audit legacy certificate pinning."
+      ],
+      "sections": [
+        {
+          "heading": "Upgrading Android for the Post-Quantum Era",
+          "paragraphs": [
+            {
+              "text": "Google is upgrading the Android network stack to be quantum-resistant, implementing key architectural changes designed to safeguard user privacy against future quantum computing capabilities. Software engineers Bram Bonné and Sebastian Poreba, along with product manager Shuaibo Huang, detailed the multi-year roadmap on the Android Developers blog. The strategy focuses on hardening both data confidentiality and server authenticity across Android applications and system components, ensuring that encrypted network traffic remains protected as advanced hardware emerges to challenge existing cryptographic standards.",
+              "links": [
+                {
+                  "text": "Android Developers",
+                  "url": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era"
+                }
+              ]
+            },
+            {
+              "text": "The transition comes as security researchers and platform maintainers actively prepare for future quantum computing threats that could compromise traditional public-key encryption schemes. Under the outlined initiative, supported devices running Android 12 and higher will automatically receive platform-level updates without requiring user configuration changes. The automated approach helps ensure that mobile applications relying on default Android networking components seamlessly benefit from stronger cryptographic defenses as server support scales across the broader web ecosystem.",
+              "links": [
+                {
+                  "text": "future quantum computing threats",
+                  "url": "https://blog.google/security/post-quantum-security-on-android/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Deploying Hybrid Key Exchange and Fallback Controls",
+          "paragraphs": [
+            {
+              "text": "Central to the immediate timeline is the rollout of hybrid post-quantum key exchange, specifically utilizing the X25519MLKEM768 algorithm as the preferred TLS 1.3 key exchange mechanism. This mechanism is planned to roll out on supported Android 12 and higher devices through January 2027. Alongside hybrid post-quantum algorithms, Google is updating the classical fallback hierarchy so that connections prioritize P-384 curves ahead of X25519 and P-256. This elliptic-curve prioritization shift is currently in its early rollout phase across the operating system stack.",
+              "links": []
+            },
+            {
+              "text": "The timeline builds on earlier implementations across Google's software ecosystem. Components such as WebView, HttpEngine, Cronet, and Chrome already introduced ML-KEM support in 2024-2025 as their preferred key exchange mechanism. For Conscrypt-based networking surfaces, including HttpsURLConnection and popular third-party libraries like OkHttp operating under default configurations, ML-KEM support and P-384 prioritization are targeted to deploy in January 2027 via Google Play system updates. At that time, Conscrypt's default key exchange order will transition from X25519, P-256, P-384 to X25519MLKEM768, P-384, X25519, P-256.",
+              "links": [
+                {
+                  "text": "ML-KEM support in 2024-2025",
+                  "url": "https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Distrusting Legacy Certificates and Authenticating Servers",
+          "paragraphs": [
+            {
+              "text": "Beyond key exchange, Google is revising its trust model for server authentication certificates. Android plans to phase out trust in public Certificate Authority (CA) root and intermediate certificates that rely on ECDSA P-256 shortly after Chrome’s transition scheduled for March 2027. While public root and intermediate P-256 certificates will be distrusted, leaf certificates issued with ECDSA P-256 will remain accepted by the platform, though Google strongly encourages developers and site operators to migrate leaf certificates to P-384 as well.",
+              "links": [
+                {
+                  "text": "Chrome’s transition",
+                  "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+                }
+              ]
+            },
+            {
+              "text": "To provide robust server identity verification for post-quantum environments, Android will add support for private ML-DSA trust anchors in early 2027. Later in 2027, the team plans to introduce a post-quantum trust store based on Merkle Tree Certificates (MTCs). This phased rollout allows enterprise networks and application developers to transition their internal trust infrastructures to quantum-resistant standards while preparing for efficient, large-scale server authentication protocols.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Neutralizing Long-Term Cryptographic Risks",
+          "paragraphs": [
+            {
+              "text": "When mobile applications transmit confidential data—such as financial details, personal messages, or user account credentials—encrypted TLS connections ensure both confidentiality and authenticity. However, growing cybersecurity discussions highlight risks associated with legacy algorithms. A primary concern driving the post-quantum upgrade is the threat of \"store now, decrypt later\" attacks, wherein malicious actors intercept and record encrypted network traffic today with the intention of decrypting it years later once quantum computers become sufficiently powerful.",
+              "links": [
+                {
+                  "text": "discussions",
+                  "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+                }
+              ]
+            },
+            {
+              "text": "Furthermore, quantum advances could eventually allow adversaries to forge classical digital server signatures, compromising server identity verification. By combining post-quantum algorithms with existing classical protocols in a hybrid model (X25519MLKEM768), Android aims to protect session confidentiality immediately. Additionally, prioritizing P-384 and phasing out P-256 root CAs creates a vital safety net for connections made to backend servers that have not yet implemented post-quantum key exchange mechanisms.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Practical Recommendations for Android Developers",
+          "paragraphs": [
+            {
+              "text": "To ensure application compatibility ahead of broad deployment, Google advises Android application developers to enroll a test device in the Google system services public beta to validate TLS behavior starting in January. Developers must coordinate with backend engineering teams, Content Delivery Networks (CDNs), and load balancer providers to verify that endpoints support RFC 9846 (TLS 1.3) and can handle changing key exchange groups and signature algorithms. Endpoints must also correctly process multi-packet TLS ClientHello messages split across multiple TCP segments or larger QUIC Initial packets.",
+              "links": [
+                {
+                  "text": "Google system services public beta",
+                  "url": "https://developers.google.com/android/guides/beta-program"
+                }
+              ]
+            },
+            {
+              "text": "Developers are encouraged to adopt platform-managed networking solutions such as HttpEngine or HTTP clients using Android's default TLS setup, such as OkHttp, while avoiding custom SSLSocketFactory or X509TrustManager overrides. Apps using static certificate pinning must audit their configurations before March 2027 to remove hardcoded P-256 pins in elements like <pin-set>, OkHttp CertificatePinner, or Cronet and HttpEngine public key pins. For older Android versions (such as Android 7 through 11), developers should utilize Google Play services ProviderInstaller and remove legacy dependencies constrained to TLS 1.2.",
+              "links": [
+                {
+                  "text": "HttpEngine",
+                  "url": "https://developer.android.com/reference/android/net/http/HttpEngine"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Android",
+        "Google",
+        "Cybersecurity",
+        "Post-Quantum Cryptography",
+        "TLS",
+        "Mobile Security",
+        "App Development"
+      ],
+      "entities": [
+        "Android",
+        "Google",
+        "Conscrypt",
+        "Chrome",
+        "HttpEngine",
+        "OkHttp"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 30, 2026",
+      "modifiedLabel": "December 30, 2026",
+      "readMinutes": 5,
+      "wordCount": 901
+    }
+  },
+  "datePublished": "2026-12-30T06:41:30.641516+03:00",
+  "dateModified": "2026-12-30T06:41:30.641516+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/securing-android-network-connections-for-the-quantum-era/hero.webp",
+    "card": "/forum/assets/posts/2026/12/securing-android-network-connections-for-the-quantum-era/card.webp",
+    "social": "/forum/assets/posts/2026/12/securing-android-network-connections-for-the-quantum-era/social.jpg",
+    "alt": {
+      "ar": "جوجل ترفع مستوى حماية أندرويد لمواجهة التهديدات الكمومية",
+      "en": "Android Upgrades Network Stack to Combat Quantum Threats"
+    },
+    "credit": "Android Developers",
+    "sourceUrl": "https://developer.android.com/static/blog/assets/IMG_20260405_130722_dccd84bda6_Z2drvae.webp",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/securing-android-network-connections-for-the-quantum-era/inline-01.webp",
+        "width": 1400,
+        "height": 700,
+        "alt": {
+          "ar": "جوجل ترفع مستوى حماية أندرويد لمواجهة التهديدات الكمومية",
+          "en": "Android Upgrades Network Stack to Combat Quantum Threats"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Android Developers",
+          "en": "Image related to the report from Android Developers"
+        },
+        "credit": "Android Developers",
+        "sourceUrl": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+        "originalUrl": "https://developer.android.com/static/blog/assets/ABL_170_Refreshed_Android_X_Biometric_Libraries_Blog_DESIGN_Header_and_metadataai_17a76cfc68_Z9IsWh.webp"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/securing-android-network-connections-for-the-quantum-era/inline-02.webp",
+        "width": 1400,
+        "height": 700,
+        "alt": {
+          "ar": "جوجل ترفع مستوى حماية أندرويد لمواجهة التهديدات الكمومية",
+          "en": "Android Upgrades Network Stack to Combat Quantum Threats"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Android Developers",
+          "en": "Image related to the report from Android Developers"
+        },
+        "credit": "Android Developers",
+        "sourceUrl": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+        "originalUrl": "https://developer.android.com/static/blog/assets/Timed_Garbage_strapi_83efb00db9_19jIPH.webp"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/securing-android-network-connections-for-the-quantum-era/inline-03.webp",
+        "width": 1200,
+        "height": 630,
+        "alt": {
+          "ar": "جوجل ترفع مستوى حماية أندرويد لمواجهة التهديدات الكمومية",
+          "en": "Securing Android's network connections for the quantum era"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Android Developers",
+          "en": "Image related to the report from Android Developers"
+        },
+        "credit": "Android Developers",
+        "sourceUrl": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+        "originalUrl": "https://developer.android.com/static/blog/assets/Strapi_12_28_26_1_c4a6059682_GxRNt.webp"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/securing-android-network-connections-for-the-quantum-era/inline-04.webp",
+        "width": 1400,
+        "height": 700,
+        "alt": {
+          "ar": "جوجل ترفع مستوى حماية أندرويد لمواجهة التهديدات الكمومية",
+          "en": "Android Upgrades Network Stack to Combat Quantum Threats"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من Android Developers",
+          "en": "Image related to the report from Android Developers"
+        },
+        "credit": "Android Developers",
+        "sourceUrl": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+        "originalUrl": "https://developer.android.com/static/blog/assets/04_Blog_Strapi_Banner_V6_cb105d2df4_1qAgX9.webp"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Android Developers",
+      "url": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+      "type": "official",
+      "title": "Securing Android's network connections for the quantum era"
+    }
+  ],
+  "sourceUrl": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+  "sourceTitle": "Securing Android's network connections for the quantum era",
+  "trendScore": 111.56,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-30T03:41:30+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 2
+  },
+  "contentFile": "forum/content/2026/12/securing-android-network-connections-for-the-quantum-era.json"
+}
