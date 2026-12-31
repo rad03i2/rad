@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "6e70aac713bf980f6c4b",
+  "slug": "how-senpex-built-logistics-mcp-server-on-amazon-bedrock-agentcore",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/how-senpex-built-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+    "en": "/forum/en/ai/how-senpex-built-logistics-mcp-server-on-amazon-bedrock-agentcore/"
+  },
+  "locales": {
+    "ar": {
+      "title": "سنبيكس تبني وكيل لوجستي ذكي على أمازون بيدروك",
+      "description": "أطلقت منصة سنبيكس وكيل لوجستياً ذاتي الخدمة على أمازون بيدروك، مما يتيح للمندوبين استعلام بيانات التشغيل الفورية بلغة طبيعية في أقل من 60 ثانية.",
+      "deck": "تجاوزت شركة سنبيكس للخدمات اللوجستية حواجز الوصول اليدوي للبيانات من خلال بناء وكيل ذكاء اصطناعي يعتمد على بروتوكول سياق النموذج (MCP) على منصة أمازون بيدروك.",
+      "summaryBullets": [
+        "تتيح المنصة للمندوبين الاستعلام عن بيانات التشغيل الحية بلغة طبيعية، مما يختصر زمن الاستجابة إلى أقل من 60 ثانية.",
+        "يعتمد الحل على خادم MCP مبني بواسطة New Math Data باستخدام إطار FastMCP ونماذج Anthropic Claude.",
+        "يتضمن النظام توليد تقارير أداء السائقين تلقائياً وتحليل المخاطر المرتبطة باتفاقيات مستوى الخدمة (SLA).",
+        "يستخدم النظام Amazon Bedrock Knowledge Bases لتحويل الأسئلة النصية إلى استعلامات SQL مباشرة على مستودع بيانات Redshift."
+      ],
+      "sections": [
+        {
+          "heading": "تحدي الوصول اليدوي للبيانات التشغيلية",
+          "paragraphs": [
+            {
+              "text": "تواجه منصات التوصيل الأخيرة تحديات كبيرة في إدارة آلاف الطلبات اليومية ومئات السائقين النشطين. كانت فرق العمليات في سنبيكس تعتمد سابقاً على طلبات يدوية من فريق البيانات لكتابة استعلامات SQL، مما كان يستغرق من دقائق إلى ساعات. هذا التأخير كان يمنع المندوبين من اتخاذ قرارات فورية لتجنب تأخر التوصيل أو خرق اتفاقيات مستوى الخدمة.",
+              "links": []
+            },
+            {
+              "text": "أدى هذا الاعتماد على الموارد التقنية المحدودة إلى ضعف في الرؤية التشغيلية، خاصة خلال فترات الذروة. كما كان تتبع أداء السائقين يتم يدوياً دون مقاييس موحدة، مما جعل من الصعب بناء أسس واضحة للمكافآت أو التحسينات التشغيلية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "بنية تحتية مبنية على AgentCore",
+          "paragraphs": [
+            {
+              "text": "لحل هذه المشكلة، تعاونت سنبيكس مع New Math Data، وهي شريك خدمات من الدرجة الأولى لدى أمازون، لبناء خادم لوجستي ذكي. اعتمد الفريق على منصة Amazon Bedrock AgentCore، وهي منصة مخصصة لبناء الوكلاء وتوصيلهم وتحسينهم على نطاق واسع. توفر هذه المنصة استضافة مُدارة، مما غنى الشركة عن بناء بنية تحتية مخصصة لإدارة الحاويات والتوسع والفحوصات الصحية.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+                }
+              ]
+            },
+            {
+              "text": "تضمن البنية أيضاً هوية مدمجة ومراقبة شاملة. تكاملت ميزة AgentCore Identity مع مزود OAuth Auth0 للتحقق من هوية المستخدمين دون الحاجة لبناء طبقة مصادقة مخصصة. كما أرسلت ميزة AgentCore Observability المسارات والسجلات إلى Amazon CloudWatch، مما وفر رؤية شاملة لأداء النظام دون الحاجة إلى أدوات مراقبة منفصلة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تحويل اللغة الطبيعية إلى استعلامات SQL",
+          "paragraphs": [
+            {
+              "text": "يعمل الوكيل الجديد على تمكين المندوبين ومديري العمليات من طرح أسئلة بلغة طبيعية حول الطلبات والعملاء وحالة اتفاقيات مستوى الخدمة. يقوم النظام بتحويل هذه الأسئلة إلى استعلامات SQL وتنفيذها على مستودع بيانات Amazon Redshift، ثم إرجاع إجابة منسقة. يظهر النظام أيضاً الاستعلام الذي تم تنفيذه، مما يسمح للمستخدمين بالتحقق من النتائج بدقة.",
+              "links": []
+            },
+            {
+              "text": "يعتمد هذا التحويل على Amazon Bedrock Knowledge Bases، وهي ميزة مُدارة بالكامل لتوليد الاستعلامات. تم تغذية هذه القاعدة المعرفية بأمثلة استعلامات منسقة وسياق مخطط قاعدة البيانات، مما يتيح للمستخدمين الحصول على معلومات دقيقة دون الحاجة لمعرفة تفاصيل بنية قاعدة البيانات الداخلية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "توليد تقارير أداء السائقين تلقائياً",
+          "paragraphs": [
+            {
+              "text": "بجانب الاستعلامات الفورية، يتضمن النظام خط أنابيب مجدول يعمل على دورات يومية وأسبوعية وشهرية. يقوم هذا الخط بحساب تقييم أداء لكل سائق نشط بناءً على معايير تشمل الوصول في الوقت المحدد، عمليات الالتقاط والإفلات، الإلغاءات، وحجم التوصيلات. يتم تخزين هذه النتائج في Amazon Redshift.",
+              "links": []
+            },
+            {
+              "text": "بعد ذلك، تولد نماذج Amazon Bedrock تقارير HTML سردية مفصلة لكل سائق وتخزنها في Amazon S3. يمكن للمستخدمين من خلال أدوات MCP استعلام أحدث الترتيبات واستكشاف الاتجاهات التاريخية، مما يوفر أساساً شفافاً واتساقاً في تقييم الأداء.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "مرونة اختيار النماذج والإطارات",
+          "paragraphs": [
+            {
+              "text": "من المزايا الجوهرية لاستخدام AgentCore هي حرية اختيار الإطارات والنماذج. قام فريق New Math Data ببناء الخادم باستخدام لغة Python وإطار FastMCP، مع الاعتماد على نماذج Anthropic Claude المتوفرة عبر Amazon Bedrock. هذه المرونة تسمح للفريق بإضافة إطارات أو نماذج أخرى في المستقبل دون الحاجة لتغيير طريقة استضافة الخادم.",
+              "links": [
+                {
+                  "text": "New Math Data",
+                  "url": "https://newmathdata.com/"
+                }
+              ]
+            },
+            {
+              "text": "كما استفاد المشروع من قدرات Amazon Bedrock الممتدة، بما في ذلك Amazon Bedrock Guardrails لتصفية المحتوى وضمان الأمان. تعمل جميع هذه المكونات تحت سيطرة Amazon IAM، مما يضمن تكاملاً أمانياً سلساً مع بقية خط الأنابيب الذي يتضمن أيضاً خدمات مثل Lambda وSQS وS3.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "نتائج تشغيلية ملموسة",
+          "paragraphs": [
+            {
+              "text": "أدت هذه التحولات التقنية إلى تحسين كبير في سرعة الاستجابة التشغيلية. أصبح بإمكان المندوبين الآن الحصول على إجابات من بيانات التشغيل الحية في أقل من 60 ثانية في الغالب. هذا التحول من النموذج التفاعلي إلى النموذج الاستباقي يسمح بإعادة تعيين السائقين أو منع التوصيلات الفائتة قبل فوات الأوان.",
+              "links": []
+            },
+            {
+              "text": "تؤكد هذه التجربة على قيمة دمج الذكاء الاصطناعي في العمليات اللوجستية اليومية، حيث يوفر وصولاً ذاتي الخدمة للتحليلات ويقلل من الاعتماد على الموارد التقنية الشحيحة، مما يعزز الاحتفاظ بالعملاء ويحافظ على الإيرادات من خلال الالتزام الصارم باتفاقيات مستوى الخدمة.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "أمازون ويب سيرفيسز",
+        "اللوجستيات",
+        "Amazon Bedrock",
+        "MCP",
+        "تحليلات البيانات",
+        "New Math Data"
+      ],
+      "entities": [
+        "Senpex",
+        "Amazon Bedrock AgentCore",
+        "New Math Data",
+        "Amazon Redshift",
+        "Anthropic Claude",
+        "FastMCP"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "31 ديسمبر 2026",
+      "modifiedLabel": "31 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 665
+    },
+    "en": {
+      "title": "Senpex Builds Logistics MCP Server on Amazon Bedrock",
+      "description": "Senpex partnered with New Math Data to build a self-serve logistics agent on Amazon Bedrock AgentCore, helping dispatchers query live data in seconds.",
+      "deck": "Last-mile delivery platform Senpex has deployed a self-serve logistics agent built on Amazon Bedrock AgentCore, enabling dispatchers to query live operational data in plain language.",
+      "summaryBullets": [
+        "Senpex manages hundreds of active drivers and thousands of daily orders across the United States and Canada.",
+        "New Math Data built a Model Context Protocol (MCP) server utilizing Amazon Bedrock AgentCore for the delivery platform.",
+        "Dispatchers can now query live operational data in plain language, frequently receiving answers in under 60 seconds.",
+        "Driver performance reports and metrics are now generated automatically rather than through manual tracking."
+      ],
+      "sections": [
+        {
+          "heading": "Transforming Last-Mile Delivery Operations",
+          "paragraphs": [
+            {
+              "text": "Senpex, a prominent last-mile delivery platform operating across the United States and Canada, has modernized its operational workflows by deploying a self-serve logistics agent. Managing hundreds of active drivers and thousands of daily orders, the company relies heavily on meeting strict delivery service-level agreements (SLAs) to avoid customer churn and penalties.",
+              "links": []
+            },
+            {
+              "text": "Before this recent implementation, operations staff and dispatchers lacked a conversational interface and had no direct way to query operational data without developer assistance or SQL knowledge. Getting answers regarding orders at risk of breaching an SLA previously required submitting ad hoc requests and waiting for a developer to write a database query against their Amazon Redshift data warehouse.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Addressing Operational Bottlenecks",
+          "paragraphs": [
+            {
+              "text": "The traditional manual-query model created critical structural bottlenecks across Senpex operations. Dispatchers were forced to remain reactive instead of proactive, as identifying orders at risk of missing a delivery window could take anywhere from minutes to hours. By the time an issue surfaced through traditional business intelligence tools, the operational moment had often already passed.",
+              "links": []
+            },
+            {
+              "text": "Furthermore, tracking driver performance required entirely manual reporting. Without transparent and consistent metrics, Senpex lacked a reliable foundation for driver incentives, coaching, and strategic operational decisions. To solve these limitations, New Math Data stepped in to build a comprehensive solution utilizing advanced cloud and AI capabilities.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Building the MCP Server with New Math Data",
+          "paragraphs": [
+            {
+              "text": "New Math Data, an AWS Premier Tier Services Partner, developed a specialized Model Context Protocol (MCP) server using Python and FastMCP. The architecture leverages Amazon Bedrock AgentCore, which serves as the underlying platform to build, connect, and optimize agents at scale using flexible frameworks and models.",
+              "links": []
+            },
+            {
+              "text": "The newly deployed solution is detailed extensively on the AWS Machine Learning Blog, outlining how developers can integrate managed runtime capabilities with existing data infrastructure. To understand more about the underlying orchestration platform, developers can review the official Amazon Bedrock AgentCore documentation.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore documentation",
+                  "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Advantages of Amazon Bedrock AgentCore",
+          "paragraphs": [
+            {
+              "text": "Choosing Amazon Bedrock AgentCore instead of building custom in-house infrastructure provided Senpex and New Math Data with several distinct operational advantages. AgentCore runtime manages container hosting, auto-scaling, health checks, and protocol handling, allowing the engineering team to focus entirely on logistics tools.",
+              "links": []
+            },
+            {
+              "text": "In addition, AgentCore Identity integrates seamlessly with Auth0 for OAuth-based authorization, while AgentCore Observability automatically feeds execution traces and logs into Amazon CloudWatch. To check where specific foundation models are accessible across different cloud zones, engineering teams frequently reference regional availability by models.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Ecosystem Partners and Marketplace Presence",
+          "paragraphs": [
+            {
+              "text": "The broader technology stack deployed for Senpex also integrates Amazon EventBridge, AWS Lambda, Amazon SQS, Amazon S3, and Amazon ECR, with the entire infrastructure provisioned as code via Terraform. Organizations looking to explore similar enterprise partnerships can view the New Math Data on AWS Marketplace profile to evaluate available professional services.",
+              "links": [
+                {
+                  "text": "New Math Data on AWS Marketplace",
+                  "url": "https://aws.amazon.com/marketplace/seller-profile?id=seller-62frfhlxwhzh2"
+                }
+              ]
+            },
+            {
+              "text": "Further technical background on the services utilized can be found directly through the New Math Data website, highlighting how structured engineering practices enable scalable generative AI implementations for enterprise logistics platforms.",
+              "links": [
+                {
+                  "text": "New Math Data website",
+                  "url": "https://newmathdata.com/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Delivering Natural Language Intelligence and Automation",
+          "paragraphs": [
+            {
+              "text": "The production deployment successfully exposes two main categories of AI-powered tools to Senpex employees. First, operations staff can ask plain-language questions about orders, customers, couriers, and revenue metrics. The system leverages an Amazon Bedrock SQL knowledge base to convert queries automatically, run them against the data warehouse, and return formatted answers alongside the underlying SQL for verification.",
+              "links": []
+            },
+            {
+              "text": "Second, a scheduled pipeline calculates comprehensive performance ratings for active drivers based on arrivals, pickups, dropoffs, cancellations, and total delivery volume. Amazon Bedrock then compiles these insights into narrative HTML reports stored in Amazon S3, giving dispatchers instant access to historical trends and top-performing courier metrics.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Senpex",
+        "Amazon Bedrock",
+        "New Math Data",
+        "Logistics",
+        "Artificial Intelligence",
+        "Cloud Computing",
+        "AWS"
+      ],
+      "entities": [
+        "Senpex",
+        "New Math Data",
+        "Amazon Web Services",
+        "Anthropic"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 31, 2026",
+      "modifiedLabel": "December 31, 2026",
+      "readMinutes": 4,
+      "wordCount": 691
+    }
+  },
+  "datePublished": "2026-12-31T09:03:28.688784+03:00",
+  "dateModified": "2026-12-31T09:03:28.688784+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/how-senpex-built-logistics-mcp-server-on-amazon-bedrock-agentcore/hero.webp",
+    "card": "/forum/assets/posts/2026/12/how-senpex-built-logistics-mcp-server-on-amazon-bedrock-agentcore/card.webp",
+    "social": "/forum/assets/posts/2026/12/how-senpex-built-logistics-mcp-server-on-amazon-bedrock-agentcore/social.jpg",
+    "alt": {
+      "ar": "سنبيكس تبني وكيل لوجستي ذكي على أمازون بيدروك",
+      "en": "Senpex Builds Logistics MCP Server on Amazon Bedrock"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22316-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/how-senpex-built-logistics-mcp-server-on-amazon-bedrock-agentcore/inline-01.webp",
+        "width": 1400,
+        "height": 741,
+        "alt": {
+          "ar": "سنبيكس تبني وكيل لوجستي ذكي على أمازون بيدروك",
+          "en": "Architecture diagram of the Senpex MCP server on Amazon Bedrock AgentCore. A user signs in through Auth0 and uses Anthropic Claude to send a request to the MCP server and its internal tools on AgentCore runtime inside th"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22316-1.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+      "type": "official",
+      "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore",
+  "sourceTitle": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+  "trendScore": 109.87,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-31T06:03:29+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/how-senpex-built-logistics-mcp-server-on-amazon-bedrock-agentcore.json"
+}
