@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "40c085c69cc0605bf7cb",
+  "slug": "reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+    "en": "/forum/en/ai/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/"
+  },
+  "locales": {
+    "ar": {
+      "title": "أمازون تخفض تكاليف التخزين مع وحدات EBS التكيفية",
+      "description": "تقدم أمازون ويب وحدات تخزين EBS تكيفية (gp3a و io2a) تتيح الدفع بناءً على حجم البيانات الفعلية بدلاً من السعة المخصصة، مما يوفر التكاليف أثناء عمليات الترحيل السحابي.",
+      "deck": "تستهدف أمازون ويب معالجة التكاليف الزائدة في التخزين السحابي عبر وحدات EBS التكيفية وأداة AWS Transform، مما يتيح للشركات ترحيل بياناتها دون الحاجة لتقليص السعة مسبقاً.",
+      "summaryBullets": [
+        "تفرض وحدات gp3a و io2a رسوماً على حجم البيانات المخزنة فعلياً بدلاً من السعة الكلية المخصصة.",
+        "أداة AWS Transform تقيّم بيئة التخزين وتوصي تلقائياً بنوع الوحدة الأنسب لكل عملية عمل.",
+        "تتضمن التسعيرة المتدرجة تخفيضاً في سعر التخزين للبيانات التي تتجاوز 500 GiB لكل وحدة.",
+        "تفعيل أمر TRIM افتراضياً على الوحدات التكيفية يقلل الفاتورة فور تحرير المساحة من قبل نظام التشغيل."
+      ],
+      "sections": [
+        {
+          "heading": "تحدي الترحيل السحابي وتكاليف السعة",
+          "paragraphs": [
+            {
+              "text": "عند ترحيل العمليات إلى السحابة، تصل وحدات التخزين عادةً بالحجم الذي تم تخصيصه في البنية التحتية المحلية. في البيئة المحلية، يتم تحديد حجم الوحدة بناءً على أقصى سعة قد يحتاجها النظام على مدار دورة حياته، وغالباً ما تبقى مساحات كبيرة فارغة دون تكلفة إضافية لأن التكلفة مدفوعة مسبقاً. على العكس من ذلك، تعتمد معظم أنواع وحدات Amazon Elastic Block Store (Amazon EBS) في أمازون ويب على احتساب التكلفة بناءً على السعة المخصصة بالكامل. هذا يعني أن ترحيل وحدة بحجم 1000 GiB تحتوي على 300 GiB من البيانات فقط سيؤدي إلى دفع التكلفة الكاملة للـ 1000 GiB شهرياً، مما يولد تكاليف كبيرة وقابلة للتحكم عند التعامل مع آلاف الوحدات.",
+              "links": [
+                {
+                  "text": "Amazon Elastic Block Store (Amazon EBS)",
+                  "url": "https://aws.amazon.com/ebs/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "مبدأ عمل وحدات EBS التكيفية",
+          "paragraphs": [
+            {
+              "text": "لتجاوز هذه المشكلة، تقدم أمازون ويب وحدات Amazon EBS Adaptive Volumes، وتحديداً gp3a و io2a. تنتمي هذه الوحدات إلى عائلات التخزين السريع (SSD) وتوفر نفس مستويات الأداء والمتانة التي توفرها الوحدات التقليدية gp3 و io2. الفارق الجوهري يكمن في آلية الفوترة؛ فبينما تعتمد الوحدات التقليدية على السعة المخصصة، تعتمد الوحدات التكيفية على حجم البيانات المخزنة فعلياً. هذا يتيح للمؤسسات الحفاظ على أحجام أقراصها المحلية دون الحاجة إلى إعادة ضبط الحجم (Right-sizing) مسبقاً، حيث تتغير الفاتورة صعوداً أو هبوطاً مع نمو البيانات أو انكماشها.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "آلية التسعير المتدرج والأداء",
+          "paragraphs": [
+            {
+              "text": "تعتمد وحدات gp3a على نظام تسعير متدرج (Tiered pricing) لتخزين البيانات. يتم احتساب أول 500 GiB من السعة المستخدمة بسعر 0.08 دولار لكل GiB شهرياً، وهو نفس سعر gp3، بينما تنخفض تكلفة السعة التي تتجاوز 500 GiB إلى 0.06 دولار لكل GiB شهرياً. هذا يجعل الوحدات التكيفية أكثر اقتصادية بشكل ملحوظ للوحدات الكبيرة. أما بالنسبة للأداء، فلا تشمل وحدات gp3a خط أساس للأداء ضمن سعر التخزين، بل يتم احتساب الأداء بشكل منفصل بدءاً من الحد الأدنى 1000 IOPS و 125 MBps. يمكن للمستخدمين تخصيص الأداء المطلوب فقط، مما يقلل التكاليف مقارنة بالوحدات التقليدية التي تشمل خط أساس أعلى.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "دور أداة AWS Transform في التقييم",
+          "paragraphs": [
+            {
+              "text": "لا يقتصر الحل على تغيير نوع التخزين، بل يشمل أيضاً الأتمتة الذكية في عملية الترحيل. توفر أداة AWS Transform تقييماً شاملاً لبيئة التخزين، حيث تقرأ بيانات المخزون والأداء وتقدم توصية لكل وحدة تخزين على حدة. تحلل الأداة إشارات متعددة تشمل الأداء (مثل ذروة IOPS والتأخير)، والنشاط (لاكتشاف الوحدات غير المستخدمة)، والسعة. بناءً على هذه البيانات، تحدد الأداة نوع وحدة EBS الأنسب وتقدم تكلفة شهرية متوقعة، مما يزيل الحاجة إلى التخمين ويضمن اختيار الخيار الأكثر كفاءة لكل عملية عمل.",
+              "links": [
+                {
+                  "text": "AWS Transform",
+                  "url": "https://aws.amazon.com/transform/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "تأثير أمر TRIM على الفوترة",
+          "paragraphs": [
+            {
+              "text": "تلعب تقنية TRIM دوراً حاسماً في تعظيم توفير التكاليف مع الوحدات التكيفية. على وحدات التخزين التقليدية، لا يؤثر أمر TRIM على الفاتورة الشهرية لأن التكلفة مرتبطة بالسعة المخصصة، لكنه يقلل حجم النسخ الاحتياطية. أما على وحدات gp3a و io2a، فإن تفعيل TRIM يقلل مباشرة من مساحة التخزين المحسوبة في الفاتورة. عندما يحذف نظام التشغيل الملفات ويصدر أمر TRIM، تنخفض السعة المستخدمة وتقل التكلفة تلقائياً. يتم تفعيل TRIM افتراضياً على هذه الوحدات، مما يجعل الفوترة تعكس البصمة الفعلية للبيانات في الوقت الحقيقي.",
+              "links": [
+                {
+                  "text": "TRIM",
+                  "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "أمازون ويب",
+        "تخزين سحابي",
+        "EBS",
+        "تقليل التكاليف",
+        "البنية التحتية",
+        "AWS Transform",
+        "الترحيل السحابي"
+      ],
+      "entities": [
+        "أمازون ويب (AWS)",
+        "Amazon EBS",
+        "gp3a",
+        "io2a",
+        "AWS Transform",
+        "TRIM"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "1 يناير 2027",
+      "modifiedLabel": "1 يناير 2027",
+      "readMinutes": 3,
+      "wordCount": 559
+    },
+    "en": {
+      "title": "Reduce Block Storage Costs With Amazon EBS Adaptive Volumes",
+      "description": "Learn how Amazon EBS Adaptive Volumes and AWS Transform help enterprises reduce cloud block storage costs by billing based on stored data.",
+      "deck": "Amazon has introduced EBS Adaptive Volumes and AWS Transform capabilities to help enterprises cut block storage costs during cloud migrations by billing for actual data usage rather than full provisioned capacity.",
+      "summaryBullets": [
+        "Amazon EBS Adaptive Volumes (gp3a and io2a) bill storage based on actual data stored rather than total provisioned capacity.",
+        "AWS Transform evaluates migration workloads and recommends the ideal EBS volume type automatically.",
+        "Tiered pricing structures offer lower rates for storage capacities exceeding 500 GiB per volume.",
+        "Built-in TRIM support ensures that operating system file deletions automatically scale down monthly storage bills."
+      ],
+      "sections": [
+        {
+          "heading": "Migrating On-Premises Storage to AWS",
+          "paragraphs": [
+            {
+              "text": "When enterprises execute cloud migrations, block storage volumes typically arrive matching the exact size they were provisioned with on-premises. Teams usually size these volumes up front to handle a workload's projected capacity over its entire lifecycle, leaving much of that capacity empty while waiting for future growth. On-premises arrays are fully paid for ahead of time, meaning unused capacity incurs no extra expense.",
+              "links": []
+            },
+            {
+              "text": "However, most traditional Amazon Elastic Block Store (Amazon EBS) volume types bill entirely on provisioned capacity. Migrating these on-premises volumes directly without modifications results in continuous monthly charges for empty space, generating large and avoidable overhead costs across hundreds or thousands of instances.",
+              "links": [
+                {
+                  "text": "Amazon Elastic Block Store (Amazon EBS)",
+                  "url": "https://aws.amazon.com/ebs/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Introduction of Adaptive Volumes",
+          "paragraphs": [
+            {
+              "text": "To solve this challenge, Amazon introduced Amazon EBS Adaptive Volumes, gp3a and io2a, which are SSD-backed storage options designed to bill organizations based strictly on the data they store rather than the full provisioned volume size. This allows migrated volumes to maintain their existing on-premises disk dimensions without requiring upfront right-sizing.",
+              "links": [
+                {
+                  "text": "Amazon EBS Adaptive Volumes, gp3a and io2a",
+                  "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-adaptive-volumes/"
+                }
+              ]
+            },
+            {
+              "text": "These new offerings belong to the General Purpose SSD and Provisioned IOPS SSD families, delivering identical performance and durability characteristics as standard gp3 and io2 volumes while altering the underlying payment model.",
+              "links": [
+                {
+                  "text": "General Purpose SSD",
+                  "url": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+                },
+                {
+                  "text": "Provisioned IOPS SSD",
+                  "url": "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Storage Pricing and Tiered Structures",
+          "paragraphs": [
+            {
+              "text": "While standard gp3 and io2 variants factor a performance baseline directly into their storage price, gp3a and io2a bill performance separately alongside a tiered pricing model for data storage. Under this structure, the first 500 GiB of used capacity per volume is billed at standard baseline rates, while storage usage scaling above 500 GiB benefits from a lower per-GiB rate.",
+              "links": [
+                {
+                  "text": "tiered pricing",
+                  "url": "https://aws.amazon.com/ebs/pricing/"
+                }
+              ]
+            },
+            {
+              "text": "For example, a 1,000 GiB io2 volume holding 500 GiB of data normally costs $125 per month in storage under conventional provisioning. Utilizing an io2a volume reduces that same storage bill to $62.50 per month because billing applies only to the active 500 GiB of data footprint.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Automatic Deallocation with TRIM Support",
+          "paragraphs": [
+            {
+              "text": "Amazon EBS supports TRIM across all available volume types, functioning as a mechanism to signal storage controllers to deallocate blocks that operating systems no longer require. While TRIM historically only reduced EBS snapshot sizes on standard volumes without altering monthly charges, it directly impacts billing surfaces on gp3a and io2a options.",
+              "links": [
+                {
+                  "text": "TRIM",
+                  "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html"
+                }
+              ]
+            },
+            {
+              "text": "Because gp3a and io2a volumes come with TRIM enabled by default, deleting files within modern Linux distributions or Windows Server environments automatically shrinks the used capacity footprint, causing the monthly cloud storage bill to drop in tandem.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Automated Recommendations via AWS Transform",
+          "paragraphs": [
+            {
+              "text": "To streamline adoption, AWS Transform offers specialized storage assessments that read performance signals, activity metrics, and inventory data from an environment. The platform can pull data directly from the AWS Transform discovery tool or standard third-party assessment platforms.",
+              "links": [
+                {
+                  "text": "AWS Transform",
+                  "url": "https://aws.amazon.com/transform/"
+                },
+                {
+                  "text": "AWS Transform discovery tool",
+                  "url": "https://docs.aws.amazon.com/transform/latest/userguide/discovery-tool.html"
+                }
+              ]
+            },
+            {
+              "text": "During migration assessments, AWS Transform evaluates every individual workload to recommend the optimal EBS volume type and executes the migration directly onto adaptive volumes to maximize cost efficiency.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Amazon EBS",
+        "AWS Transform",
+        "Cloud Migration",
+        "Block Storage",
+        "Cost Optimization",
+        "SSD Storage"
+      ],
+      "entities": [
+        "Amazon Web Services",
+        "AWS Transform",
+        "Amazon EBS"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "January 1, 2027",
+      "modifiedLabel": "January 1, 2027",
+      "readMinutes": 3,
+      "wordCount": 566
+    }
+  },
+  "datePublished": "2027-01-01T00:01:21.834553+03:00",
+  "dateModified": "2027-01-01T00:01:21.834553+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/hero.webp",
+    "card": "/forum/assets/posts/2026/12/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/card.webp",
+    "social": "/forum/assets/posts/2026/12/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/social.jpg",
+    "alt": {
+      "ar": "أمازون تخفض تكاليف التخزين مع وحدات EBS التكيفية",
+      "en": "Reduce Block Storage Costs With Amazon EBS Adaptive Volumes"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-22375-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/inline-01.webp",
+        "width": 1400,
+        "height": 776,
+        "alt": {
+          "ar": "أمازون تخفض تكاليف التخزين مع وحدات EBS التكيفية",
+          "en": "Bar chart comparing gp3 and gp3a monthly billing for a 2,000 GiB volume holding 800 GiB of data, split into storage and performance costs"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-22375-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/inline-02.webp",
+        "width": 1400,
+        "height": 875,
+        "alt": {
+          "ar": "أمازون تخفض تكاليف التخزين مع وحدات EBS التكيفية",
+          "en": "Flow diagram of the Storage Assessment routing each volume to an EBS volume type, then pricing gp3 and io2 against gp3a and io2a"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-22375-2.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/inline-03.webp",
+        "width": 1400,
+        "height": 787,
+        "alt": {
+          "ar": "أمازون تخفض تكاليف التخزين مع وحدات EBS التكيفية",
+          "en": "Storage Assessment mapping of 992 block volumes to gp3, sc1, and st1 without gp3a"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-22375-3.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/inline-04.webp",
+        "width": 1400,
+        "height": 787,
+        "alt": {
+          "ar": "أمازون تخفض تكاليف التخزين مع وحدات EBS التكيفية",
+          "en": "Storage Assessment mapping of the same 992 block volumes with gp3a, splitting SSD volumes across gp3 and gp3a"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-22375-4.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+      "type": "official",
+      "title": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform",
+  "sourceTitle": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
+  "trendScore": 110.65,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-31T21:01:22+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2027/01/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform.json"
+}
