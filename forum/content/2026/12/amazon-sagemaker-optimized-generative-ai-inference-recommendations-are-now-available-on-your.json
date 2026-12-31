@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "7383b16ce4cbe0b32e7a",
+  "slug": "amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your/",
+    "en": "/forum/en/ai/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your/"
+  },
+  "locales": {
+    "ar": {
+      "title": "توصيات استدلال الذكاء الاصطناعي على مجموعات HyperPod",
+      "description": "أعلنت أمازون توفر توصيات استدلال الذكاء الاصطناعي التوليدي المُحسّنة على مجموعات أمازون سيجمايكر هايبربود لاختبار النماذج وتحسين الأداء.",
+      "deck": "أصبح بإمكان فرق العمل الاستفادة من توصيات الاستدلال المحسنة للذكاء الاصطناعي التوليدي مباشرة على مجموعات أمازون سيجمايكر هايبربود المدارة بواسطة إي كيه إس، مع أتمتة عمليات اختبار الحمل واستخراج ملفات كوبربرنتس الجاهزة للنشر.",
+      "summaryBullets": [
+        "توفر توصيات الاستدلال المحسنة للذكاء الاصطناعي على مجموعات أمازون سيجمايكر هايبربود.",
+        "إجراء اختبارات الأداء بمقارنة تكوينات خدمة النماذج مع حركة المرور الخاصة بالمستخدم.",
+        "أتمتة إنشاء ملفات كوبربرنتس الجاهزة للنشر وتخزين النتائج عبر أمازون إس 3.",
+        "دعم تحسين النماذج عبر تقنيات مثل فك التشفير التخميني وضبط النواة."
+      ],
+      "sections": [
+        {
+          "heading": "مقدمة حول توصيات استدلال الذكاء الاصطناعي في هايبربود",
+          "paragraphs": [
+            {
+              "text": "أعلنت خدمة أمازون سيجمايكر إيه آي عن توفر توصيات استدلال الذكاء الاصطناعي التوليدي المُحسّنة مباشرة على مجموعات [Amazon SageMaker HyperPod]، مما يتيح للمؤسسات إمكانية العثور على أفضل طريقة لخدمة النماذج اللغوية الكبيرة بناءً على حركة المرور الخاصة بها مع ميزات النشر التلقائي واختبار الحمل بدقة عالية.",
+              "links": [
+                {
+                  "text": "Amazon SageMaker HyperPod",
+                  "url": "https://aws.amazon.com/sagemaker/ai/hyperpod/"
+                }
+              ]
+            },
+            {
+              "text": "عند تشغيل النماذج اللغوية الكبيرة على مجموعات الحوسبة المتقدمة، تدفع الشركات تكلفة مقابل كل مثيل حوسبي بغض النظر عما إذا كان إعداد الخدمة يستغل كامل السعة المتاحة أم لا. وتعتمد إنتاجية النظام وسرعة الاستجابة على خمسة إعدادات رئيسية يختارها المستخدم لكل نموذج، مثل حاوية الخدمة، ودرجة التوازي، واستخدام فك التشفير التخميني، وعدد نسخ النموذج، وحجم الطلبات المتزامنة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "تحديات الضبط اليدوي وكفاءة الاختبارات",
+          "paragraphs": [
+            {
+              "text": "تواجه فرق العمل التي تعتمد على الضبط اليدوي صعوبات كبيرة تتمثل في تغير التكوينات المثلى تبعاً لنوع النموذج، ونسخة برنامج الخدمة، وطبيعة حركة المرور. وغالباً ما تتطلب هذه العملية دورات مطولة من التجربة والخطأ تتضمن نشر النموذج، وإجراء اختبارات الحمل، وتغيير الإعدادات، ثم إعادة النشر.",
+              "links": []
+            },
+            {
+              "text": "تستغرق هذه الدورات أوقاتاً طويلة نسبياً حتى مع النماذج الصغيرة، فضلاً عن كون الاختبارات اليدوية عرضة للأخطاء المحتملة. ولتجاوز هذه العقبات، توفر أدوات [Amazon SageMaker Optimized Generative AI inference recommendations] إمكانية أتمتة هذه الحلقة بالكامل بناءً على أهداف محددة مثل تعظيم الإنتاجية، أو تقليل زمن وصول الرمز الأول، أو خفض التكاليف.",
+              "links": [
+                {
+                  "text": "Amazon SageMaker Optimized Generative AI inference recommendations",
+                  "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-optimize.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "آلية عمل وظائف التوصيات على مجموعات الحوسبة",
+          "paragraphs": [
+            {
+              "text": "تبدأ العملية عندما يقوم المستخدم بإنشاء وظيفة توصية باستخدام الواجهة البرمجية المخصصة وتحديد إعدادات المجموعة المطلوبة. تتكون الوظيفة من مراحل أساسية تتضمن الإعداد لمرة واحدة، وإضافة عقدة مرجعية مؤقتة لاختبار الأداء، ومولد أحمال يعمل داخل شبكة افتراضية خاصة لضمان قياس دقيق بعيداً عن تداخل مهام العمل الأخرى.",
+              "links": []
+            },
+            {
+              "text": "خلال مرحلة الإعداد الأولي، يتم تكوين الأذونات والصلاحيات اللازمة للخدمة للتعامل مع المجموعات المنسقة بواسطة خدمة حاويات كوبربرنتس، مع حفظ مخرجات القياس وملفات التكوين الجاهزة في مستودعات [Amazon S3] لتسهيل استرجاعها ونشرها لاحقاً.",
+              "links": [
+                {
+                  "text": "Amazon S3",
+                  "url": "https://aws.amazon.com/s3/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "تحسين النماذج وتقنيات التسريع المتقدمة",
+          "paragraphs": [
+            {
+              "text": "تتضمن وظائف التوصية خيارات متقدمة لتحسين النماذج عند تفعيلها لأهداف محددة. على سبيل المثال، يستفيد هدف تعظيم الإنتاجية من تقنيات مثل فك التشفير التخميني عبر نماذج مساعدة، بينما يركز هدف تقليل زمن الانتقال على ضبط النواة البرمجية لتحسين الأداء الكلي أثناء الاستدلال.",
+              "links": []
+            },
+            {
+              "text": "تجري هذه العمليات التحسينية بكفاءة عالية دون إبطاء عمل مجموعات الحوسبة الأساسية، حيث تُنفذ عبر وظائف تدريب مخصصة في الحساب الخاص بالمستخدم قبل دمج النتائج واختبار المرشحين الفعليين باستخدام أدوات قياس الأداء المتقدمة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "المخرجات وخطوات النشر العملي",
+          "paragraphs": [
+            {
+              "text": "في ختام عملية التقييم، تقدم المنصة قائمة مرتبة من التوصيات المدعومة بقياسات تفصيلية تشمل معدلات الإنتاجية وزمن الاستجابة، بالإضافة إلى توفير ملفات نشر كوبربرنتس الجاهزة للاستخدام الفوري لضمان انتقال سلس من بيئة التجربة والاختبار إلى بيئة الإنتاج الفعلية.",
+              "links": []
+            },
+            {
+              "text": "تتيح هذه المنهجية لفرق التطوير والذكاء الاصطناعي توفير الكثير من الوقت والجهد في تحسين البنية التحتية، والاعتماد على توصيات دقيقة ومبنية على قياسات حقيقية لحركة المرور والبကيات الفعلية المستخدمة في مشاريعهم.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "أمازون",
+        "سيجمايكر",
+        "الحوسبة السحابية",
+        "النماذج اللغوية الكبيرة",
+        "كوبربرنتس"
+      ],
+      "entities": [
+        "Amazon SageMaker HyperPod",
+        "AWS",
+        "Amazon S3",
+        "Amazon SageMaker AI"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "31 ديسمبر 2026",
+      "modifiedLabel": "31 ديسمبر 2026",
+      "readMinutes": 3,
+      "wordCount": 531
+    },
+    "en": {
+      "title": "Amazon SageMaker Inference Recommendations Come to HyperPod",
+      "description": "Amazon SageMaker AI inference recommendations are now available on Amazon SageMaker HyperPod clusters orchestrated by Amazon EKS.",
+      "deck": "Amazon SageMaker AI has announced that its optimized generative AI inference recommendations are now available directly on Amazon SageMaker HyperPod clusters.",
+      "summaryBullets": [
+        "Inference recommendations now run directly on Amazon SageMaker HyperPod clusters orchestrated by Amazon EKS.",
+        "Recommendation jobs benchmark candidate serving configurations against your own traffic and return ranked, deployment-ready Kubernetes manifests.",
+        "The system automates model optimizations such as EAGLE 3 speculative decoding and kernel tuning based on your specific goals.",
+        "A load generator runs within your account and VPC to measure performance metrics without proxies.",
+        "Setup is streamlined through a one-time AWS CloudFormation stack deployment per cluster."
+      ],
+      "sections": [
+        {
+          "heading": "Introduction to Inference Recommendations on HyperPod",
+          "paragraphs": [
+            {
+              "text": "Finding the optimal way to serve large language models on a private cluster typically involves a tedious trial-and-error cycle of manual tuning, deployment, and load testing. Throughput and response speed are heavily influenced by multiple settings chosen per model, including the serving container, tensor parallelism, speculative decoding, model copies per instance, and concurrency levels. To streamline this process, Amazon SageMaker AI inference recommendations now run directly on your Amazon SageMaker HyperPod clusters, helping teams benchmark and optimize configurations against their own traffic. Further details are available from AWS Machine Learning Blog in the original source material.",
+              "links": [
+                {
+                  "text": "Amazon SageMaker HyperPod",
+                  "url": "https://aws.amazon.com/sagemaker/ai/hyperpod/"
+                },
+                {
+                  "text": "AWS Machine Learning Blog",
+                  "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/"
+                }
+              ]
+            },
+            {
+              "text": "Previously, all benchmarks were executed exclusively on instances provisioned directly by Amazon SageMaker AI, requiring HyperPod engineering teams to manually translate raw recommendations into usable Kubernetes manifests. With the new integration, recommendation jobs can seamlessly test candidate configurations on nodes temporarily added to an existing cluster, saving crucial time and removing error-prone manual steps from the model deployment workflow.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Automated Optimization and Goal-Driven Benchmarking",
+          "paragraphs": [
+            {
+              "text": "When configuring a recommendation job, users bring their own model, describe their specific traffic patterns, and select a primary optimization goal: maximizing throughput, minimizing time to first token, or lowering overall operating costs. Depending on the chosen goal, the recommendation framework automatically narrows down candidate containers, tensor parallelism degrees, and batch sizes while applying tailored model optimizations.",
+              "links": []
+            },
+            {
+              "text": "For throughput-focused objectives, the system can train an EAGLE 3 speculative decoding draft model, whereas latency-oriented goals trigger specialized kernel tuning. Every single candidate is thoroughly benchmarked using advanced testing tools, allowing the service to output a comprehensive, ranked list of deployment-ready recommendations complete with the exact performance measurements behind each configuration.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Step-by-Step Execution of a Cluster Recommendation Job",
+          "paragraphs": [
+            {
+              "text": "Executing a recommendation job on a HyperPod cluster is managed through the CreateAIRecommendationJob API by supplying specific cluster configuration parameters. The process begins with a vital one-time setup that establishes the necessary permissions and security infrastructure, followed by automated checks to confirm that the cluster environment is fully accessible and correctly prepared for testing operations.",
+              "links": []
+            },
+            {
+              "text": "Once verification is complete, any requested model optimization jobs run securely as separate training tasks within the user's account before the temporary benchmark node is ever introduced to the cluster. This design ensures that cluster workloads remain uninterrupted while heavy optimization computations take place in the background.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Candidate Testing and Load Generation Architecture",
+          "paragraphs": [
+            {
+              "text": "After the optimization phase concludes, the recommendation job adds a single benchmark node to the cluster using the established lifecycle configuration of an existing instance group. Each candidate serving configuration is then deployed sequentially as a Kubernetes Deployment and Service inside the designated cluster namespace for rigorous performance evaluation.",
+              "links": []
+            },
+            {
+              "text": "To ensure accurate metrics, a dedicated load generator operates as a training job within the user's Virtual Private Cloud, transmitting workload requests directly to each candidate configuration without interference from network proxies. Performance indicators such as time to first token, inter-token latency, request latency, and overall throughput are precisely recorded throughout the testing procedure.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Streamlined Setup and Artifact Storage",
+          "paragraphs": [
+            {
+              "text": "Deploying this capability on an existing cluster requires a simple preliminary deployment utilizing an automated template provided for infrastructure orchestration. This CloudFormation stack provisions the required IAM execution roles, caller policies, security groups, and necessary namespace permissions required for SageMaker AI to interact safely with the orchestration layer.",
+              "links": []
+            },
+            {
+              "text": "Upon completion of a benchmark run, all temporary testing components and nodes are automatically cleaned up. The final ranked recommendations, along with measured Kubernetes deployment manifests and corresponding service configurations, are permanently archived to cloud storage for immediate review and subsequent cluster deployment.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Amazon SageMaker",
+        "HyperPod",
+        "Generative AI",
+        "Kubernetes",
+        "Cloud Computing",
+        "Machine Learning"
+      ],
+      "entities": [
+        "Amazon Web Services",
+        "Amazon SageMaker",
+        "Amazon EKS",
+        "NVIDIA"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 31, 2026",
+      "modifiedLabel": "December 31, 2026",
+      "readMinutes": 4,
+      "wordCount": 686
+    }
+  },
+  "datePublished": "2026-12-31T03:06:42.427627+03:00",
+  "dateModified": "2026-12-31T03:06:42.427627+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your/hero.webp",
+    "card": "/forum/assets/posts/2026/12/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your/card.webp",
+    "social": "/forum/assets/posts/2026/12/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your/social.jpg",
+    "alt": {
+      "ar": "توصيات استدلال الذكاء الاصطناعي على مجموعات HyperPod",
+      "en": "Amazon SageMaker Inference Recommendations Come to HyperPod"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-22347-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your/inline-01.webp",
+        "width": 992,
+        "height": 1050,
+        "alt": {
+          "ar": "توصيات استدلال الذكاء الاصطناعي على مجموعات HyperPod",
+          "en": "Six-step flow of a recommendation job on a SageMaker HyperPod cluster, from checking the cluster to writing ranked recommendations to Amazon S3"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/30/ML-22347-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your/inline-02.webp",
+        "width": 1400,
+        "height": 874,
+        "alt": {
+          "ar": "توصيات استدلال الذكاء الاصطناعي على مجموعات HyperPod",
+          "en": "Scatter plot of output token throughput against p99 TTFT for every candidate and concurrency level, with the top recommendation circled"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/30/ML-22347-2.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+      "type": "official",
+      "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters",
+  "sourceTitle": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+  "trendScore": 122.77,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-31T00:06:42+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 2
+  },
+  "contentFile": "forum/content/2026/12/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your.json"
+}
