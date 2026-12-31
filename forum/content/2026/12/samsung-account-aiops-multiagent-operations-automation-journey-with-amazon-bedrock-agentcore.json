@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 3,
+  "template": "article",
+  "id": "36ce5c3d507ea7435e01",
+  "slug": "samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore",
+  "categorySlug": "ai",
+  "urls": {
+    "ar": "/forum/ar/ai/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+    "en": "/forum/en/ai/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/"
+  },
+  "locales": {
+    "ar": {
+      "title": "سامسونغ تبني نظام ذكاء اصطناعي لإدارة عمليات حساباتها",
+      "description": "اعتمد فريق SRE في سامسونغ على Amazon Bedrock AgentCore لبناء نظام AIOps متعدد الوكلاء. يهدف النظام إلى أتمتة تحليل الحوادث وتحسين العمليات لخدمة مليارات المستخدمين.",
+      "deck": "أطلقت سامسونغ إلكترونيكس نظاماً جديداً للذكاء الاصطناعي التوليدي لإدارة عمليات حساباتها العالمية، مستفيدة من تقنيات Amazon Bedrock AgentCore لتقليل التعقيد التشغيلي.",
+      "summaryBullets": [
+        "يعمل النظام على خدمة أكثر من 2.1 مليار مستخدم عالمياً عبر بنية تحتية متعددة المناطق.",
+        "يعتمد على معمارية متعددة الوكلاء (Multiagent) لتوزيع المهام بين فرق الحوادث، الأمان، والتكلفة.",
+        "يهدف إلى تقليل الأخطاء البشرية من خلال أتمتة التحليل مع إبقاء البشر في حلقة التحكم للتغييرات الحساسة.",
+        "يوفر بيئة تشغيل موحدة ومراقبة مستمرة لضمان موثوقية وكفاءة عمليات الذكاء الاصطناعي."
+      ],
+      "sections": [
+        {
+          "heading": "تحديات إدارة العمليات على نطاق واسع",
+          "paragraphs": [
+            {
+              "text": "تواجه فرق هندسة موثوقية المواقع (SRE) في سامسونغ تحديات متزايدة في إدارة حسابات سامسونغ، التي تربط أكثر من 2.1 مليار مستخدم بأجهزة وخدمات الشركة. تعتمد خدمات مثل سامسونغ ولت وبيكسي على هذا النظام الموحّد للمصادقة، مما يتطلب بنية تحتية قوية تعمل على مدار الساعة. مع توسع نطاق الخدمة، أصبح التعامل مع الاعتماديات المعقدة بين الميكروسيرفات عبر مناطق AWS متعددة أمراً صعباً، حيث قد يؤدي خلل في قاعدة بيانات واحدة إلى تأثيرات متسلسلة على تجربة المستخدم النهائية.",
+              "links": []
+            },
+            {
+              "text": "أدى تزايد حجم العمل الصيانة إلى ضغط كبير على الفرق التقنية. كل تقنية جديدة تضاف للنظام تتطلب مراقبة وتحديثات أمنية مستمرة. كما أن الحاجة للاستجابة السريعة للحوادث جعلت التحقيقات اليدوية غير كافية لمواكبة تعقيد البيئة التشغيلية. من هنا، برزت الحاجة إلى أدوات ذكية قادرة على معالجة هذه الأعباء التشغيلية المتنامية.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "بنية تحتية متعددة الوكلاء",
+          "paragraphs": [
+            {
+              "text": "للتغلب على هذه التحديات، صمم فريق سامسونغ نظام AIOps يعتمد على معمارية متعددة الوكلاء مبنية على Amazon Bedrock AgentCore. بدلاً من الاعتماد على وكيل واحد شامل، قام الفريق بتقسيم المسؤوليات إلى وحدات متخصصة. تشمل هذه الوحدات مشرفين للحوادث، وقواعد البيانات، والأمن، والبنية التحتية، والتكاليف، والمهام العامة. كل مشرف يدير مجموعة من الوكلاء الفرعيين المصممين لمهام محددة، مما يسمح بمعالجة أكثر دفاءة لكل نوع من الطلبات التشغيلية.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore",
+                  "url": "https://aws.amazon.com/bedrock/agentcore/"
+                }
+              ]
+            },
+            {
+              "text": "تتضمن البنية أيضاً مكوّنات أساسية لضمان الموثوقية، مثل ذاكرة طويلة المدى لتخزين المعرفة التشغيلية، وأنظمة مراقبة تتتبع أداء الوكلاء والأدوات والنماذج. كما توفر أنظمة التقييم درجات جودة بعد كل تغيير لضمان استمرارية التحسن. هذا التصميم يضمن أن النظام ليس مجرد مجموعة من النماذج اللغوية، بل هو منظومة متكاملة قابلة للإدارة والتطوير المستمر.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "مسار معالجة الطلبات",
+          "paragraphs": [
+            {
+              "text": "تدخل الطلبات إلى النظام عبر مسارين رئيسيين: تنبيهات المراقبة وطلبات التحليل من فريق SRE. يتم استقبال هذه الطلبات عبر منصات مثل Slack أو لوحة تحكم ويب. في مسار Slack، تستقبل Amazon API Gateway الطلبات وتوجهها إلى AWS Lambda للمعالجة غير المتزامنة. أما في مسار لوحة التحكم، فيقوم Amazon CloudFront بتقديم الصفحات الثابتة، بينما يشغل Amazon Elastic Kubernetes Service (Amazon EKS) وكيلاً متزامناً. تتجمع جميع هذه الطلبات في Amazon Simple Queue Service (Amazon SQS) قبل أن تصل إلى المنسق الرئيسي.",
+              "links": [
+                {
+                  "text": "Amazon API Gateway",
+                  "url": "https://aws.amazon.com/api-gateway/"
+                },
+                {
+                  "text": "Amazon Simple Queue Service (Amazon SQS)",
+                  "url": "https://aws.amazon.com/sqs/"
+                }
+              ]
+            },
+            {
+              "text": "يتولى المنسق (Orchestrator) داخل بيئة التشغيل إدارة التوجيه والجلسات والذاكرة والحواجز الأمنية. يقوم بتوزيع المهام على المشرفين المناسبين بناءً على نوع الطلب. هذا التصميم يضمن تدفقاً سلساً للبيانات ومعالجة منظمة، مما يقلل من احتمالية التعارض بين العمليات المختلفة.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "التوازن بين الأتمتة والتحكم البشري",
+          "paragraphs": [
+            {
+              "text": "أدرك فريق سامسونغ أن النماذج اللغوية الكبيرة غير حتمية بطبيعتها، مما يعني أنها قد تقدم إجابات مختلفة لنفس السؤال أو تتخذ قرارات خاطئة أحياناً. في بيئة الإنتاج، قد يؤدي خطأ واحد إلى حادث جسيم يصعب التراجع عنه. لذلك، تم تحديد حدود واضحة بين الأتمتة والتدخل البشري. يتم تفويض مهام التحليل والتلخيص للوكلاء، بينما تتطلب التغييرات عالية المخاطر، مثل تعديلات موارد الإنتاج، موافقة مشغل بشري.",
+              "links": []
+            },
+            {
+              "text": "يعتمد النظام على نهج تدريجي لبناء الثقة. بدلاً من السعي نحو استقلالية كاملة فورية، يركز الفريق على تقييم جودة الاستجابات باستمرار ومراقبة السلوك واكتشاف الشذوذ. هذا النهج يضمن بقاء النظام قابلاً للإدارة حتى بعد النشر الأولي، ويحمي البنية التحتية من الأخطاء المحتملة في نماذج الذكاء الاصطناعي.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "الأساسيات التشغيلية الموثوقة",
+          "paragraphs": [
+            {
+              "text": "يضع النظام الأولوية لجعل الوكلاء أنفسهم قابلين للتشغيل. يشمل ذلك تقييم مستمر لجودة الاستجابات، ومراقبة سلوك الوكلاء، وتطبيق ضوابط صارمة. الهدف هو تقليل المهام المتكررة التي تتطلب تجميع معرفة متفرقة عبر مجالات مختلفة. من خلال أتمتة هذه العمليات، يمكن للفرق البشرية التركيز على المهام التي تتطلب حكمهم وخبرتهم المتخصصة.",
+              "links": []
+            },
+            {
+              "text": "تعتبر هذه المقالة الأولى من سلسلة من جزأين. يغطي الجزء الأول البنية التحتية والأساسيات اللازمة لتشغيل موثوق. بينما سيركز الجزء الثاني على الحالات العملية وكيفية تغيير طبيعة العمل التشغيلي، والخطوات التالية نحو تحقيق استقلالية أكبر في النظام.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "الذكاء الاصطناعي",
+        "سامسونغ",
+        "أمازون ويب سيرفيسز",
+        "AIOps",
+        "هندسة الموثوقية",
+        "وكلاء الذكاء الاصطناعي",
+        "بنية تحتية سحابية"
+      ],
+      "entities": [
+        "Samsung Electronics",
+        "Amazon Web Services (AWS)",
+        "Amazon Bedrock AgentCore",
+        "Samsung Account SRE Team"
+      ],
+      "category": "الذكاء الاصطناعي",
+      "dateLabel": "31 ديسمبر 2026",
+      "modifiedLabel": "31 ديسمبر 2026",
+      "readMinutes": 4,
+      "wordCount": 656
+    },
+    "en": {
+      "title": "Samsung Account SRE Builds Agentic AIOps With Amazon Bedrock AgentCore",
+      "description": "The Samsung Account SRE team built an agentic AIOps system on Amazon Bedrock AgentCore to manage operations for a service used by 2.1 billion people.",
+      "deck": "The Site Reliability Engineering team for Samsung Account has implemented a hierarchical multiagent AIOps system to manage complex infrastructure microservices across multiple regions and accounts.",
+      "summaryBullets": [
+        "Samsung Account serves approximately 2.1 billion global users, connecting them to devices and services like Samsung Wallet, Bixby, SmartThings, and Samsung Health.",
+        "The new agentic AIOps system is built on Amazon Bedrock AgentCore to handle incident analysis, change tracking, security reviews, cost optimization, and routine operational tasks.",
+        "The architecture relies on a hierarchical multiagent structure coordinated by an Orchestrator and multiple specialized supervisors.",
+        "Human operators retain control over higher-risk changes, establishing clear boundaries between AI autonomy and production oversight."
+      ],
+      "sections": [
+        {
+          "heading": "Scaling Operations for 2.1 Billion Users",
+          "paragraphs": [
+            {
+              "text": "Samsung Account functions as the unified authentication system that connects approximately 2.1 billion users worldwide to Samsung devices and services. Services including Samsung Wallet, Bixby, SmartThings, and Samsung Health depend on Samsung Account to establish connections with their users while handling large volumes of global traffic around the clock.",
+              "links": []
+            },
+            {
+              "text": "According to the Samsung Account site reliability engineering (SRE) team at Samsung Electronics, operating a service at this scale requires extensive infrastructure and continuous operational work. The SRE team manages microservices across multiple AWS Regions and accounts, investigates monitoring alerts, traces incidents across service boundaries, and produces recurring security assessments and cost reports.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Addressing Infrastructure Complexity and Challenges",
+          "paragraphs": [
+            {
+              "text": "As the service grows, these dependencies make operations increasingly complex. Samsung Account utilizes a multi-Region active-active architecture to provide high availability and reliability for users around the world, allowing applications and solutions built on different technology stacks to coexist as new technologies are introduced.",
+              "links": []
+            },
+            {
+              "text": "In this operational environment, the SRE team faced three recurring challenges: complex dependencies across microservices, an expanding maintenance workload driven by new technology stacks, and pressure to respond immediately to incidents affecting the user experience. To address these challenges, the team turned to generative AI agents to automate operational work and reduce manual investigation burdens.",
+              "links": []
+            }
+          ]
+        },
+        {
+          "heading": "Hierarchical Multiagent Architecture on Amazon Bedrock AgentCore",
+          "paragraphs": [
+            {
+              "text": "To implement this automation, the Samsung Account SRE team built an agentic AIOps system on Amazon Bedrock AgentCore. The architecture coordinates specialized agents in a hierarchy to support incident analysis, change tracking, security reviews, cost optimization, and routine operational tasks, utilizing a managed runtime, observability, evaluation, and guardrails.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock AgentCore",
+                  "url": "https://aws.amazon.com/bedrock/agentcore/"
+                }
+              ]
+            },
+            {
+              "text": "Incoming requests arrive via Slack or the web console. On the Slack path, requests are received and relayed by Amazon API Gateway to AWS Lambda for asynchronous processing, while the web console path relies on Amazon CloudFront to serve static pages and Amazon Elastic Kubernetes Service (Amazon EKS) to run a synchronous proxy.",
+              "links": [
+                {
+                  "text": "Amazon API Gateway",
+                  "url": "https://aws.amazon.com/api-gateway/"
+                },
+                {
+                  "text": "AWS Lambda",
+                  "url": "https://aws.amazon.com/lambda/"
+                },
+                {
+                  "text": "Amazon CloudFront",
+                  "url": "https://aws.amazon.com/cloudfront/"
+                },
+                {
+                  "text": "Amazon Elastic Kubernetes Service (Amazon EKS)",
+                  "url": "https://aws.amazon.com/eks/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Supervisors and Managed Execution Environment",
+          "paragraphs": [
+            {
+              "text": "Both request paths feed Amazon Simple Queue Service (Amazon SQS) to queue requests for the Orchestrator. Inside Amazon Bedrock AgentCore, the AgentCore Runtime hosts the Orchestrator alongside six supervisors and their respective sub-agents, handling routing, sessions, memory, and guardrails.",
+              "links": [
+                {
+                  "text": "Amazon Simple Queue Service (Amazon SQS)",
+                  "url": "https://aws.amazon.com/sqs/"
+                }
+              ]
+            },
+            {
+              "text": "The system features an Incident Supervisor, DB Supervisor, SecOps Supervisor, Infra Supervisor, FinOps Supervisor, and Task Supervisor. For model inference, the agents leverage Amazon Bedrock, which provides the Claude models and underlying guardrails necessary for system operations.",
+              "links": [
+                {
+                  "text": "Amazon Bedrock",
+                  "url": "https://aws.amazon.com/bedrock/"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Foundations for Dependable Operations and Human Oversight",
+          "paragraphs": [
+            {
+              "text": "Production operations exposed a fundamental constraint regarding large language models, which are nondeterministic and can occasionally make incorrect judgments. To address this risk, the team treated full autonomy as a long-term direction and built trust incrementally, maintaining clear boundaries between autonomy and human control.",
+              "links": []
+            },
+            {
+              "text": "The team established operational automation foundations, made the agents operable through continuous evaluation and observability, and defined clear boundaries requiring operator approval for higher-risk changes to production resources, keeping humans in control of sensitive actions.",
+              "links": []
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "Samsung Account",
+        "AIOps",
+        "Amazon Bedrock AgentCore",
+        "AWS",
+        "Site Reliability Engineering",
+        "Generative AI",
+        "Multiagent Systems"
+      ],
+      "entities": [
+        "Samsung Electronics",
+        "Amazon Web Services",
+        "Amazon Bedrock AgentCore"
+      ],
+      "category": "Artificial Intelligence",
+      "dateLabel": "December 31, 2026",
+      "modifiedLabel": "December 31, 2026",
+      "readMinutes": 3,
+      "wordCount": 591
+    }
+  },
+  "datePublished": "2026-12-31T22:04:00.758859+03:00",
+  "dateModified": "2026-12-31T22:04:00.758859+03:00",
+  "images": {
+    "hero": "/forum/assets/posts/2026/12/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/hero.webp",
+    "card": "/forum/assets/posts/2026/12/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/card.webp",
+    "social": "/forum/assets/posts/2026/12/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/social.jpg",
+    "alt": {
+      "ar": "سامسونغ تبني نظام ذكاء اصطناعي لإدارة عمليات حساباتها",
+      "en": "Samsung Account SRE Builds Agentic AIOps With Amazon Bedrock AgentCore"
+    },
+    "credit": "AWS Machine Learning Blog",
+    "sourceUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21965-featured-image-1121x630.png",
+    "sourceType": "official",
+    "generatedFallback": false,
+    "inline": [
+      {
+        "src": "/forum/assets/posts/2026/12/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/inline-01.webp",
+        "width": 800,
+        "height": 647,
+        "alt": {
+          "ar": "سامسونغ تبني نظام ذكاء اصطناعي لإدارة عمليات حساباتها",
+          "en": "Architecture diagram. Monitoring events enter through Slack, and SRE requests for analysis and tasks enter through Slack or the web console. On the Slack path, Amazon API Gateway receives and relays requests to AWS Lambd"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21965-1.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/inline-02.webp",
+        "width": 800,
+        "height": 395,
+        "alt": {
+          "ar": "سامسونغ تبني نظام ذكاء اصطناعي لإدارة عمليات حساباتها",
+          "en": "Slack, which receives alerts and task requests, and the web console, which receives task requests, both feed one Orchestrator that applies a single processing path, whichever channel a request uses. The Orchestrator has"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21965-2.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/inline-03.webp",
+        "width": 800,
+        "height": 432,
+        "alt": {
+          "ar": "سامسونغ تبني نظام ذكاء اصطناعي لإدارة عمليات حساباتها",
+          "en": "Request flow tree with a total time of 15.0 seconds. The orchestrator calls db-supervisor (8.5 seconds) and incident-supervisor (12.0 seconds) in parallel. db-supervisor calls aurora-monitor (4.0 seconds), dynamo-monitor"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21965-5.png"
+      },
+      {
+        "src": "/forum/assets/posts/2026/12/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/inline-04.webp",
+        "width": 800,
+        "height": 620,
+        "alt": {
+          "ar": "سامسونغ تبني نظام ذكاء اصطناعي لإدارة عمليات حساباتها",
+          "en": "Performance and Usage dashboard dated 2026-06-20. Calls by domain total 881: Orchestrator 428, Incident 161, Infra 91, DB 105, SecOps 46, FinOps 31, and Task 19. The response time distribution averages 9.9 seconds and gr"
+        },
+        "caption": {
+          "ar": "صورة مرتبطة بالخبر من AWS Machine Learning Blog",
+          "en": "Image related to the report from AWS Machine Learning Blog"
+        },
+        "credit": "AWS Machine Learning Blog",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+        "originalUrl": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21965-7.png"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AWS Machine Learning Blog",
+      "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+      "type": "official",
+      "title": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore"
+    }
+  ],
+  "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore",
+  "sourceTitle": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
+  "trendScore": 122.67,
+  "verification": {
+    "confidence": 1.0,
+    "reason": "official_source",
+    "official": true
+  },
+  "generation": {
+    "createdAt": "2026-12-31T19:04:01+00:00",
+    "mode": "automated-bilingual",
+    "contentSource": "structured-json",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "features": [
+      "inline-links",
+      "inline-images"
+    ],
+    "attempts": 1
+  },
+  "contentFile": "forum/content/2026/12/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore.json"
+}
